@@ -1,0 +1,376 @@
+using System.Collections;
+using System.Collections.Generic;
+using TMPro;
+using UnityEngine;
+using UnityEngine.UI;
+
+public class GameManager : MonoBehaviour
+{
+    public static GameManager instance;
+    public PlayerRoute currentRoute;
+    public GameObject pawn;                                               
+    public List<Player> playersList = new List<Player>();
+    public Player currentPlayer;
+    public int playerIndex = 0;
+    public int steps;
+    bool isMoving;
+    private bool isFirstMove = true;
+    private int routePosition = 0;
+    public Camera mainCamera;
+    public Camera pawnCamera;
+    public GameObject RedDice;
+    public bool diceThrown = false;
+    public Transform boardCenter;
+    public AudioSource audioSource;
+    public List<AudioClip> moveSounds;
+    private EventManager eventManager;
+    public EventManager eventManagerPrefab;
+    public List<GameObject> cardImages;
+    public TMP_Text[] teamTexts;
+    public List<Image> lostImages;
+    int numberOfPlayers = PlayersManager.currentNumber;
+    public EndGamePanel endGamePanel;
+    public int totalSteps = 0;
+
+
+
+    Vector3[] cameraPositions = new Vector3[4]
+    {
+        new Vector3(0f, 3.43f, -3.92f),
+        new Vector3(-3.92f, 3.43f, 0),
+        new Vector3(0f, 3.43f, 3.92f),
+        new Vector3(3.92f, 3.43f, 0)
+    };
+
+    Quaternion[] cameraRotations = new Quaternion[4]
+    {
+        Quaternion.Euler(33.899f, 0, 0),
+        Quaternion.Euler(33.899f, 90f, 0),
+        Quaternion.Euler(33.899f, 180f, 0),
+        Quaternion.Euler(33.899f, 270f, 0)
+    };
+
+    int[] zoneStartPositions = new int[4]
+    {
+        0, 10, 20, 30
+    };
+
+    private void Awake()
+    {
+        if (instance == null)
+            instance = this;
+        else
+            Destroy(gameObject);
+
+        if (pawn != null)
+        {
+            pawn.SetActive(true);
+        }
+        else
+        {
+            Debug.LogError("No se encontró el peón.");
+        }
+
+        for (int i = 0; i < teamTexts.Length; i++)
+        {
+            // Verifica si el índice está dentro del rango de los nombres de equipo
+            if (i < ContinuePlySelect.teamNames.Count)
+            {
+                // Asigna el nombre de equipo correctamente al índice i
+                teamTexts[i].text = ContinuePlySelect.teamNames[i];
+            }
+        }
+    }
+
+    void Start()
+    {
+        EventManager eventManager = Instantiate(eventManagerPrefab);
+
+        // Inicializar jugadores usando las cartas
+        for (int i = 0; i < PlayersManager.currentNumber; i++)
+        {
+            if (i < cardImages.Count)
+            {
+                // Obtener o añadir el componente Player a la carta
+                Player player = cardImages[i].GetComponent<Player>();
+                if (player == null)
+                {
+                    player = cardImages[i].AddComponent<Player>();
+                }
+
+                // Inicializar el jugador
+                player.Initialize(1000, 100);
+                playersList.Add(player);
+
+                // Activar la carta
+                cardImages[i].SetActive(true);
+            }
+        }
+
+        // Desactivar las cartas no utilizadas
+        for (int i = PlayersManager.currentNumber; i < cardImages.Count; i++)
+        {
+            cardImages[i].SetActive(false);
+        }
+
+        // Establecer el jugador inicial
+        if (playersList.Count > 0)
+        {
+            currentPlayer = playersList[0];
+        }
+
+        // Configurar textos de equipo
+        for (int i = 0; i < teamTexts.Length; i++)
+        {
+            if (i < ContinuePlySelect.teamNames.Count)
+            {
+                teamTexts[i].text = ContinuePlySelect.teamNames[i];
+            }
+        }
+    }
+
+    private void Update()
+    {
+        if (Input.GetKeyDown(KeyCode.Space) && !isMoving && !diceThrown)
+        {
+            if (steps <= 0)
+            {
+                RedDice.GetComponent<DiceGravity>().ActivarYLanzarDado();
+                diceThrown = true;
+            }
+            else
+            {
+                Debug.Log("Espera a que el jugador actual termine su turno.");
+            }
+        }
+    }
+
+
+    public void SetDiceResult(int result)
+    {
+        Debug.Log($"Resultado del dado: {result}");
+        Debug.Log($"Pasos actuales: {totalSteps}");
+
+        // Comprobar si el siguiente movimiento sobrepasará 40
+        if (totalSteps + result >= 40)
+        {
+            Debug.Log($"Movimiento alcanzaría o superaría 40 pasos (Actual: {totalSteps} + Dado: {result} = {totalSteps + result})");
+            Debug.Log("Deteniendo en casilla 40 y mostrando pantalla final");
+            totalSteps = 40;  // Establecer a 40 exactamente
+            steps = 0;        // No realizar movimiento
+
+            // Cambiar cámaras y mostrar panel final
+            if (pawnCamera != null && mainCamera != null)
+            {
+                pawnCamera.gameObject.SetActive(false);
+                mainCamera.gameObject.SetActive(true);
+            }
+
+            if (endGamePanel != null)
+            {
+                endGamePanel.ShowEndGamePanel();
+            }
+        }
+        else
+        {
+            // Comportamiento normal
+            steps = result;
+            totalSteps += result;
+            Debug.Log($"Total de pasos acumulados: {totalSteps}/40");
+            StartCoroutine(Move());
+        }
+    }
+
+
+    IEnumerator Move()
+    {
+        if (isMoving) yield break;
+        isMoving = true;
+        bool shouldPlaySound = true;
+
+        if (mainCamera != null && pawnCamera != null)
+        {
+            mainCamera.gameObject.SetActive(false);
+            pawnCamera.gameObject.SetActive(true);
+        }
+
+        if (isFirstMove)
+        {
+            isFirstMove = false;
+            routePosition = Mathf.Max(routePosition, 1);
+        }
+
+        int currentZone = -1;
+
+        while (steps > 0)
+        {
+            Vector3 currentPos = pawn.transform.position;
+            Vector3 nextPos = currentRoute.childNodeList[routePosition].position + GetOffsetForCell(routePosition);
+
+            if (shouldPlaySound)
+            {
+                audioSource.PlayOneShot(moveSounds[Random.Range(0, moveSounds.Count)]);
+                shouldPlaySound = false;
+            }
+
+            pawn.transform.position = Vector3.Lerp(currentPos, nextPos, Time.deltaTime * 8f);
+
+            int newZone = GetZoneForPosition(routePosition, zoneStartPositions);
+            if (newZone != currentZone)
+            {
+                Transform parentObject = pawnCamera.transform.parent;
+                if (parentObject != null)
+                {
+                    pawnCamera.transform.position = cameraPositions[newZone] + parentObject.position;
+                }
+                else
+                {
+                    pawnCamera.transform.position = cameraPositions[newZone];
+                }
+                pawnCamera.transform.rotation = cameraRotations[newZone];
+                currentZone = newZone;
+            }
+
+            if (Vector3.Distance(pawn.transform.position, nextPos) < 0.01f)
+            {
+                routePosition = (routePosition + 1) % currentRoute.childNodeList.Count;
+                steps--;
+                shouldPlaySound = true;
+            }
+
+            // Verificar si hemos llegado a 40 pasos totales
+            if (totalSteps >= 40)
+            {
+                pawnCamera.gameObject.SetActive(false);
+                mainCamera.gameObject.SetActive(true);
+
+                Debug.Log($"¡40 pasos alcanzados! Mostrando resultados finales");
+                if (endGamePanel != null)
+                {
+                    endGamePanel.ShowEndGamePanel();
+                }
+                break;
+            }
+
+            yield return null;
+        }
+
+        // Modificamos esta parte para evitar el error
+        if (routePosition > 0 && routePosition <= currentRoute.childNodeList.Count)
+        {
+            int eventPosition = (routePosition - 1) % currentRoute.childNodeList.Count;
+            eventManagerPrefab.HandleEvent(currentRoute.childNodeList[eventPosition].gameObject.tag);
+        }
+
+        isMoving = false;
+    }
+
+
+
+
+    private Vector3 GetOffsetForCell(int cellIndex)
+    {
+
+        int sectionIndex = cellIndex / 10;
+
+        if (cellIndex % 10 == 0)
+        {
+            return Vector3.zero;  
+        }
+        else
+        {
+            Vector3[] sectionOffsets = {
+            new Vector3(0f, 0f, 0f),     
+            new Vector3(0f, 0f, 0f),      
+            new Vector3(0f, 0f, 0f),     
+            new Vector3(0f, 0f, 0f)       
+        };
+
+            return sectionOffsets[sectionIndex % sectionOffsets.Length];
+        }
+    }
+
+    int GetZoneForPosition(int position, int[] zoneStartPositions)
+    {
+        for (int i = zoneStartPositions.Length - 1; i >= 0; i--)
+        {
+            if (position >= zoneStartPositions[i])
+            {
+                return i;
+            }
+        }
+        return 0;
+    }
+
+    public void EndTurn()
+    {
+        if (currentPlayer.HasLost())
+        {
+            lostImages[playerIndex].gameObject.SetActive(true);
+        }
+
+        if (mainCamera != null && pawnCamera != null)
+        {
+            pawnCamera.gameObject.SetActive(false);
+            mainCamera.gameObject.SetActive(true);
+        }
+
+        // Pasar al siguiente jugador
+        playerIndex = (playerIndex + 1) % PlayersManager.currentNumber;
+        currentPlayer = playersList[playerIndex];
+
+        // Resetear variables de turno
+        steps = 0;
+        diceThrown = false;
+    }
+
+    public Player GetCurrentPlayer()
+    {
+        return currentPlayer;
+    }
+
+    public Player GetPlayerByIndex(int index)
+    {
+        if (index >= 0 && index < playersList.Count)
+        {
+            return playersList[index];
+        }
+        return null;
+    }
+
+    public void RestartGame()
+    {
+
+        isFirstMove = true;
+        routePosition = 0;
+        totalSteps = 0;
+        diceThrown = false;
+        playerIndex = 0;
+
+        if (pawn != null)
+        {
+            pawn.transform.position = currentRoute.childNodeList[0].position;
+        }
+
+        if (mainCamera != null && pawnCamera != null)
+        {
+            pawnCamera.gameObject.SetActive(false);
+            mainCamera.gameObject.SetActive(true);
+        }
+
+        foreach (Player player in playersList)
+        {
+            player.Initialize(1000, 100);  // Dinero y felicidad iniciales
+            player.SetRegularJobBonus(0);  // Resetear bonus de trabajo
+        }
+
+
+        if (RedDice != null)
+        {
+            RedDice.GetComponent<DiceGravity>().isThrowing = false;
+        }
+
+        currentPlayer = playersList[0];
+    }
+
+}

@@ -1,0 +1,89 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!78 &1
+TagManager:
+  serializedVersion: 2
+  tags:
+  - NoEffect
+  - BuyPet
+  - JobOffer
+  - MisteryTile
+  - LuckyTile
+  - SpecialSaleTile
+  - MoneyPrize
+  - BuyEntertainment
+  - PayDegree
+  - BuyTrip
+  - MoneyLoss
+  - LuxuryTax
+  - UtilitiesBill
+  - BuyPet1
+  - JobOffer1
+  - JobOffer2
+  - JustHappened
+  - BuyObject
+  - BuyObject1
+  - ElectricityBill
+  - BuyObject2
+  - SpecialSaleTile1
+  - Courses
+  - LuckyTile1
+  - Courses1
+  - Courses2
+  - FaultTile
+  - JobOffer3
+  - MisteryTile2
+  - JobOffer4
+  - JobOffer5
+  - SpecialSaleTile2
+  - Travels
+  - Travels1
+  - WaterBill
+  - Travels2
+  - CyberAttack
+  - Ruins
+  - Ruins1
+  - LuckyTile2
+  - Ruins2
+  - SpecialSaleTile3
+  - MisteryTile3
+  - Rise
+  - TaxTile
+  - Rise1
+  layers:
+  - Default
+  - TransparentFX
+  - Ignore Raycast
+  - Ignore Light
+  - Water
+  - UI
+  - InvisibleToCamera
+  - SceneryBlur
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  m_SortingLayers:
+  - name: Default
+    uniqueID: 0
+    locked: 0

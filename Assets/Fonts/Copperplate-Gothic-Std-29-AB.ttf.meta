@@ -1,0 +1,29 @@
+fileFormatVersion: 2
+guid: aca1bd0c149cf6d479db0d8b80387c63
+TrueTypeFontImporter:
+  externalObjects: {}
+  serializedVersion: 4
+  fontSize: 16
+  forceTextureCase: -2
+  characterSpacing: 0
+  characterPadding: 1
+  includeFontData: 1
+  fontNames:
+  - Copperplate Gothic Std
+  fallbackFontReferences:
+  - {fileID: 12800000, guid: 08acbcfb0eb419b4bb4dc548380c86e3, type: 3}
+  - {fileID: 12800000, guid: d17f4c2efd3eea34997a1ab0b989e719, type: 3}
+  - {fileID: 12800000, guid: 11b7bd15225d0bf4992a8fa328882870, type: 3}
+  - {fileID: 12800000, guid: b11787f9c3e43fe4d97771bea42ce20e, type: 3}
+  - {fileID: 12800000, guid: 5bad7bdd8d401b0499a1575770060f86, type: 3}
+  - {fileID: 12800000, guid: 1972966911ddf864386f07da2d71e737, type: 3}
+  - {fileID: 12800000, guid: 4774b9fffcc16f94da31294c705c59f4, type: 3}
+  - {fileID: 12800000, guid: ea432159916723840bacf83ec0a4223b, type: 3}
+  customCharacters: 
+  fontRenderingMode: 2
+  ascentCalculationMode: 1
+  useLegacyBoundsCalculation: 0
+  shouldRoundAdvanceValue: 1
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -1,0 +1,67 @@
+using UnityEngine;
+using TMPro;
+
+public class Player : MonoBehaviour
+{
+    public int Money { get; set; }
+    public int Happiness { get; set; }
+    public TextMeshProUGUI MoneyText;
+    public TextMeshProUGUI HappinessText;
+    private int regularJobBonus = 0; //si cae en casilla de trabajo y lo acepta
+    private int turnsSinceBonus = 0;
+    public string TeamName { get; set; }
+
+
+
+    public void Initialize(int initialMoney, int initialHappiness)
+    {
+        Money = initialMoney;
+        Happiness = initialHappiness;
+        if (MoneyText != null) MoneyText.text = Money.ToString();
+        if (HappinessText != null) HappinessText.text = Happiness.ToString();
+    }
+
+    void Update()
+    {
+        if (MoneyText != null) MoneyText.text = Money.ToString();
+        if (HappinessText != null) HappinessText.text = Happiness.ToString();
+    }
+
+    public bool HasLost()
+    {
+        bool hasLost = Money <= 0 || Happiness <= 0;
+
+        // Si el jugador ha perdido, mostrar la imagen
+        if (hasLost)
+        {
+            // Obtener el índice del jugador
+            int playerIndex = GameManager.instance.playersList.IndexOf(this);
+            if (playerIndex >= 0 && playerIndex < GameManager.instance.lostImages.Count)
+            {
+                GameManager.instance.lostImages[playerIndex].gameObject.SetActive(true);
+            }
+        }
+
+        return hasLost;
+    }
+
+    public void SetRegularJobBonus(int newBonus)
+    {
+        regularJobBonus = newBonus;
+        turnsSinceBonus = 0;
+    }
+
+    public void ProcessTurn()
+    {
+        if (regularJobBonus > 0)
+        {
+            turnsSinceBonus++;
+            if (turnsSinceBonus >= 3)
+            {
+                Money += regularJobBonus;
+                turnsSinceBonus = 0;
+                Debug.Log($"Bonus de {regularJobBonus}€ por trabajo");
+            }
+        }
+    }
+}
