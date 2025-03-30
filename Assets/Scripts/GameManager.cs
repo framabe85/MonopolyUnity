@@ -99,7 +99,7 @@ public class GameManager : MonoBehaviour
                 }
 
                 // Inicializar el jugador
-                player.Initialize(1000, 100);
+                player.Initialize(DificultySelector.Instance.initMout, DificultySelector.Instance.initHappines);
                 playersList.Add(player);
 
                 // Activar la carta
