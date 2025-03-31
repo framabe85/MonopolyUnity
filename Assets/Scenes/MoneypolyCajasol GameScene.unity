@@ -3281,6 +3281,7 @@ GameObject:
   - component: {fileID: 351302582}
   - component: {fileID: 351302581}
   - component: {fileID: 351302585}
+  - component: {fileID: 351302586}
   m_Layer: 5
   m_Name: CardSystem
   m_TagString: Untagged
@@ -3468,6 +3469,23 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!114 &351302586
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 351302580}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e90e7bc935f1b3549b36f4f48f4d5413, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  cardBack: {fileID: 410449084}
+  cardFront: {fileID: 568974627}
+  isFlipping: 0
+  goBackButton: {fileID: 0}
+  turnButton: {fileID: 0}
 --- !u!1 &365948873
 GameObject:
   m_ObjectHideFlags: 0
@@ -5514,13 +5532,13 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 524499931}
-        m_TargetAssemblyTypeName: 
-        m_MethodName: 
+      - m_Target: {fileID: 524499937}
+        m_TargetAssemblyTypeName: CardRotate, Assembly-CSharp
+        m_MethodName: StartReturnFlip
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: 
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: 
@@ -5936,7 +5954,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 545065258}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e90e7bc935f1b3549b36f4f48f4d5413, type: 3}
   m_Name: 
@@ -6411,7 +6429,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 568974627}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e90e7bc935f1b3549b36f4f48f4d5413, type: 3}
   m_Name: 

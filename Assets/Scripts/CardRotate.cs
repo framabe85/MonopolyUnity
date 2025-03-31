@@ -34,12 +34,12 @@ public class CardRotate : MonoBehaviour
 
     public void StartReturnFlip()
     {
-
+        StartCoroutine(ReturnSmoothPlip());
     }
 
     private IEnumerator SmoothFlip()
     {
-        isFlipping = true;
+        isFlipping = true; //activamos el giro
 
         float duration = 0.8f;
         float elapsedTime = 0f;
@@ -72,5 +72,46 @@ public class CardRotate : MonoBehaviour
         cardBack.transform.localRotation = Quaternion.Euler(0, 0, 0);
         cardFront.SetActive(false);
         isFlipping = false;
+    }
+
+    //
+    private IEnumerator ReturnSmoothPlip()
+    {
+
+        {
+            isFlipping = true;
+
+            float duration = 0.8f;
+            float elapsedTime = 0f;
+
+            while (elapsedTime < duration)
+            {
+                float angle = Mathf.Lerp(0, -90, elapsedTime / duration);
+                cardBack.transform.localRotation = Quaternion.Euler(0, angle, 0);
+                elapsedTime += Time.deltaTime;
+                yield return null;
+            }
+
+            cardBack.transform.localRotation = Quaternion.Euler(0, -90, 0);
+
+            elapsedTime = 0f;
+
+            Debug.Log("Activando cardFront...");
+
+            cardFront.SetActive(true);
+
+
+            while (elapsedTime < duration)
+            {
+                float angle = Mathf.Lerp(90, 0, elapsedTime / duration);
+                cardFront.transform.localRotation = Quaternion.Euler(0, angle, 0);
+                elapsedTime += Time.deltaTime;
+                yield return null;
+            }
+
+            cardFront.transform.localRotation = Quaternion.Euler(0, 0, 0);
+            cardBack.SetActive(false);
+            isFlipping = false;
+        }
     }
 }
