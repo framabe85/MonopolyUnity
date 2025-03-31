@@ -32,7 +32,10 @@ public class CardRotate : MonoBehaviour
         StartCoroutine(SmoothFlip());
     }
 
+    public void StartReturnFlip()
+    {
 
+    }
 
     private IEnumerator SmoothFlip()
     {
