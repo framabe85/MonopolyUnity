@@ -50,23 +50,24 @@ public class CardRotate : MonoBehaviour
         }
 
         cardFront.transform.localRotation = Quaternion.Euler(0, 90, 0);
- 
+
         elapsedTime = 0f;
-        yield return new WaitForSeconds(0.1f);
+        
         Debug.Log("Activando cardBack...");
-        cardFront.SetActive(false);
+        
         cardBack.SetActive(true);
         
 
         while (elapsedTime < duration)
         {
-            float angle = Mathf.Lerp(0, -90, elapsedTime / duration);
+            float angle = Mathf.Lerp(-90,0, elapsedTime / duration);
             cardBack.transform.localRotation = Quaternion.Euler(0, angle, 0);
             elapsedTime += Time.deltaTime;
             yield return null;
         }
 
         cardBack.transform.localRotation = Quaternion.Euler(0, 0, 0);
+        cardFront.SetActive(false);
         isFlipping = false;
     }
 }
