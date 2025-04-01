@@ -47,20 +47,20 @@ public class GameTimer : MonoBehaviour
         int seconds = Mathf.FloorToInt(timeInSeconds % 60f);
         timerText.text = string.Format("{0:00}:{1:00}", minutes, seconds);
 
-        // Cambiar color si queda poco tiempo
+        // Cambiar color cuando queda menos de un minuto
         if (timeInSeconds <= 60f)
         {
             // Rojo
             timerText.color = Color.red;
 
-            // Parpadeo (opcional)
+            // Parpadeo 
             float alpha = Mathf.PingPong(Time.time * 2, 1f); // Cambia entre 0 y 1
-            timerText.color = new Color(1f, 0f, 0f, alpha); // Rojo con opacidad oscilante
+            timerText.color = new Color(1f, 0f, 0f, alpha);
         }
         else
         {
             // Color normal
-            timerText.color = Color.black; // Cambia este por tu color original si quieres
+            timerText.color = Color.black; 
         }
     }
 
