@@ -84,6 +84,29 @@ public class GameManager : MonoBehaviour
 
     void Start()
     {
+        int difficulty = PlayerPrefs.GetInt("GameDifficulty", 1); // 0: Fácil, 1: Normal, 2: Difícil
+        Debug.Log("Dificultad seleccionada " + difficulty); 
+
+        // Valores predeterminados
+        int startingMoney = 1000;
+        int startingHappiness = 100;
+
+        switch (difficulty)
+        {
+            case 0: // Fácil
+                startingMoney = 1500;
+                startingHappiness = 120;
+                break;
+            case 1: // Normal
+                startingMoney = 1000;
+                startingHappiness = 100;
+                break;
+            case 2: // Difícil
+                startingMoney = 700;
+                startingHappiness = 80;
+                break;
+        }
+
         EventManager eventManager = Instantiate(eventManagerPrefab);
 
         // Inicializar jugadores usando las cartas
@@ -99,7 +122,7 @@ public class GameManager : MonoBehaviour
                 }
 
                 // Inicializar el jugador
-                player.Initialize(1000, 100);
+                player.Initialize(startingMoney, startingHappiness);
                 playersList.Add(player);
 
                 // Activar la carta
@@ -127,6 +150,7 @@ public class GameManager : MonoBehaviour
                 teamTexts[i].text = ContinuePlySelect.teamNames[i];
             }
         }
+
     }
 
     private void Update()
@@ -170,6 +194,7 @@ public class GameManager : MonoBehaviour
             {
                 endGamePanel.ShowEndGamePanel();
             }
+
         }
         else
         {

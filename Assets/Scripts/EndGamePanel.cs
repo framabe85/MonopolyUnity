@@ -1,4 +1,4 @@
-using TMPro;
+﻿using TMPro;
 using UnityEngine.SceneManagement;
 using UnityEngine;
 using UnityEngine.UI;
@@ -11,6 +11,8 @@ public class EndGamePanel : MonoBehaviour
     public Button restartButton;
     public Button menuButton;
     public Button closeButton;
+    public GameObject EndGamePanelTimer; // El panel en sí
+    public TextMeshProUGUI ResultsText; // Asignar en el inspecto
 
 
     void Start()
@@ -27,7 +29,8 @@ public class EndGamePanel : MonoBehaviour
 
     private void RestartGame()
     {
-        GameManager.instance.RestartGame();
+        Time.timeScale = 1f;
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
         endGamePanel.SetActive(false);
     }
 
@@ -40,5 +43,9 @@ public class EndGamePanel : MonoBehaviour
     {
         endGamePanel.SetActive(false);
     }
+
+    
+
+    
 }
 
