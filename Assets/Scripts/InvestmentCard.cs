@@ -1,3 +1,4 @@
+
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
@@ -10,14 +11,24 @@ public class InvestmentCard : MonoBehaviour
     public Button cancelButton; // Botón Cancelar
 
     private int investmentAmount = 0; // Cantidad de inversión
+    private Player player; // Referencia al jugador
 
     void Start()
     {
+        // Obtener la referencia del jugador 
+        player = FindObjectOfType<Player>();
+
+        if (player == null)
+        {
+            Debug.LogError("No se encontró la instancia del jugador.");
+            return;
+        }
+
         // Asegurar que el panel de inversión esté oculto al inicio
         investmentPanel.SetActive(false);
 
         // Mostrar la tarjeta después del Canvas de instrucciones
-        Invoke("ShowInvestmentPanel", 1f); // Ajusta el tiempo según necesites
+        Invoke("ShowInvestmentPanel", 1f); // Ajusta el tiempo 
 
         // Asignar funciones a los botones
         acceptButton.onClick.AddListener(AcceptInvestment);
@@ -33,8 +44,16 @@ public class InvestmentCard : MonoBehaviour
     {
         if (int.TryParse(investmentInput.text, out investmentAmount))
         {
-            Debug.Log("Inversión realizada: " + investmentAmount);
-            // Aquí puedes agregar lógica para almacenar la inversión en el sistema del juego
+            if (investmentAmount > 0 && investmentAmount <= player.Money)
+            {
+                player.Money -= investmentAmount; // Restar inversión del dinero del jugador
+                Debug.Log("Inversión realizada: " + investmentAmount);
+                Debug.Log("Dinero restante: " + player.Money);
+            }
+            else
+            {
+                Debug.Log("Cantidad no válida o saldo insuficiente.");
+            }
         }
         else
         {
@@ -49,3 +68,7 @@ public class InvestmentCard : MonoBehaviour
         investmentPanel.SetActive(false);
     }
 }
+
+
+
+
