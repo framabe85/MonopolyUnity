@@ -14605,10 +14605,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 51f197f3ac8ede047acd41cc03fa87f0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  EndingButton: {fileID: 1702473851}
-  EndingPanel: {fileID: 1276575697}
-  YesButton: {fileID: 1488298987}
-  NoButton: {fileID: 1367107006}
 --- !u!1 &1276598921
 GameObject:
   m_ObjectHideFlags: 0
@@ -20426,13 +20422,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 1702473849}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 51f197f3ac8ede047acd41cc03fa87f0, type: 3}
+  m_Script: {fileID: 11500000, guid: 525fc5aff04da5840b9c3cfed5107f76, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  EndingButton: {fileID: 1702473851}
   EndingPanel: {fileID: 1276575697}
-  YesButton: {fileID: 1488298987}
-  NoButton: {fileID: 1367107006}
 --- !u!1 &1712172820
 GameObject:
   m_ObjectHideFlags: 0

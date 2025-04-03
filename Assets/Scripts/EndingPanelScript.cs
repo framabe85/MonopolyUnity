@@ -1,43 +1,43 @@
 using UnityEngine;
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine.UI;
 using Unity.VisualScripting;
 using UnityEngine.SceneManagement;
+using TMPro; 
+
 
 public class EndingPanelScript : MonoBehaviour
 {
-    public static EndingPanelScript Instance { get; private set; }
-    public Button EndingButton;
-    public GameObject EndingPanel;
-    public Button YesButton;
+    
+
+    public Button YesButon;
     public Button NoButton;
 
-   
+    
 
     void Start()
     {
-        EndingButton.onClick.AddListener(ShowEndingPanel);
-        YesButton.onClick.AddListener(YesButtonClicked);
-        NoButton.onClick.AddListener(NoButtonClicked);
+        //localizo los botones
+        YesButon = GameObject.Find("YesButton").GetComponent<Button>(); 
+        NoButton = GameObject.Find("NoButton").GetComponent<Button>();
+
+        //Los pongo a la espera de un click
+        YesButon.onClick.AddListener(EndGame);
+        NoButton.onClick.AddListener(ClosePanel);
+        
     }
 
-    // Update is called once per frame
-    public void ShowEndingPanel()
+    void EndGame()
     {
-        Instance.EndingPanel.SetActive(true);
+        Debug.Log("Game Over");
     }
 
-    public void YesButtonClicked()
+    void ClosePanel()
     {
-        Application.Quit();
+        gameObject.SetActive(false);
     }
-
-    public void NoButtonClicked()
-    {
-        EndingPanel.SetActive(false);
-    }
-
 
 
 }

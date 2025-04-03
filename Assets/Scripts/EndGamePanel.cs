@@ -11,7 +11,7 @@ public class EndGamePanel : MonoBehaviour
     public Button restartButton;
     public Button menuButton;
     public Button closeButton;
-
+    
 
     void Start()
     {

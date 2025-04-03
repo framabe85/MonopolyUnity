@@ -1,6 +1,6 @@
 using UnityEngine;
 using UnityEngine.UI;
-using TMPro; // Importa TMP
+using TMPro; 
 
 public class EndingButtonScript : MonoBehaviour
 {
@@ -8,22 +8,31 @@ public class EndingButtonScript : MonoBehaviour
 
     private void Start()
     {
-        // Busca el botón dentro del objeto TMP si no funciona con GetComponent<Button>()
-        Button btn = GetComponentInChildren<Button>();
+        // Busco el botón dentro del objeto TMP
+        Button btn = GetComponent<Button>();
         if (btn != null)
         {
-            btn.onClick.AddListener(OpenEndingPanel);
+            btn.onClick.AddListener(OpenEndingPanel); // Agrego el listener al botón
         }
         else
         {
-            Debug.LogError("No se encontró el botón en el objeto TMP");
+            Debug.LogError("No se encontró el botón en el objeto TMP"); // Manejo de error
         }
     }
 
-    void OpenEndingPanel()
+    void OpenEndingPanel() // Método para abrir el panel
     {
-        Debug.Log("Botón TMP presionado, activando panel...");
+        
+        if (EndingPanel.activeSelf) // Verifico si el panel está activo o no
+        {
+            Debug.Log("El panel ya está activo.");
+            return;
+        }
+
+        // Si no está activo, lo activo
         EndingPanel.SetActive(true);
+        Debug.Log("Panel activado.");
     }
+    
 }
 
