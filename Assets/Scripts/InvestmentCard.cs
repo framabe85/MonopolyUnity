@@ -12,6 +12,9 @@ public class InvestmentCard : MonoBehaviour
     public List<Player> players = new List<Player>();
     public List<TMP_Text> playerMoneyTexts = new List<TMP_Text>(); // Referencias a los textos de dinero de cada jugador
     public TMP_Text currentPlayerText;
+    public Toggle fixedInvestmentToggle;
+    public Toggle variableInvestmentToggle;
+
 
     private int currentPlayerIndex = 0;
     private int investmentAmount = 0;
@@ -37,6 +40,12 @@ public class InvestmentCard : MonoBehaviour
         acceptButton.onClick.AddListener(AcceptInvestment);
         cancelButton.onClick.AddListener(CloseInvestmentPanel);
 
+        // Cuando el jugador cambie el estado de "Inversión Fija", llamamos a OnToggleChanged y le pasamos ese toggle
+        fixedInvestmentToggle.onValueChanged.AddListener(delegate { OnToggleChanged(fixedInvestmentToggle); });
+
+        // Lo mismo para "Inversión Variable"
+        variableInvestmentToggle.onValueChanged.AddListener(delegate { OnToggleChanged(variableInvestmentToggle); });
+
         // Mostrar el panel
         Invoke("ShowInvestmentPanel", 1f);
     }
@@ -48,10 +57,15 @@ public class InvestmentCard : MonoBehaviour
          {
              investmentPanel.SetActive(true);
 
+            // Resetear los toggles cada vez que le toca a un jugador nuevo
+            fixedInvestmentToggle.isOn = false;
+             variableInvestmentToggle.isOn = false;
+
+
             //currentPlayerText.text = "Equipo: " + (currentPlayerIndex + 1);//muestra el equipo que le toca invertir
 
             Player currentPlayer = players[currentPlayerIndex];
-            currentPlayerText.text = "  "+currentPlayer.TeamName;//muestra el nombre que le pongamos a cada equipo en su turno de inversion gracias al bucle for incrustado en el gameManager
+            currentPlayerText.text = currentPlayer.TeamName;//muestra el nombre que le pongamos a cada equipo en su turno de inversion gracias al bucle for incrustado en el gameManager
 
             Debug.Log("Turno del jugador " + (currentPlayerIndex + 1));
          }
@@ -104,6 +118,20 @@ public class InvestmentCard : MonoBehaviour
             CloseInvestmentPanel();
         }
     }
+
+    void OnToggleChanged(Toggle changedToggle)//metodo para que cuando se marque un toggle se desmarque el otro
+    {
+        if (changedToggle.isOn)
+        {
+            // Si el que marcó es el de inversión fija, desmarcamos el otro
+            if (changedToggle == fixedInvestmentToggle)
+                variableInvestmentToggle.isOn = false;
+            // Si marcó inversión variable, desmarcamos el de inversión fija
+            else if (changedToggle == variableInvestmentToggle)
+                fixedInvestmentToggle.isOn = false;
+        }
+    }
+
 
     void CloseInvestmentPanel() //se consigue que cuando el jugador le de a cancelar no dejen de salir paneles sino que pase directamente al siguiente jugador dando por hecho que el que cancela no invierte nada
     {
