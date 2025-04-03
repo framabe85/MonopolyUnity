@@ -47,7 +47,12 @@ public class InvestmentCard : MonoBehaviour
          if (currentPlayerIndex < players.Count)
          {
              investmentPanel.SetActive(true);
-             currentPlayerText.text = "Equipo: " + (currentPlayerIndex + 1);//muestra el equipo que le toca invertir
+
+            //currentPlayerText.text = "Equipo: " + (currentPlayerIndex + 1);//muestra el equipo que le toca invertir
+
+            Player currentPlayer = players[currentPlayerIndex];
+            currentPlayerText.text = "  "+currentPlayer.TeamName;//muestra el nombre que le pongamos a cada equipo en su turno de inversion gracias al bucle for incrustado en el gameManager
+
             Debug.Log("Turno del jugador " + (currentPlayerIndex + 1));
          }
          else
@@ -100,10 +105,21 @@ public class InvestmentCard : MonoBehaviour
         }
     }
 
-    void CloseInvestmentPanel()
+    void CloseInvestmentPanel() //se consigue que cuando el jugador le de a cancelar no dejen de salir paneles sino que pase directamente al siguiente jugador dando por hecho que el que cancela no invierte nada
     {
-        investmentPanel.SetActive(false);
+        currentPlayerIndex++; // Pasar al siguiente jugador
+
+        if (currentPlayerIndex < players.Count)
+        {
+            ShowInvestmentPanel(); // Mostrar panel para el siguiente jugador
+        }
+        else
+        {
+            investmentPanel.SetActive(false); // Si ya terminaron todos, cerrar panel
+            Debug.Log("Todos los jugadores han realizado su inversión o la han cancelado.");
+        }
     }
+
 
     void UpdatePlayerCard(Player player)
     {

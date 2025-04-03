@@ -106,6 +106,14 @@ public class GameManager : MonoBehaviour
                 cardImages[i].SetActive(true);
             }
         }
+        //Almacenar los nombres de los equipos en la lista de jugadores para luego mostrar estos nombres en la carta de inversion
+        for (int i = 0; i < playersList.Count; i++)
+        {
+            if (i < ContinuePlySelect.teamNames.Count)
+            {
+                playersList[i].TeamName = ContinuePlySelect.teamNames[i];
+            }
+        }
 
         // Desactivar las cartas no utilizadas
         for (int i = PlayersManager.currentNumber; i < cardImages.Count; i++)
