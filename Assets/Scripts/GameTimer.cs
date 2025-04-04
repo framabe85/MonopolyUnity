@@ -27,7 +27,7 @@ public class GameTimer : MonoBehaviour
         UpdateTimerUI();
     }
 
-    public void ShowEndGamePanel()
+    /*public void ShowEndGamePanel()
     {
         endGamePanelTime.SetActive(true);
 
@@ -39,7 +39,9 @@ public class GameTimer : MonoBehaviour
         }
 
         resultadosText.text = textoFinal;
-    }
+
+
+    }*/
 
     void UpdateTimerUI()
     {

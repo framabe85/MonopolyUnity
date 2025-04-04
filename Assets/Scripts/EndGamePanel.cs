@@ -14,17 +14,18 @@ public class EndGamePanel : MonoBehaviour
     public GameObject EndGamePanelTimer; // El panel en sí
     public TextMeshProUGUI ResultsText; // Asignar en el inspecto
 
-
     void Start()
     {
         restartButton.onClick.AddListener(RestartGame);
         menuButton.onClick.AddListener(ReturnToMenu);
         closeButton.onClick.AddListener(ClosePanel);
+
     }
 
     public void ShowEndGamePanel()
     {
         endGamePanel.SetActive(true);
+
     }
 
     private void RestartGame()
@@ -43,9 +44,11 @@ public class EndGamePanel : MonoBehaviour
     {
         endGamePanel.SetActive(false);
     }
-
     
 
-    
+
+
+
+
 }
 
