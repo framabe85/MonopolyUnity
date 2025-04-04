@@ -31,7 +31,7 @@ public class EndingButtonScript : MonoBehaviour
 
         // Si no está activo, lo activo
         EndingPanel.SetActive(true);
-        Debug.Log("Panel activado.");
+        Debug.Log("Panel activado."); 
     }
     
 }

@@ -19,7 +19,7 @@ public class EndingPanelScript : MonoBehaviour
 
     void Start()
     {
-        //localizo los botones
+        //Localizo los botones
         YesButon = GameObject.Find("YesButton").GetComponent<Button>(); 
         NoButton = GameObject.Find("NoButton").GetComponent<Button>();
 
@@ -29,11 +29,15 @@ public class EndingPanelScript : MonoBehaviour
         
     }
 
-    void EndGame()
+    
+    // Esta funcion enlazara con la escena del Fin del juego
+    void EndGame() 
     {
         Debug.Log("Game Over");
     }
 
+
+    // Esta funcion cerrara el panel de fin de juego
     void ClosePanel()
     {
         gameObject.SetActive(false);
