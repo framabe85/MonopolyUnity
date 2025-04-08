@@ -13,6 +13,8 @@ public class InvestmentCard : MonoBehaviour
     public List<TMP_Text> playerMoneyTexts = new List<TMP_Text>();
     public TMP_Text currentPlayerText;
     public TMP_Text investmentErrorText;
+    public List<TMP_Text> playerInvestmentTexts = new List<TMP_Text>();//almacenar inversion en la tarjeta de cada jugador
+
 
     private int currentPlayerIndex = 0;
     private int investmentAmount = 0;
@@ -100,6 +102,8 @@ public class InvestmentCard : MonoBehaviour
 
         // Inversión válida
         currentPlayer.Money -= investmentAmount;
+        currentPlayer.InvestmentAmount = investmentAmount;
+
         Debug.Log("Jugador " + (currentPlayerIndex + 1) + " invirtió: " + investmentAmount);
         Debug.Log("Dinero restante del jugador " + (currentPlayerIndex + 1) + ": " + currentPlayer.Money);
         UpdatePlayerCard(currentPlayer);
@@ -147,12 +151,19 @@ public class InvestmentCard : MonoBehaviour
         if (index >= 0 && index < playerMoneyTexts.Count)
         {
             playerMoneyTexts[index].text = "Dinero: " + player.Money.ToString();
+
+            //Mostrar inversión también
+            if (index < playerInvestmentTexts.Count)
+            {
+                playerInvestmentTexts[index].text = player.InvestmentAmount.ToString();
+            }
         }
         else
         {
             Debug.LogWarning("No se pudo actualizar la tarjeta: índice fuera de rango o jugador no encontrado.");
         }
     }
+
 
     //validacion en tiempo real de la cantidad introducida en la inversion(input)
     public void ValidateInvestmentInput(string value)
