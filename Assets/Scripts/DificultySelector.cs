@@ -9,8 +9,8 @@ public class DificultySelector : MonoBehaviour
     public static DificultySelector Instance { get; private set; }
 
     public TMP_Dropdown myDropdown; // Referencia al Dropdown en el Inspector
-    public int selectedIndex;  // Índice seleccionado
-    public string selectedText; // Texto seleccionado
+    public int selectedIndex;  // Índice seleccionado en el Dropdown
+    public string selectedText; // Texto seleccionado en el Dropdown
 
     public int initMout;  //capital inicial segun la dificultad
     public int initHappines;  //felicidad inical segun la dificultad
