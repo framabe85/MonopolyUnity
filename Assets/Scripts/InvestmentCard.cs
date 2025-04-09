@@ -144,7 +144,7 @@ public class InvestmentCard : MonoBehaviour
     }
 
     //actualizar el texto correspondiente de cada tarjeta de inversion a cada jugador que le toca
-    void UpdatePlayerCard(Player player)
+    public void UpdatePlayerCard(Player player)
     {
         int index = players.IndexOf(player);
 
@@ -163,7 +163,6 @@ public class InvestmentCard : MonoBehaviour
             Debug.LogWarning("No se pudo actualizar la tarjeta: índice fuera de rango o jugador no encontrado.");
         }
     }
-
 
     //validacion en tiempo real de la cantidad introducida en la inversion(input)
     public void ValidateInvestmentInput(string value)
