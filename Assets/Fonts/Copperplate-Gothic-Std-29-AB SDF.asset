@@ -2090,10 +2090,6 @@ MonoBehaviour:
     m_Y: 172
     m_Width: 27
     m_Height: 851
-  - m_X: 980
-    m_Y: 85
-    m_Width: 43
-    m_Height: 938
   - m_X: 521
     m_Y: 246
     m_Width: 3
@@ -2150,10 +2146,6 @@ MonoBehaviour:
     m_Y: 88
     m_Width: 1
     m_Height: 84
-  - m_X: 922
-    m_Y: 172
-    m_Width: 101
-    m_Height: 851
   - m_X: 850
     m_Y: 170
     m_Width: 67
@@ -2198,10 +2190,6 @@ MonoBehaviour:
     m_Y: 175
     m_Width: 13
     m_Height: 848
-  - m_X: 837
-    m_Y: 257
-    m_Width: 186
-    m_Height: 766
   - m_X: 697
     m_Y: 185
     m_Width: 70

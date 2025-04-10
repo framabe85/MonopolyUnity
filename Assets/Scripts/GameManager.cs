@@ -84,6 +84,29 @@ public class GameManager : MonoBehaviour
 
     void Start()
     {
+        int difficulty = PlayerPrefs.GetInt("GameDifficulty", 1); // 0: Fácil, 1: Normal, 2: Difícil
+        Debug.Log("Dificultad seleccionada " + difficulty); 
+
+        // Valores predeterminados
+        int startingMoney = 1000;
+        int startingHappiness = 100;
+
+        /*switch (difficulty)
+        {
+            case 0: // Fácil
+                startingMoney = 1000;
+                startingHappiness = 100;
+                break;
+            case 1: // Normal
+                startingMoney = 900;
+                startingHappiness = 90;
+                break;
+            case 2: // Difícil
+                startingMoney = 700;
+                startingHappiness = 80;
+                break;
+        }*/
+
         EventManager eventManager = Instantiate(eventManagerPrefab);
 
         // Inicializar jugadores usando las cartas
@@ -127,7 +150,9 @@ public class GameManager : MonoBehaviour
                 teamTexts[i].text = ContinuePlySelect.teamNames[i];
             }
         }
+
     }
+    
 
     private void Update()
     {
@@ -142,6 +167,27 @@ public class GameManager : MonoBehaviour
             {
                 Debug.Log("Espera a que el jugador actual termine su turno.");
             }
+        }
+    }
+
+    public void GuardarPuntuaciones()
+    {
+        List<string> nombres = new List<string>();
+        List<int> puntos = new List<int>();
+
+        foreach (Player player in playersList)
+        {
+            nombres.Add(player.TeamName);
+            puntos.Add(player.Money);
+        }
+
+        DatosPuntuaciones.nombres = nombres;
+        DatosPuntuaciones.puntos = puntos;
+
+        Debug.Log("Puntuaciones guardadas:");
+        for (int i = 0; i < nombres.Count; i++)
+        {
+            Debug.Log($"{nombres[i]} - {puntos[i]}€");
         }
     }
 
@@ -168,8 +214,10 @@ public class GameManager : MonoBehaviour
 
             if (endGamePanel != null)
             {
+                GuardarPuntuaciones(); // llamar al metodo para guardar puntuaciones antes de que termine la partida
                 endGamePanel.ShowEndGamePanel();
             }
+
         }
         else
         {

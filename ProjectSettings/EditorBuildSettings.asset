@@ -17,6 +17,10 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/MoneypolyCajasol GameScene.unity
     guid: 3fc8acdd13e6c734bafef6554d6fdbcd
+  - enabled: 1
+    path: Assets/Scenes/ScoreScene.unity
+    guid: 586ba502ba0b32044b95e04d4e4f35a0
   m_configObjects:
     com.unity.adaptiveperformance.loader_settings: {fileID: 11400000, guid: db66349e16789454f8184e3c555521b9, type: 2}
     com.unity.adaptiveperformance.simulator.provider_settings: {fileID: 11400000, guid: 89227c79cc4e14bd3af7cd14695788c8, type: 2}
+  m_UseUCBPForAssetBundles: 0

@@ -15,6 +15,7 @@ public class CameraZoom : MonoBehaviour
     [SerializeField] private Camera cam;
     [SerializeField] private GameObject dice;
     [SerializeField] private Rigidbody diceRB;
+    [SerializeField] private GameObject playerCards; // Arrástralo desde el inspector
     private Vector3 originalPosition;
     private Quaternion originalRotation;
     List<GameObject> activeCards = new List<GameObject>();
@@ -37,6 +38,7 @@ public class CameraZoom : MonoBehaviour
             zoom = Mathf.Clamp(zoom, minZoom, maxZoom);
             cam.fieldOfView = Mathf.SmoothDamp(cam.fieldOfView, zoom, ref velocity, smoothTime);
             cam.transform.LookAt(diceRB.transform.position);
+            playerCards.SetActive(false); // Oculta las tarjetas cuando la cámara enfoca el dado
             isReturning = false;
             if (cam.fieldOfView == zoom) // Si la cámara ha terminado de hacer zoom
             {
@@ -50,13 +52,15 @@ public class CameraZoom : MonoBehaviour
         }
     }
 
-    // Esto es para hacer la transicion más suave y que vuelva a la ubicación global original
     IEnumerator ReturnToOriginalPosition()
     {
         isReturning = true;
-        yield return new WaitForSeconds(0.05f);  
+        yield return new WaitForSeconds(0.05f);
+
         cam.transform.position = originalPosition;
         cam.transform.rotation = originalRotation;
         cam.fieldOfView = 60f;
+
+        playerCards.SetActive(true); // Vuelve a mostrar las tarjetas
     }
 }
