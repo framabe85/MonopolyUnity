@@ -1,11 +1,14 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.UI;
+using UnityEngine.UIElements;
 
 public class CardMovement : MonoBehaviour
 {
     public GameObject cardBack;
     public GameObject cardFront;
     public bool isFlipping;
+  
 
     private void Start()
     {
@@ -19,12 +22,15 @@ public class CardMovement : MonoBehaviour
         {
             StartFlip();
         }
+       
     }
 
     public void StartFlip()
     {
         StartCoroutine(SmoothFlip());
     }
+
+    
 
     private IEnumerator SmoothFlip()
     {
@@ -57,7 +63,14 @@ public class CardMovement : MonoBehaviour
         cardFront.SetActive(false);
         isFlipping = false;
     }
+
+
+
+    
+
 }
+   
+
 
 
 

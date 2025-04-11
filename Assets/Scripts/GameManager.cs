@@ -122,8 +122,7 @@ public class GameManager : MonoBehaviour
                 }
 
                 // Inicializar el jugador
-                player.Initialize(startingMoney, startingHappiness);
-                //player.TeamName = ContinuePlySelect.teamNames[i];
+                player.Initialize(DificultySelector.Instance.initMout, DificultySelector.Instance.initHappines);
                 playersList.Add(player);
 
                 // Activar la carta
