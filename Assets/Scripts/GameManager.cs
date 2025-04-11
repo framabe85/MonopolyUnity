@@ -31,6 +31,8 @@ public class GameManager : MonoBehaviour
     int numberOfPlayers = PlayersManager.currentNumber;
     public EndGamePanel endGamePanel;
     public int totalSteps = 0;
+    public InvestmentCard investmentCard;//para mostrar la inversion de cada jugador y su crecimiento
+
 
 
 
@@ -129,6 +131,14 @@ public class GameManager : MonoBehaviour
                 cardImages[i].SetActive(true);
             }
         }
+        //Almacenar los nombres de los equipos en la lista de jugadores para luego mostrar estos nombres en la carta de inversion
+        for (int i = 0; i < playersList.Count; i++)
+        {
+            if (i < ContinuePlySelect.teamNames.Count)
+            {
+                playersList[i].TeamName = ContinuePlySelect.teamNames[i];
+            }
+        }
 
         // Desactivar las cartas no utilizadas
         for (int i = PlayersManager.currentNumber; i < cardImages.Count; i++)
@@ -191,6 +201,23 @@ public class GameManager : MonoBehaviour
         }
     }
 
+    //se aplica una ganancia del 10% a la inversion de cada jugador
+    public void AplicarGananciaDeInversionATodos()
+    {
+        foreach (Player jugador in playersList)
+        {
+            if (jugador.InvestmentAmount > 0)
+            {
+                int ganancia = Mathf.FloorToInt(jugador.InvestmentAmount * 0.1f);
+                jugador.InvestmentAmount += ganancia;
+                Debug.Log($"{jugador.TeamName} gana {ganancia}€ por su inversión.");
+
+                // Actualizar tarjeta visual si es necesario
+                investmentCard.UpdatePlayerCard(jugador);
+            }
+        }
+    }
+
 
     public void SetDiceResult(int result)
     {
@@ -224,6 +251,8 @@ public class GameManager : MonoBehaviour
             // Comportamiento normal
             steps = result;
             totalSteps += result;
+            AplicarGananciaDeInversionATodos();
+
             Debug.Log($"Total de pasos acumulados: {totalSteps}/40");
             StartCoroutine(Move());
         }
