@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 using UnityEngine.SceneManagement;
+using System.Collections.Generic;
 
 public class PlayersManager : MonoBehaviour
 {
@@ -14,6 +15,7 @@ public class PlayersManager : MonoBehaviour
     private Image imageToChange; // Arrastra el objeto de juego que contiene la imagen que quieres cambiar en el Inspector
     public Sprite imageWhenAboutToChangeScene; // Arrastra la imagen que quieres mostrar cuando esté a punto de cambiar de escena en el Inspector
     public Sprite imageOtherwise;
+    
 
     void Awake()
     {
@@ -40,6 +42,7 @@ public class PlayersManager : MonoBehaviour
         SceneManager.sceneLoaded += OnSceneLoaded;
         numberText.text = currentNumber.ToString();
     }
+
 
     private void Update()
     {
@@ -124,3 +127,4 @@ public class PlayersManager : MonoBehaviour
         SceneManager.sceneLoaded -= OnSceneLoaded;
     }
 }
+
