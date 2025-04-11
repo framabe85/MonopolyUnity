@@ -18,7 +18,9 @@ public class DificultySelector : MonoBehaviour
     
     
     void Start()
-    {
+    {    
+        
+
         // Verificar si el Dropdown está asignado
         if (myDropdown != null)
         {

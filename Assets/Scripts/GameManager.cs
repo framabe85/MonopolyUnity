@@ -86,12 +86,14 @@ public class GameManager : MonoBehaviour
 
     void Start()
     {
-        int difficulty = PlayerPrefs.GetInt("GameDifficulty", 1); // 0: Fácil, 1: Normal, 2: Difícil
-        Debug.Log("Dificultad seleccionada " + difficulty); 
+        //creado por Ignacio
+
+        //int difficulty = PlayerPrefs.GetInt("GameDifficulty", 1); // 0: Fácil, 1: Normal, 2: Difícil
+        //Debug.Log("Dificultad seleccionada " + difficulty); 
 
         // Valores predeterminados
-        int startingMoney = 1000;
-        int startingHappiness = 100;
+        //int startingMoney = 1000;
+        //int startingHappiness = 100;
 
         /*switch (difficulty)
         {
@@ -124,7 +126,7 @@ public class GameManager : MonoBehaviour
                 }
 
                 // Inicializar el jugador
-                player.Initialize(DificultySelector.Instance.initMout, DificultySelector.Instance.initHappines);
+                player.Initialize(DificultySelector.Instance.initMout = 6000, DificultySelector.Instance.initHappines = 1000);
                 playersList.Add(player);
 
                 // Activar la carta
