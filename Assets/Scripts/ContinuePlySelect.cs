@@ -59,21 +59,39 @@ public class ContinuePlySelect : MonoBehaviour
                         playerSelector.SetActive(false);
                         nameBox.SetActive(true);
                         textMeshPro.text = "SELECCIONA EL NOMBRE DEL EQUIPO 1";
+                        inputField.text = "";//consigo que al cambiar de nombre se limpie el input
+                        inputField.Select();//consigo que al cambiar de jugador se seleccione el input
+                        inputField.ActivateInputField();//consigo que al cambiar de jugador se active el input
                         break;
                     case 1:
                         textMeshPro.text = "SELECCIONA EL NOMBRE DEL EQUIPO 2";
+                        inputField.text = "";
+                        inputField.Select();
+                        inputField.ActivateInputField();
                         break;
                     case 2:
                         textMeshPro.text = "SELECCIONA EL NOMBRE DEL EQUIPO 3";
+                        inputField.text = "";
+                        inputField.Select();
+                        inputField.ActivateInputField();
                         break;
                     case 3:
                         textMeshPro.text = "SELECCIONA EL NOMBRE DEL EQUIPO 4";
+                        inputField.text = "";
+                        inputField.Select();
+                        inputField.ActivateInputField();
                         break;
                     case 4:
                         textMeshPro.text = "SELECCIONA EL NOMBRE DEL EQUIPO 5";
+                        inputField.text = "";
+                        inputField.Select();
+                        inputField.ActivateInputField();
                         break;
                     case 5:
                         textMeshPro.text = "SELECCIONA EL NOMBRE DEL EQUIPO 6";
+                        inputField.text = "";
+                        inputField.Select();
+                        inputField.ActivateInputField();
                         break;
                 }
                 clickCount++;
