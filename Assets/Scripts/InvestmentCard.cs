@@ -124,6 +124,10 @@ public class InvestmentCard : MonoBehaviour
             Debug.Log("Todos los jugadores han realizado su inversión.");
             GameManager.instance.puedeLanzarDado = true;//bloquea el lanzar el dado pulsando Space hasta que todos los jugadores acaben su inversion
             Debug.Log("puedeLanzarDado ACTIVADO desde AcceptInvestment");
+            GameObject.FindObjectOfType<GameTimer>().tiempoActivo = true;//hace que el tiempo empiece a contar cuando todos los jugadores acaben su inversion
+            GameTimer timer = GameObject.FindObjectOfType<GameTimer>();
+            timer.tiempoActivo = true;
+            timer.SendMessage("UpdateTimerUI");
         }
     }
 
@@ -144,6 +148,11 @@ public class InvestmentCard : MonoBehaviour
             Debug.Log("Todos los jugadores han realizado su inversión o la han cancelado.");
             GameManager.instance.puedeLanzarDado = true;//bloquea el lanzar el dado pulsando Space hasta que todos los jugadores acaben su inversion
             Debug.Log("puedeLanzarDado ACTIVADO desde InvestmentCard");
+            GameObject.FindObjectOfType<GameTimer>().tiempoActivo = true;//hace que el tiempo empiece a contar cuando todos los jugadores acaben su inversion
+            GameTimer timer = GameObject.FindObjectOfType<GameTimer>();
+            timer.tiempoActivo = true;
+            timer.SendMessage("UpdateTimerUI");
+
         }
     }
 

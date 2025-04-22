@@ -9,23 +9,36 @@ public class GameTimer : MonoBehaviour
     public GameObject endGamePanelTime; // panel de final de juego
     public TextMeshProUGUI resultadosText;
     public GameObject ResultadosPanel;
+    public bool tiempoActivo = false;//conseguimos que el tiempo empiece a contar cuando terminamos las inversiones de todos los jugadores
+
+
 
     private bool gameEnded = false;
+    void Start()
+    {
+        UpdateTimerUI(); //esto asegura que el tiempo se muestre correctamente desde el principio
+    }
+
 
     void Update()
     {
         if (gameEnded) return;
 
-        timeInSeconds -= Time.deltaTime;
-
-        if (timeInSeconds <= 0)
+        if (tiempoActivo)
         {
-            timeInSeconds = 0;
-            EndGame();
-        }
+            timeInSeconds -= Time.deltaTime;
 
-        UpdateTimerUI();
+            if (timeInSeconds <= 0)
+            {
+                timeInSeconds = 0;
+                EndGame();
+            }
+
+            UpdateTimerUI();
+        }
     }
+
+
 
     /*public void ShowEndGamePanel()
     {

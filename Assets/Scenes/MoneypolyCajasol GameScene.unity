@@ -25353,6 +25353,7 @@ MonoBehaviour:
   endGamePanel: {fileID: 1824049545}
   totalSteps: 0
   investmentCard: {fileID: 293566022}
+  puedeLanzarDado: 0
 --- !u!4 &1813537585
 Transform:
   m_ObjectHideFlags: 0
@@ -29966,6 +29967,10 @@ PrefabInstance:
       propertyPath: m_TagString
       value: LuckyTile2
       objectReference: {fileID: 0}
+    - target: {fileID: 2455658576912566310, guid: bc98a1842ea47ab4395cab1438471442, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: -6556813308293677156, guid: 500632d81dd06424e83a1ae2b8d3698a, type: 3}
     - target: {fileID: 2902614436600950883, guid: bc98a1842ea47ab4395cab1438471442, type: 3}
       propertyPath: m_TagString
       value: JobOffer1
