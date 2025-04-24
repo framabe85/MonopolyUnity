@@ -491,10 +491,10 @@ public class EventManager : MonoBehaviour
                 answer1 = "Adopto al gato y le compro todo lo necesario.";
                 answer2 = "Adopto al gato, pero solo lo esencial.";
                 answer3 = "No quiero mascota por ahora.";
-                moneyResult1 = -150; // Coste inicial de 150€
+                moneyResult1 = -425; // Coste inicial de 150€ pero lo cambio a 425
                 happinessResult1 = 4; // +4 caritas felices
-                moneyResult2 = -50; // Coste inicial de 50€
-                happinessResult2 = 3; // +3 caritas felices
+                moneyResult2 = -110; // Coste inicial de 50€ pero lo cambio a 110
+                happinessResult2 = 6; // +3 caritas felices pero lo cambio a 6
                 moneyResult3 = 0; // Sin coste inicial
                 happinessResult3 = -1; // -1 carita triste por la decepción
 
@@ -527,12 +527,12 @@ public class EventManager : MonoBehaviour
                 answer1 = "Adopto al perro y compro todo lo necesario.";
                 answer2 = "Adopto al perro, pero solo lo básico.";
                 answer3 = "No quiero un perro por ahora.";
-                moneyResult1 = -200; // Coste inicial de 200€
-                happinessResult1 = 5; // +5 caritas felices
+                moneyResult1 = -220; // Coste inicial de 200€ lo cambio a 220
+                happinessResult1 = 4; // +5 caritas felices pero lo cambio a 4
                 moneyResult2 = -80; // Coste inicial de 80€
-                happinessResult2 = 4; // +4 caritas felices
+                happinessResult2 = 6; // +4 caritas felices lo cambio a 6
                 moneyResult3 = 0; // Sin coste inicial
-                happinessResult3 = -2; // -2 caritas por la dificultad de decir que no
+                happinessResult3 = -1; // -2 caritas por la dificultad de decir que no lo cambio a -1
                 break;
             case "MoneyPrize":
                 SetCardSprites(eventImages[3]);
@@ -551,7 +551,7 @@ public class EventManager : MonoBehaviour
                 prompt = "Recibes un premio de 1000€ por un concurso.";
                 answer2 = "Aceptar";
                 moneyResult2 = 1000;
-                happinessResult2 = 4;
+                happinessResult2 = 10; //cambio la felicidad a 10
                 submitButton.interactable = true;
                 break;
             case "SpecialSaleTile":
@@ -562,10 +562,10 @@ public class EventManager : MonoBehaviour
                 answer1 = "Aprovecho las ofertas y compro todo lo que deseo.";
                 answer2 = "Hago una lista de necesidades y me limito a lo que necesito.";
                 answer3 = "Decido no comprar nada.";
-                moneyResult1 = -300; // Coste de 300€
+                moneyResult1 = -800; // Coste de 300€ lo modifico a 800
                 happinessResult1 = 4; // +4 caritas felices
                                       // Impacto a largo plazo, posibles dificultades económicas futuras
-                moneyResult2 = -100; // Coste de 100€
+                moneyResult2 = -130; // Coste de 100€ modifico a 130
                 happinessResult2 = 2; // +2 caritas felices
                 moneyResult3 = 0; // Sin coste inicial
                 happinessResult3 = -1; // -1 carita por frustración
@@ -577,9 +577,9 @@ public class EventManager : MonoBehaviour
                 answer1 = "Acepto el trabajo.";
                 answer2 = "Rechazo el trabajo y salgo con mis amigos a cenar.";
                 answer3 = "Rechazo el trabajo y me quedo en casa relajándome.";
-                moneyResult1 = 50; // Ganancia puntual
+                moneyResult1 = 100; // Ganancia puntual
                 happinessResult1 = -2; // Noche ocupada y algo de estrés
-                moneyResult2 = -20; // Coste de la cena
+                moneyResult2 = -45; // Coste de la cena
                 happinessResult2 = 3; // Diversión con amigos
                 moneyResult3 = 0; // Sin coste inicial
                 happinessResult3 = 1; // Relajación en casa
@@ -601,7 +601,7 @@ public class EventManager : MonoBehaviour
                 prompt = "¡Suerte!";
                 answer2 = "Recibes un pequeño premio en un sorteo.";
                 moneyResult2 = 300;
-                happinessResult2 = 2;
+                happinessResult2 = 3; //en lugar de 2
                 submitButton.interactable = true;
                 break;
             case "JobOffer1":
