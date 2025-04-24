@@ -1401,6 +1401,21 @@ MonoBehaviour:
     m_Scale: 1
     m_AtlasIndex: 0
     m_ClassDefinitionType: 0
+  - m_Index: 41
+    m_Metrics:
+      m_Width: 52.015625
+      m_Height: 65.515625
+      m_HorizontalBearingX: 6.484375
+      m_HorizontalBearingY: 65.515625
+      m_HorizontalAdvance: 64.984375
+    m_GlyphRect:
+      m_X: 847
+      m_Y: 267
+      m_Width: 53
+      m_Height: 66
+    m_Scale: 1
+    m_AtlasIndex: 0
+    m_ClassDefinitionType: 0
   m_CharacterTable:
   - m_ElementType: 1
     m_Unicode: 32
@@ -1713,6 +1728,10 @@ MonoBehaviour:
   - m_ElementType: 1
     m_Unicode: 8364
     m_GlyphIndex: 311
+    m_Scale: 1
+  - m_ElementType: 1
+    m_Unicode: 72
+    m_GlyphIndex: 41
     m_Scale: 1
   m_AtlasTextures:
   - {fileID: -683663878592903069}
@@ -2029,6 +2048,10 @@ MonoBehaviour:
     m_Y: 259
     m_Width: 71
     m_Height: 87
+  - m_X: 837
+    m_Y: 257
+    m_Width: 72
+    m_Height: 85
   m_FreeGlyphRects:
   - m_X: 89
     m_Y: 25
@@ -2238,6 +2261,10 @@ MonoBehaviour:
     m_Y: 173
     m_Width: 32
     m_Height: 74
+  - m_X: 624
+    m_Y: 173
+    m_Width: 9
+    m_Height: 850
   - m_X: 62
     m_Y: 494
     m_Width: 1
@@ -2270,10 +2297,10 @@ MonoBehaviour:
     m_Y: 185
     m_Width: 7
     m_Height: 838
-  - m_X: 760
-    m_Y: 260
-    m_Width: 263
-    m_Height: 763
+  - m_X: 624
+    m_Y: 259
+    m_Width: 143
+    m_Height: 764
   - m_X: 0
     m_Y: 668
     m_Width: 1023
@@ -2282,26 +2309,38 @@ MonoBehaviour:
     m_Y: 654
     m_Width: 961
     m_Height: 369
-  - m_X: 624
-    m_Y: 173
-    m_Width: 9
-    m_Height: 86
+  - m_X: 980
+    m_Y: 85
+    m_Width: 43
+    m_Height: 87
+  - m_X: 993
+    m_Y: 85
+    m_Width: 30
+    m_Height: 938
   - m_X: 591
-    m_Y: 346
+    m_Y: 342
     m_Width: 432
-    m_Height: 677
+    m_Height: 681
   - m_X: 591
     m_Y: 333
-    m_Width: 33
+    m_Width: 246
     m_Height: 690
-  - m_X: 695
-    m_Y: 280
-    m_Width: 328
-    m_Height: 743
-  - m_X: 695
+  - m_X: 837
+    m_Y: 175
+    m_Width: 13
+    m_Height: 82
+  - m_X: 624
+    m_Y: 260
+    m_Width: 213
+    m_Height: 763
+  - m_X: 909
     m_Y: 259
-    m_Width: 2
+    m_Width: 114
     m_Height: 764
+  - m_X: 909
+    m_Y: 257
+    m_Width: 13
+    m_Height: 766
   m_FontFeatureTable:
     m_MultipleSubstitutionRecords: []
     m_LigatureSubstitutionRecords: []
