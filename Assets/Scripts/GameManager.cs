@@ -125,9 +125,14 @@ public class GameManager : MonoBehaviour
                  player = cardImages[i].AddComponent<Player>();
              }
 
-             // Inicializar el jugador
-             player.Initialize(DificultySelector.Instance.initMout, DificultySelector.Instance.initHappines);
-             playersList.Add(player);
+                // Inicializar el jugador
+                // player.Initialize(startingMoney, startingHappiness);
+                player.Initialize(DificultySelector.Instance.initMout, DificultySelector.Instance.initHappines);
+
+                //AQUI ABAJO PARA QUE CADA JUGADOR TENGA SU NOMBRE EN LAS PUNTUACIONES  
+
+                player.TeamName = ContinuePlySelect.teamNames[i];
+                playersList.Add(player);
 
              // Activar la carta
              cardImages[i].SetActive(true);
@@ -187,20 +192,40 @@ public class GameManager : MonoBehaviour
     {
         List<string> nombres = new List<string>();
         List<int> puntos = new List<int>();
+        List<int> felicidad = new List<int>();
 
         foreach (Player player in playersList)
         {
             nombres.Add(player.TeamName);
             puntos.Add(player.Money);
+            felicidad.Add(player.Happiness);
         }
 
         DatosPuntuaciones.nombres = nombres;
         DatosPuntuaciones.puntos = puntos;
+        DatosPuntuaciones.felicidad = felicidad;
 
         Debug.Log("Puntuaciones guardadas:");
-        for (int i = 0; i < nombres.Count; i++)
+        for (int i = 0; i < DatosPuntuaciones.nombres.Count; i++)
         {
-            Debug.Log($"{nombres[i]} - {puntos[i]}€");
+            Debug.Log($"{DatosPuntuaciones.nombres[i]} - {DatosPuntuaciones.puntos[i]}€ y {DatosPuntuaciones.felicidad[i]}");
+        }
+    }
+
+    //se aplica una ganancia del 10% a la inversion de cada jugador
+    public void AplicarGananciaDeInversionATodos()
+    {
+        foreach (Player jugador in playersList)
+        {
+            if (jugador.InvestmentAmount > 0)
+            {
+                int ganancia = Mathf.FloorToInt(jugador.InvestmentAmount * 0.1f);
+                jugador.InvestmentAmount += ganancia;
+                Debug.Log($"{jugador.TeamName} gana {ganancia}€ por su inversión.");
+
+                // Actualizar tarjeta visual si es necesario
+                investmentCard.UpdatePlayerCard(jugador);
+            }
         }
     }
 
