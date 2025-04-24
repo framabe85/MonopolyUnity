@@ -32,6 +32,8 @@ public class GameManager : MonoBehaviour
     public EndGamePanel endGamePanel;
     public int totalSteps = 0;
     public InvestmentCard investmentCard;//para mostrar la inversion de cada jugador y su crecimiento
+    public bool puedeLanzarDado = false;//bloquea el lanzar el dado pulsando Space hasta que todos los jugadores acaben su inversion
+
 
 
 
@@ -109,19 +111,19 @@ public class GameManager : MonoBehaviour
                 break;
         }*/
 
-        EventManager eventManager = Instantiate(eventManagerPrefab);
+     EventManager eventManager = Instantiate(eventManagerPrefab);
 
-        // Inicializar jugadores usando las cartas
-        for (int i = 0; i < PlayersManager.currentNumber; i++)
-        {
-            if (i < cardImages.Count)
-            {
-                // Obtener o añadir el componente Player a la carta
-                Player player = cardImages[i].GetComponent<Player>();
-                if (player == null)
-                {
-                    player = cardImages[i].AddComponent<Player>();
-                }
+     // Inicializar jugadores usando las cartas
+     for (int i = 0; i < PlayersManager.currentNumber; i++)
+     {
+         if (i < cardImages.Count)
+         {
+             // Obtener o añadir el componente Player a la carta
+             Player player = cardImages[i].GetComponent<Player>();
+             if (player == null)
+             {
+                 player = cardImages[i].AddComponent<Player>();
+             }
 
                 // Inicializar el jugador
                 // player.Initialize(startingMoney, startingHappiness);
@@ -132,47 +134,48 @@ public class GameManager : MonoBehaviour
                 player.TeamName = ContinuePlySelect.teamNames[i];
                 playersList.Add(player);
 
-                // Activar la carta
-                cardImages[i].SetActive(true);
-            }
-        }
-        //Almacenar los nombres de los equipos en la lista de jugadores para luego mostrar estos nombres en la carta de inversion
-        for (int i = 0; i < playersList.Count; i++)
-        {
-            if (i < ContinuePlySelect.teamNames.Count)
-            {
-                playersList[i].TeamName = ContinuePlySelect.teamNames[i];
-            }
-        }
+             // Activar la carta
+             cardImages[i].SetActive(true);
+         }
+     }
+     //Almacenar los nombres de los equipos en la lista de jugadores para luego mostrar estos nombres en la carta de inversion
+     for (int i = 0; i < playersList.Count; i++)
+     {
+         if (i < ContinuePlySelect.teamNames.Count)
+         {
+             playersList[i].TeamName = ContinuePlySelect.teamNames[i];
+         }
+     }
 
-        // Desactivar las cartas no utilizadas
-        for (int i = PlayersManager.currentNumber; i < cardImages.Count; i++)
-        {
-            cardImages[i].SetActive(false);
-        }
+     // Desactivar las cartas no utilizadas
+     for (int i = PlayersManager.currentNumber; i < cardImages.Count; i++)
+     {
+         cardImages[i].SetActive(false);
+     }
 
-        // Establecer el jugador inicial
-        if (playersList.Count > 0)
-        {
-            currentPlayer = playersList[0];
-        }
+     // Establecer el jugador inicial
+     if (playersList.Count > 0)
+     {
+         currentPlayer = playersList[0];
+     }
 
-        // Configurar textos de equipo
-        for (int i = 0; i < teamTexts.Length; i++)
-        {
-            if (i < ContinuePlySelect.teamNames.Count)
-            {
-                teamTexts[i].text = ContinuePlySelect.teamNames[i];
-            }
-        }
+     // Configurar textos de equipo
+     for (int i = 0; i < teamTexts.Length; i++)
+     {
+         if (i < ContinuePlySelect.teamNames.Count)
+         {
+             teamTexts[i].text = ContinuePlySelect.teamNames[i];
+         }
+     }
 
-    }
-    
+ }
+
 
     private void Update()
     {
-        if (Input.GetKeyDown(KeyCode.Space) && !isMoving && !diceThrown)
+        if (Input.GetKeyDown(KeyCode.Space) && !isMoving && !diceThrown && puedeLanzarDado)
         {
+            Debug.Log("Intentando lanzar dado. puedeLanzarDado: " + puedeLanzarDado);//bloquea el lanzar el dado pulsando Space hasta que todos los jugadores acaben su inversion
             if (steps <= 0)
             {
                 RedDice.GetComponent<DiceGravity>().ActivarYLanzarDado();

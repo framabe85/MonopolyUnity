@@ -25669,6 +25669,7 @@ MonoBehaviour:
   endGamePanel: {fileID: 1824049545}
   totalSteps: 0
   investmentCard: {fileID: 293566022}
+  puedeLanzarDado: 0
 --- !u!4 &1813537585
 Transform:
   m_ObjectHideFlags: 0
