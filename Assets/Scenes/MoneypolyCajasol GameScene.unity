@@ -7257,7 +7257,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 00:15
+  m_text: 45:00
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 2e498d1c8094910479dc3e1b768306a4, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 2e498d1c8094910479dc3e1b768306a4, type: 2}
@@ -7353,8 +7353,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 195, y: -22.494545}
-  m_SizeDelta: {x: 120, y: 40}
+  m_AnchoredPosition: {x: 191.48578, y: -22.494545}
+  m_SizeDelta: {x: 114.4279, y: 40}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &578855730
 GameObject:
@@ -19236,7 +19236,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0142b71f1b514be488ce66efea81e371, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  timeInSeconds: 15
+  timeInSeconds: 2700
   timerText: {fileID: 575139140}
   endGamePanelTime: {fileID: 330001398}
   resultadosText: {fileID: 0}
@@ -22268,6 +22268,10 @@ PrefabInstance:
       propertyPath: m_TagString
       value: LuckyTile2
       objectReference: {fileID: 0}
+    - target: {fileID: 2455658576912566310, guid: bc98a1842ea47ab4395cab1438471442, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: -7124790486207209416, guid: aaf40ba31bdaa554aacabec7a1569ef7, type: 3}
     - target: {fileID: 2902614436600950883, guid: bc98a1842ea47ab4395cab1438471442, type: 3}
       propertyPath: m_TagString
       value: JobOffer1
