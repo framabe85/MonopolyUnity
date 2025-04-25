@@ -18359,6 +18359,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   YesButon: {fileID: 1367107006}
   NoButton: {fileID: 1367107006}
+  ss: {fileID: 330001404}
 --- !u!1 &1276598921
 GameObject:
   m_ObjectHideFlags: 0
@@ -25934,6 +25935,7 @@ MonoBehaviour:
   endGamePanelTime: {fileID: 330001398}
   resultadosText: {fileID: 0}
   ResultadosPanel: {fileID: 0}
+  tiempoActivo: 0
 --- !u!1 &1824049540
 GameObject:
   m_ObjectHideFlags: 0
