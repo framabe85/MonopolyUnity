@@ -15,7 +15,7 @@ public class EndingPanelScript : MonoBehaviour
     public Button YesButon;
     public Button NoButton;
 
-    [SerializeField] private ShowScores ss; // Asigno la clase desde el Inspector.
+    [SerializeField] private ShowScores ss; // Asigno la clase desde el Inspector el objeto que contiene el componente esta desactivado.
    
     void Start()
     {
@@ -31,7 +31,7 @@ public class EndingPanelScript : MonoBehaviour
     }
 
 
-    // Esta funcion acvara las puntuaciones y cierra el panel de fin de juego. Entrando en la escena de puntuaciones desde el la clase FinalJuegoUI.cs mencionada antes.
+    // Esta funcion acvara las puntuaciones y cierra el panel de fin de juego. Entrando en la escena de puntuaciones desde el la clase ShowScores.cs.
     void EndGame() 
     {
         gameObject.SetActive(false);

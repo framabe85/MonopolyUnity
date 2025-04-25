@@ -6,12 +6,13 @@ using System.Collections.Generic;
 /* 
                           *** ¡! ***
     
-    OJO: El nombre de la clase no coincide con el nombre del archivo.
-         El nombre del archivo es ShowScores.cs y el nombre de la clase es FinalJuegoUI. 
+    OJO: El nombre de la clase no coincidia con el nombre del archivo.
+         El nombre del archivo es ShowScores.cs y el nombre de la clase era FinalJuegoUI. 
          Esto puede causar confusión y errores si no se maneja correctamente.
 
         He cambiado el nombre de la clase a ShowScores para que coincida con el nombre del archivo.
 
+Efren   2023-10-23                                                                                        
 *** */
 
 public class ShowScores : MonoBehaviour
