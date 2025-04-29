@@ -61,6 +61,10 @@ public class InvestmentCard : MonoBehaviour
             investmentErrorText.color = Color.red;
             investmentErrorText.gameObject.SetActive(false);
 
+            //autofoco en el input de la inversion
+            investmentInput.Select();
+            investmentInput.ActivateInputField();
+
             Debug.Log("Turno del jugador " + (currentPlayerIndex + 1));
         }
         else
