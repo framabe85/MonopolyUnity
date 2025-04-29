@@ -140,6 +140,9 @@ public class InvestmentCard : MonoBehaviour
     {
         Debug.Log("CANCELAR pulsado por: " + players[currentPlayerIndex].TeamName);
 
+        players[currentPlayerIndex].InvestmentAmount = 0;
+        UpdatePlayerCard(players[currentPlayerIndex]);
+
         currentPlayerIndex++;
 
         if (currentPlayerIndex < players.Count)

@@ -25929,11 +25929,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0142b71f1b514be488ce66efea81e371, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  timeInSeconds: 15
+  timeInSeconds: 120
   timerText: {fileID: 575139140}
   endGamePanelTime: {fileID: 330001398}
   resultadosText: {fileID: 0}
   ResultadosPanel: {fileID: 0}
+  tiempoActivo: 0
 --- !u!1 &1824049540
 GameObject:
   m_ObjectHideFlags: 0
