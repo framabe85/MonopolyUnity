@@ -107,11 +107,14 @@ public class InvestmentCard : MonoBehaviour
         // Inversión válida
         currentPlayer.Money -= investmentAmount;
         currentPlayer.InvestmentAmount = investmentAmount;
+        
+
 
         Debug.Log("Jugador " + (currentPlayerIndex + 1) + " invirtió: " + investmentAmount);
         Debug.Log("Dinero restante del jugador " + (currentPlayerIndex + 1) + ": " + currentPlayer.Money);
         UpdatePlayerCard(currentPlayer);
 
+        
         investmentInput.text = "";
         investmentErrorText.text = "";
         investmentErrorText.gameObject.SetActive(false);
@@ -140,7 +143,7 @@ public class InvestmentCard : MonoBehaviour
     {
         Debug.Log("CANCELAR pulsado por: " + players[currentPlayerIndex].TeamName);
 
-        players[currentPlayerIndex].InvestmentAmount = 0;
+        players[currentPlayerIndex].InvestmentAmount = 0;//Almacena 0 cuando el jugador le da a no invertir
         UpdatePlayerCard(players[currentPlayerIndex]);
 
         currentPlayerIndex++;
