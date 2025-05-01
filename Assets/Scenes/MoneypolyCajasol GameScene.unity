@@ -8675,7 +8675,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 00:15
+  m_text: 01:00
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 2e498d1c8094910479dc3e1b768306a4, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 2e498d1c8094910479dc3e1b768306a4, type: 2}
@@ -25930,7 +25930,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0142b71f1b514be488ce66efea81e371, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  timeInSeconds: 15
+  timeInSeconds: 60
   timerText: {fileID: 575139140}
   endGamePanelTime: {fileID: 330001398}
   resultadosText: {fileID: 0}

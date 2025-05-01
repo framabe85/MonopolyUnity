@@ -4,6 +4,7 @@ using System.Linq;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngineInternal;
 
 [System.Serializable]
 public class TeamAnswer
@@ -514,9 +515,35 @@ public class EventManager : MonoBehaviour
                     toggle.gameObject.SetActive(false);
                 }
                 prompt = "¡Caja de comunidad!";
-                answer2 = "Recibes un reembolso de impuestos.";
-                moneyResult2 = 200;
-                happinessResult2 = 1;
+                
+                int number = Random.Range(0, 4);
+                switch (number)
+                {
+                    case 0:
+                        answer2 = "Hay que pagar una derrama por pintar la fachada de la comunidad";
+                        moneyResult2 = -200;
+                        happinessResult2 = -4;
+                        break;
+                    case 1:
+                        answer2 = "Colaboras con un proyecto de CajaSol en defensa de los delfines";
+                        moneyResult2 = -400;
+                        happinessResult2 = 6;
+                        break;
+                    case 2:
+                        answer2 = "Colaboras con tu vecino y le compras 2 papeletas para su viaje de fin de curso";
+                        moneyResult2 = -20;
+                        happinessResult2 = 2;
+                        break;
+                    case 3:
+                        answer2 = "Tras las lluvias torrenciales en tu ciudad decides ayudar a los afectados.";
+                        moneyResult2 = -100;
+                        happinessResult2 = 4;
+                        break;
+
+                }
+                //answer2 = "Recibes un reembolso de impuestos.";
+                //moneyResult2 = 200;
+                //happinessResult2 = 1;
                 submitButton.interactable = true;
                 break;
             case "BuyPet1":
