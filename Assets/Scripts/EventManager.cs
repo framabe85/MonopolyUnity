@@ -516,8 +516,8 @@ public class EventManager : MonoBehaviour
                 }
                 prompt = "¡Caja de comunidad!";
                 
-                int number = Random.Range(0, 4);
-                switch (number)
+                int na1 = Random.Range(0, 4);
+                switch (na1)
                 {
                     case 0:
                         answer2 = "Hay que pagar una derrama por pintar la fachada de la comunidad";
@@ -626,9 +626,35 @@ public class EventManager : MonoBehaviour
                     toggle.gameObject.SetActive(false);
                 }
                 prompt = "¡Suerte!";
-                answer2 = "Recibes un pequeño premio en un sorteo.";
-                moneyResult2 = 300;
-                happinessResult2 = 3; //en lugar de 2
+                int na2 = Random.Range(0, 4);
+                switch (na2)
+                {
+                    case 0:
+                        answer2 = "Recibes un pequeño premio en un sorteo.";
+                        moneyResult2 = 300;
+                        happinessResult2 = 2; //en lugar de 3
+                        break;
+                    case 1:
+                        answer2 = "Recibes un reembolso de impuestos.";
+                        moneyResult2 = 200;
+                        happinessResult2 = 1;
+                        break;
+                    case 2:
+                        answer2 = "Recibes una multa de trafico por circular manipulando el teléfono movil";
+                        moneyResult2 = -400;
+                        happinessResult2 = -5;
+                        break;
+                    case 3:
+                        answer2 = "Recibes una carta de tu abuela con un regalo sorpresa.";
+                        moneyResult2 = 100;
+                        happinessResult2 = 5;
+                        break;
+
+                }
+
+                //answer2 = "Recibes un pequeño premio en un sorteo.";
+                //moneyResult2 = 300;
+                //happinessResult2 = 3; //en lugar de 2
                 submitButton.interactable = true;
                 break;
             case "JobOffer1":
@@ -898,11 +924,35 @@ public class EventManager : MonoBehaviour
                 {
                     toggle.gameObject.SetActive(false);
                 }
+                int na3 = Random.Range(0, 4);
+                switch(na3)
+                {
+                    case 0:
+                        answer2 = "Recibes un reembolso de impuestos.";
+                        moneyResult2 = 200;
+                        happinessResult2 = 1;
+                        break;
+                    case 1:
+                        answer2 = "Recibes una multa de tráfico por circular manipulando el teléfono móvil.";
+                        moneyResult2 = -400;
+                        happinessResult2 = -5;
+                        break;
+                    case 2:
+                        answer2 = "Recibes una carta de tu abuela con un regalo sorpresa.";
+                        moneyResult2 = 100;
+                        happinessResult2 = 5;
+                        break;
+                    case 3:
+                        answer2 = "Recibes un pequeño premio en un sorteo.";
+                        moneyResult2 = 300;
+                        happinessResult2 = 3; //en lugar de 2
+                        break;
+                }
                 submitButton.interactable = true;
-                prompt = "¡Enhorabuena! Has recibido una beca por rendimiento académico.";
-                answer2 = "Aceptar beca";
-                moneyResult2 = 600;
-                happinessResult2 = 4;
+                prompt = "¡Suerte!";
+                //answer2 = "Aceptar beca";
+                //moneyResult2 = 600;
+                //happinessResult2 = 4;
                 break;
             case "JobOffer4":
                 SetCardSprites(eventImages[22]);
@@ -1243,11 +1293,35 @@ public class EventManager : MonoBehaviour
                 {
                     toggle.gameObject.SetActive(false);
                 }
+                int na4 = Random.Range(0, 4);
+                switch (na4)
+                {
+                    case 0:
+                        answer2 = "Tus familiares te han enviado dinero por tu cumpleaños.";
+                        moneyResult2 = 200;
+                        happinessResult2 = 2;
+                        break;
+                    case 1:
+                        answer2 = "Pierdes un billete de 50 que tenias el bolsillo del pantalon";
+                        moneyResult2 = -50;
+                        happinessResult2 = -4;
+                        break;
+                    case 2:
+                        answer2 = "Recibes un premio en la feria de navidad";
+                        moneyResult2 = 100;
+                        happinessResult2 = 5;
+                        break;
+                    case 3:
+                        answer2 = "recibes una beca que solicitaste por tus estudios";
+                        moneyResult2 = 300;
+                        happinessResult2 = 3; //en lugar de 2
+                        break;
+                }
                 submitButton.interactable = true;
-                prompt = "¡Sorpresa! Tus familiares te han enviado dinero por tu cumpleaños.";
-                answer2 = "Aceptar regalo";
-                moneyResult2 = 250;
-                happinessResult2 = 3;
+                prompt = "¡Suerte! Tus familiares te han enviado dinero por tu cumpleaños.";
+                //answer2 = "Aceptar regalo";
+                //moneyResult2 = 250;
+                //happinessResult2 = 3;
                 break;
             case "Rise":
                 SetCardSprites(eventImages[36]);

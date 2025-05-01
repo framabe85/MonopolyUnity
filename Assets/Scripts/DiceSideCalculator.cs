@@ -48,6 +48,6 @@ public class DiceSideCalculator : MonoBehaviour
         }
 
         OnDiceResult?.Invoke(_diceIndex, topFace + 1);
-        return 2;
+        return topFace + 1;
     }
 }
