@@ -173,12 +173,13 @@ public class InvestmentCard : MonoBehaviour
 
         if (index >= 0 && index < playerMoneyTexts.Count)
         {
-            playerMoneyTexts[index].text = "Dinero: " + player.Money.ToString();
+            playerMoneyTexts[index].text = "Dinero: " + player.Money.ToString()+"€";
+            Debug.Log("Texto actualizado: " + playerMoneyTexts[index].text);
 
             //Mostrar inversión también
             if (index < playerInvestmentTexts.Count)
             {
-                playerInvestmentTexts[index].text = player.InvestmentAmount.ToString();
+                playerInvestmentTexts[index].text = player.InvestmentAmount.ToString()+"€";
             }
         }
         else

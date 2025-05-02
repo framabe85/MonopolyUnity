@@ -219,7 +219,7 @@ public class GameManager : MonoBehaviour
         {
             if (jugador.InvestmentAmount > 0)
             {
-                int ganancia = Mathf.FloorToInt(jugador.InvestmentAmount * 0.1f);
+                int ganancia = Mathf.CeilToInt(jugador.InvestmentAmount * 0.03f);
                 jugador.InvestmentAmount += ganancia;
                 Debug.Log($"{jugador.TeamName} gana {ganancia}€ por su inversión.");
 

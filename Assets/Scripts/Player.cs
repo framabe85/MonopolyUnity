@@ -24,7 +24,7 @@ public class Player : MonoBehaviour
 
     void Update()
     {
-        if (MoneyText != null) MoneyText.text = Money.ToString();
+        if (MoneyText != null) MoneyText.text = Money.ToString() + "€";
         if (HappinessText != null) HappinessText.text = Happiness.ToString();
     }
 
