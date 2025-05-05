@@ -8675,7 +8675,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 01:00
+  m_text: 60:00
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 2e498d1c8094910479dc3e1b768306a4, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 2e498d1c8094910479dc3e1b768306a4, type: 2}
@@ -25930,7 +25930,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0142b71f1b514be488ce66efea81e371, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  timeInSeconds: 60
+  timeInSeconds: 3600
   timerText: {fileID: 575139140}
   endGamePanelTime: {fileID: 330001398}
   resultadosText: {fileID: 0}
@@ -30434,7 +30434,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1637652532429678633, guid: bc98a1842ea47ab4395cab1438471442, type: 3}
       propertyPath: m_TagString
-      value: LuckyTile2
+      value: ComunityBox
       objectReference: {fileID: 0}
     - target: {fileID: 2455658576912566310, guid: bc98a1842ea47ab4395cab1438471442, type: 3}
       propertyPath: m_Sprite
@@ -30455,6 +30455,10 @@ PrefabInstance:
     - target: {fileID: 4183213272685286504, guid: bc98a1842ea47ab4395cab1438471442, type: 3}
       propertyPath: m_TagString
       value: Rise
+      objectReference: {fileID: 0}
+    - target: {fileID: 4283852784644033569, guid: bc98a1842ea47ab4395cab1438471442, type: 3}
+      propertyPath: m_TagString
+      value: ComunityBox
       objectReference: {fileID: 0}
     - target: {fileID: 4452679591683985288, guid: bc98a1842ea47ab4395cab1438471442, type: 3}
       propertyPath: m_TagString
@@ -30542,7 +30546,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6299650771762095942, guid: bc98a1842ea47ab4395cab1438471442, type: 3}
       propertyPath: m_TagString
-      value: LuckyTile1
+      value: ComunityBox
       objectReference: {fileID: 0}
     - target: {fileID: 6350215354521112946, guid: bc98a1842ea47ab4395cab1438471442, type: 3}
       propertyPath: m_TagString

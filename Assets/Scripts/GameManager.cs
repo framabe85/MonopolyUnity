@@ -38,6 +38,7 @@ public class GameManager : MonoBehaviour
 
 
 
+
     Vector3[] cameraPositions = new Vector3[4]
     {
         new Vector3(0f, 3.43f, -3.92f),

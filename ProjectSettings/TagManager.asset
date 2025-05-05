@@ -51,6 +51,7 @@ TagManager:
   - TaxTile
   - Rise1
   - cardBack
+  - ComunityBox
   layers:
   - Default
   - TransparentFX
