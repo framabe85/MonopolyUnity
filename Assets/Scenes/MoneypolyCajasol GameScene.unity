@@ -25797,6 +25797,8 @@ MonoBehaviour:
     submitButton: {fileID: 514687324}
   confirmButton: {fileID: 514687324}
   isAcceptOnlyCase: 0
+  cardsOffComBox: 
+  cardsOffLuck: 
   audioSource: {fileID: 351302585}
   cardActivatedSound: {fileID: 8300000, guid: 21e6803200ff0484ca444320d0757856, type: 3}
   answerClickedSound: {fileID: 8300000, guid: e71b031cae507954285e5691a7f8a73d, type: 3}
@@ -30422,11 +30424,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 988300349183504381, guid: bc98a1842ea47ab4395cab1438471442, type: 3}
       propertyPath: m_TagString
-      value: MisteryTile3
+      value: Luck
       objectReference: {fileID: 0}
     - target: {fileID: 1402174781573331492, guid: bc98a1842ea47ab4395cab1438471442, type: 3}
       propertyPath: m_TagString
-      value: MisteryTile2
+      value: Luck
       objectReference: {fileID: 0}
     - target: {fileID: 1565462074020622811, guid: bc98a1842ea47ab4395cab1438471442, type: 3}
       propertyPath: m_TagString
@@ -30567,6 +30569,10 @@ PrefabInstance:
     - target: {fileID: 7861759075745720748, guid: bc98a1842ea47ab4395cab1438471442, type: 3}
       propertyPath: m_TagString
       value: Travels
+      objectReference: {fileID: 0}
+    - target: {fileID: 8697855288840048179, guid: bc98a1842ea47ab4395cab1438471442, type: 3}
+      propertyPath: m_TagString
+      value: Luck
       objectReference: {fileID: 0}
     - target: {fileID: 8812567987993175088, guid: bc98a1842ea47ab4395cab1438471442, type: 3}
       propertyPath: m_TagString

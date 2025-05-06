@@ -487,13 +487,13 @@ public class EventManager : MonoBehaviour
 
                 int rangeList = 9;
                 int na;
-                if(cardsOffComBox.Count != rangeList)
+                if(cardsOffComBox.Count != rangeList) //si hay cartas de comunidad disponibles entro.
                 {
-                    do
+                    do //realizo un bucle para que la variable na no se repita en la lista de cartas mientras la variable na este en cardsOffComBox
                     {
                         na = UnityEngine.Random.Range(0, 9);
 
-                    } while (cardsOffComBox.Contains(na)); // mientras na esté en cardsOffComBox
+                    } while (cardsOffComBox.Contains(na)); 
 
                     switch (na)
                         {
@@ -555,7 +555,7 @@ public class EventManager : MonoBehaviour
                         }
 
                 }
-                else
+                else //Si ya no hay cartas de comunidad disponibles muestro un mensaje en la carta.
                 {
                     answer2 = "No hay más cartas de comunidad disponibles, pero tranquilo, se volveran a barajar las cartas para el proximo turno.";
                     moneyResult2 = 0;
@@ -564,19 +564,123 @@ public class EventManager : MonoBehaviour
                     cardsOffComBox.Clear();
                 }
 
+                foreach (var toggle in teamAnswers[1].teamToggles) //aqui desactivo los toggles de la segunda respuesta
+                                {
+                    toggle.gameObject.SetActive(false);
+                }
+               
+                submitButton.interactable = true;
+                break;
 
+            case "Luck":
+                
+                SetCardSprites(eventImages[6]);
+                isAcceptOnlyCase = true;
+                firstAnswer.SetActive(false);
+                firstAnswerBox.SetActive(false);
+                thirdAnswer.SetActive(false);
+                thirdAnswerBox.SetActive(false);
+                teamAnswers[0].answerPanel.SetActive(false);
+                teamAnswers[2].answerPanel.SetActive(false);
+                teamAnswers[1].answerPanel.SetActive(true);
 
-                    Debug.Log("indice de lista " + cardsOffComBox.Count);
+                int rangeListLuck = 11;
+                int naLuck;
+
+                if (cardsOffLuck.Count != rangeListLuck) //si hay cartas de suerte disponibles entro.
+                {
+                    do //realizo un bucle para que la variable na no se repita en la lista de cartas mientras la variable na este en cardsOffLuck
+                    {
+                        naLuck = UnityEngine.Random.Range(0, 11);
+                    } while (cardsOffLuck.Contains(naLuck));
+                    switch (naLuck)
+                    {
+                        case 0:
+                            answer2 = "Recibes un pequeño premio en un sorteo.";
+                            moneyResult2 = 150;
+                            happinessResult2 = 1; //en lugar de 2
+                            cardsOffLuck.Add(naLuck);
+                            break;
+                        case 1:
+                            answer2 = "Recibes un reembolso de impuestos.";
+                            moneyResult2 = 200;
+                            happinessResult2 = 2;
+                            cardsOffLuck.Add(naLuck);
+                            break;
+                        case 2:
+                            answer2 = "Recibes una multa de trafico por circular manipulando el teléfono movil";
+                            moneyResult2 = -600;
+                            happinessResult2 = -6;
+                            cardsOffLuck.Add(naLuck);
+                            break;
+                        case 3:
+                            answer2 = "Recibes una carta de tu abuela con un regalo sorpresa.";
+                            moneyResult2 = 200;
+                            happinessResult2 = 5;
+                            cardsOffLuck.Add(naLuck);
+                            break;
+                        case 4:
+                            answer2 = "Recibes un regalo de tus abuelos.";
+                            moneyResult2 = 150;
+                            happinessResult2 = 5;
+                            cardsOffLuck.Add(naLuck);
+                            break;
+                        case 5:
+                            answer2 = "¡Vaya suerte! Te encuentras dinero en la calle";
+                            moneyResult2 = 100;
+                            happinessResult2 = 2;
+                            cardsOffLuck.Add(naLuck);
+                            break;
+                        case 6:
+                            answer2 = "Te toca ir a un viaje que no deseas, pero lo haces por un buen amigo.";
+                            moneyResult2 = -200;
+                            happinessResult2 = -2;
+                            cardsOffLuck.Add(naLuck);
+                            break;
+                        case 7:
+                            answer2 = "¡Qué cabeza! Debes pagar una sanción por un error con tus impuestos";
+                            moneyResult2 = -250;
+                            happinessResult2 = -2;
+                            cardsOffLuck.Add(naLuck);
+                            break;
+                        case 8:
+                            answer2 = "¡Desazte de la ropa vieja! Dijo tu madre, y encontraste dinero en un viejo pantalon.";
+                            moneyResult2 = 120;
+                            happinessResult2 = 4;
+                            cardsOffLuck.Add(naLuck);
+                            break;
+                        case 9:
+                            answer2 = "Cuidado con el Fishing! Caiste en una estafa, ¡nunca des tus datos bancarios a nadie!";
+                            moneyResult2 = -600;
+                            happinessResult2 = -8;
+                            cardsOffLuck.Add(naLuck);
+                            break;
+                        case 10:
+                            answer2 = "¡Qué suerte! Te toca bonus por el trabajo bien hecho.";
+                            moneyResult2 = 500;
+                            happinessResult2 = 8;
+                            cardsOffLuck.Add(naLuck);
+                            break;
+                    }
+                }
+                else //Si ya no hay cartas de suerte disponibles muestro un mensaje en la carta.
+                {
+                    answer2 = "No hay más cartas de suerte disponibles, pero tranquilo, se volveran a barajar las cartas para el proximo turno.";
+                    moneyResult2 = 0;
+                    happinessResult2 = 0;
+                    prompt = "¡Ups! ";
+                    cardsOffLuck.Clear();
+                }
+
                 foreach (var toggle in teamAnswers[1].teamToggles)
                 {
                     toggle.gameObject.SetActive(false);
                 }
-               
-
-
+                prompt = "¡Suerte!";
 
                 submitButton.interactable = true;
                 break;
+
             case "NoEffect":
                 isAcceptOnlyCase = true;
                 firstAnswer.SetActive(false);
