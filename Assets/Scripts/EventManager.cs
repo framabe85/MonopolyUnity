@@ -638,13 +638,13 @@ public class EventManager : MonoBehaviour
                             cardsOffLuck.Add(naLuck);
                             break;
                         case 7:
-                            answer2 = "¡Qué cabeza! Debes pagar una sanción por un error con tus impuestos";
+                            answer2 = "¡Qué cabeza! Debes pagar una sanción por un error al declarar tus impuestos";
                             moneyResult2 = -250;
                             happinessResult2 = -2;
                             cardsOffLuck.Add(naLuck);
                             break;
                         case 8:
-                            answer2 = "¡Desazte de la ropa vieja! Dijo tu madre, y encontraste dinero en un viejo pantalon.";
+                            answer2 = "¡Desazte de la ropa vieja! Dijo tu madre, y encontraste una sorpresa en un pantalón.";
                             moneyResult2 = 120;
                             happinessResult2 = 4;
                             cardsOffLuck.Add(naLuck);
@@ -656,7 +656,7 @@ public class EventManager : MonoBehaviour
                             cardsOffLuck.Add(naLuck);
                             break;
                         case 10:
-                            answer2 = "¡Qué suerte! Te toca bonus por el trabajo bien hecho.";
+                            answer2 = "¡Qué suerte! Ganas un bonus por el trabajo bien hecho.";
                             moneyResult2 = 500;
                             happinessResult2 = 8;
                             cardsOffLuck.Add(naLuck);
