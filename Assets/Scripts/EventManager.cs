@@ -49,6 +49,7 @@ public class EventManager : MonoBehaviour
     public bool isAcceptOnlyCase;
     private Dictionary<int, Dictionary<string, int>> playerDecisions = new Dictionary<int, Dictionary<string, int>>();
     public List<int> cardsOffComBox = new List<int>();//creo una lista para guardar las opciones que se desactivan
+    public List<int> cardsOffLuck = new List<int>();//creo una lista para guardar las opciones que se desactivan
     
     [Header("Audio")]
     public AudioSource audioSource;
@@ -481,77 +482,95 @@ public class EventManager : MonoBehaviour
                 teamAnswers[2].answerPanel.SetActive(false);
                 teamAnswers[1].answerPanel.SetActive(true);
                 
-                foreach (var toggle in teamAnswers[1].teamToggles)
-                {
-                    toggle.gameObject.SetActive(false);
-                }
+                
                 prompt = "¡Caja de comunidad!";
 
                 int rangeList = 9;
                 int na;
-                
-                   
-                na = UnityEngine.Random.Range(0, 9);
-                    switch (na)
+                if(cardsOffComBox.Count != rangeList)
+                {
+                    do
                     {
-                        case 0:
-                            answer2 = "Hay que pagar una derrama por pintar la fachada de la comunidad";
-                            moneyResult2 = -200;
-                            happinessResult2 = -4;
-                            cardsOffComBox.Add(na);
-                            break;
-                        case 1:
-                            answer2 = "Colaboras con un proyecto de CajaSol en defensa de los delfines";
-                            moneyResult2 = -400;
-                            happinessResult2 = 6;
-                            cardsOffComBox.Add(na);
-                            break;
-                        case 2:
-                            answer2 = "Colaboras con tu vecino y le compras 2 papeletas para su viaje de fin de curso";
-                            moneyResult2 = -20;
-                            happinessResult2 = 2;
-                            cardsOffComBox.Add(na);
-                            break;
-                        case 3:
-                            answer2 = "Tras las lluvias torrenciales en tu ciudad decides ayudar a los afectados.";
-                            moneyResult2 = -100;
-                            happinessResult2 = 4;
-                            cardsOffComBox.Add(na);
-                            break;
-                        case 4:
-                            answer2 = "Reparaciones urgentes de la tubería general en tu comunidad.";
-                            moneyResult2 = -200;
-                            happinessResult2 = -4;
-                            cardsOffComBox.Add(na);
-                            break;
-                        case 5:
-                            answer2 = "¡Llegan las fiestas de la comunidad! Debes contribuir con el vecindario.";
-                            moneyResult2 = -60;
-                            happinessResult2 = 1;
-                            cardsOffComBox.Add(na);
-                            break;
-                        case 6:
-                            answer2 = "Debes pagar la tarifa de limpieza de las calles de tu comunidad.";
-                            moneyResult2 = -80;
-                            happinessResult2 = -2;
-                            cardsOffComBox.Add(na);
-                            break;
-                        case 7:
-                            answer2 = "Descubres que tu seguro no cubre algunos daños causados por falta de mantenimiento de tus electrodomesticos.";
-                            moneyResult2 = -200;
-                            happinessResult2 = -6;
-                            cardsOffComBox.Add(na);
-                            break;
-                        case 8:
-                            answer2 = "Has perdido tu pasaporte y necesitas uno nuevo";
-                            moneyResult2 = -100;
-                            happinessResult2 = -3;
-                            cardsOffComBox.Add(na);
-                            break;
+                        na = UnityEngine.Random.Range(0, 9);
 
-                    }
-                    Debug.Log("indice de lista "+ cardsOffComBox.Count);
-                    
+                    } while (cardsOffComBox.Contains(na)); // mientras na esté en cardsOffComBox
+
+                    switch (na)
+                        {
+                            case 0:
+                                answer2 = "Hay que pagar una derrama por pintar la fachada de la comunidad";
+                                moneyResult2 = -200;
+                                happinessResult2 = -4;
+                                cardsOffComBox.Add(na);
+                                break;
+                            case 1:
+                                answer2 = "Colaboras con un proyecto de CajaSol en defensa de los delfines";
+                                moneyResult2 = -400;
+                                happinessResult2 = 6;
+                                cardsOffComBox.Add(na);
+                                break;
+                            case 2:
+                                answer2 = "Colaboras con tu vecino y le compras 2 papeletas para su viaje de fin de curso";
+                                moneyResult2 = -20;
+                                happinessResult2 = 2;
+                                cardsOffComBox.Add(na);
+                                break;
+                            case 3:
+                                answer2 = "Tras las lluvias torrenciales en tu ciudad decides ayudar a los afectados.";
+                                moneyResult2 = -100;
+                                happinessResult2 = 4;
+                                cardsOffComBox.Add(na);
+                                break;
+                            case 4:
+                                answer2 = "Reparaciones urgentes de la tubería general en tu comunidad.";
+                                moneyResult2 = -200;
+                                happinessResult2 = -4;
+                                cardsOffComBox.Add(na);
+                                break;
+                            case 5:
+                                answer2 = "¡Llegan las fiestas de la comunidad! Debes contribuir con el vecindario.";
+                                moneyResult2 = -60;
+                                happinessResult2 = 1;
+                                cardsOffComBox.Add(na);
+                                break;
+                            case 6:
+                                answer2 = "Debes pagar la tarifa de limpieza de las calles de tu comunidad.";
+                                moneyResult2 = -80;
+                                happinessResult2 = -2;
+                                cardsOffComBox.Add(na);
+                                break;
+                            case 7:
+                                answer2 = "Descubres que tu seguro no cubre algunos daños causados por falta de mantenimiento de tus electrodomesticos.";
+                                moneyResult2 = -200;
+                                happinessResult2 = -6;
+                                cardsOffComBox.Add(na);
+                                break;
+                            case 8:
+                                answer2 = "Has perdido tu pasaporte y necesitas uno nuevo";
+                                moneyResult2 = -100;
+                                happinessResult2 = -3;
+                                cardsOffComBox.Add(na);
+                                break;
+
+                        }
+
+                }
+                else
+                {
+                    answer2 = "No hay más cartas de comunidad disponibles, pero tranquilo, se volveran a barajar las cartas para el proximo turno.";
+                    moneyResult2 = 0;
+                    happinessResult2 = 0;
+                    prompt = "¡Te libraste por los pelos! ";
+                    cardsOffComBox.Clear();
+                }
+
+
+
+                    Debug.Log("indice de lista " + cardsOffComBox.Count);
+                foreach (var toggle in teamAnswers[1].teamToggles)
+                {
+                    toggle.gameObject.SetActive(false);
+                }
                
 
 
