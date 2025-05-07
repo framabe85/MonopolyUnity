@@ -179,7 +179,8 @@ public class InvestmentCard : MonoBehaviour
             //Mostrar inversión también
             if (index < playerInvestmentTexts.Count)
             {
-                playerInvestmentTexts[index].text = player.InvestmentAmount.ToString()+"€";
+                //playerInvestmentTexts[index].text = player.InvestmentAmount.ToString()+"€";
+                playerInvestmentTexts[index].text = Mathf.FloorToInt(player.InvestmentAmount) + "€";
             }
         }
         else

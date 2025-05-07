@@ -10,7 +10,7 @@ public class Player : MonoBehaviour
     private int regularJobBonus = 0; //si cae en casilla de trabajo y lo acepta
     private int turnsSinceBonus = 0;
     public string TeamName { get; set; }
-    public int InvestmentAmount { get; set; } = 0;
+    public float InvestmentAmount { get; set; } = 0;
 
 
 
