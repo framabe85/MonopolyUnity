@@ -61,6 +61,10 @@ public class InvestmentCard : MonoBehaviour
             investmentErrorText.color = Color.red;
             investmentErrorText.gameObject.SetActive(false);
 
+            //autofoco en el input de la inversion
+            investmentInput.Select();
+            investmentInput.ActivateInputField();
+
             Debug.Log("Turno del jugador " + (currentPlayerIndex + 1));
         }
         else
@@ -103,11 +107,14 @@ public class InvestmentCard : MonoBehaviour
         // Inversión válida
         currentPlayer.Money -= investmentAmount;
         currentPlayer.InvestmentAmount = investmentAmount;
+        
+
 
         Debug.Log("Jugador " + (currentPlayerIndex + 1) + " invirtió: " + investmentAmount);
         Debug.Log("Dinero restante del jugador " + (currentPlayerIndex + 1) + ": " + currentPlayer.Money);
         UpdatePlayerCard(currentPlayer);
 
+        
         investmentInput.text = "";
         investmentErrorText.text = "";
         investmentErrorText.gameObject.SetActive(false);
@@ -136,6 +143,9 @@ public class InvestmentCard : MonoBehaviour
     {
         Debug.Log("CANCELAR pulsado por: " + players[currentPlayerIndex].TeamName);
 
+        players[currentPlayerIndex].InvestmentAmount = 0;//Almacena 0 cuando el jugador le da a no invertir
+        UpdatePlayerCard(players[currentPlayerIndex]);
+
         currentPlayerIndex++;
 
         if (currentPlayerIndex < players.Count)
@@ -163,12 +173,14 @@ public class InvestmentCard : MonoBehaviour
 
         if (index >= 0 && index < playerMoneyTexts.Count)
         {
-            playerMoneyTexts[index].text = "Dinero: " + player.Money.ToString();
+            playerMoneyTexts[index].text = "Dinero: " + player.Money.ToString()+"€";
+            Debug.Log("Texto actualizado: " + playerMoneyTexts[index].text);
 
             //Mostrar inversión también
             if (index < playerInvestmentTexts.Count)
             {
-                playerInvestmentTexts[index].text = player.InvestmentAmount.ToString();
+                //playerInvestmentTexts[index].text = player.InvestmentAmount.ToString()+"€";
+                playerInvestmentTexts[index].text = Mathf.FloorToInt(player.InvestmentAmount) + "€";
             }
         }
         else
