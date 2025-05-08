@@ -38,6 +38,7 @@ public class GameManager : MonoBehaviour
 
 
 
+
     Vector3[] cameraPositions = new Vector3[4]
     {
         new Vector3(0f, 3.43f, -3.92f),
@@ -88,12 +89,14 @@ public class GameManager : MonoBehaviour
 
     void Start()
     {
-        int difficulty = PlayerPrefs.GetInt("GameDifficulty", 1); // 0: Fácil, 1: Normal, 2: Difícil
-        Debug.Log("Dificultad seleccionada " + difficulty); 
+        //creado por Ignacio
+
+        //int difficulty = PlayerPrefs.GetInt("GameDifficulty", 1); // 0: Fácil, 1: Normal, 2: Difícil
+        //Debug.Log("Dificultad seleccionada " + difficulty); 
 
         // Valores predeterminados
-        int startingMoney = 1000;
-        int startingHappiness = 100;
+        //int startingMoney = 1000;
+        //int startingHappiness = 100;
 
         /*switch (difficulty)
         {
@@ -213,23 +216,46 @@ public class GameManager : MonoBehaviour
     }
 
     //se aplica una ganancia del 10% a la inversion de cada jugador
+    /* public void AplicarGananciaDeInversionATodos()
+     {
+         foreach (Player jugador in playersList)
+         {
+             if (jugador.InvestmentAmount > 0)
+             {
+                 int ganancia = Mathf.CeilToInt(jugador.InvestmentAmount * 0.03f);
+                 jugador.InvestmentAmount += ganancia;
+                 Debug.Log($"{jugador.TeamName} gana {ganancia}€ por su inversión.");
+
+                 // Actualizar tarjeta visual si es necesario
+                 investmentCard.UpdatePlayerCard(jugador);
+             }
+         }
+     }*/
+
+    // Se aplica una ganancia del 3% a la inversión de cada jugador
     public void AplicarGananciaDeInversionATodos()
     {
         foreach (Player jugador in playersList)
         {
             if (jugador.InvestmentAmount > 0)
             {
-                int ganancia = Mathf.FloorToInt(jugador.InvestmentAmount * 0.1f);
-                jugador.InvestmentAmount += ganancia;
-                Debug.Log($"{jugador.TeamName} gana {ganancia}€ por su inversión.");
+                float baseInversion = jugador.InvestmentAmount;
+                float ganancia = baseInversion * 0.03f;
 
-                // Actualizar tarjeta visual si es necesario
+                Debug.Log($"{jugador.TeamName} tiene inversión base de {baseInversion}€");
+                Debug.Log($"{jugador.TeamName} → 3% exacto aplicado: {ganancia}€");
+                Debug.Log($"{jugador.TeamName} suma de inversion base y 3%: {baseInversion+ganancia}€");
+
+
+                jugador.InvestmentAmount += ganancia;
+
+                Debug.Log($"{jugador.TeamName} gana {ganancia}€ por su inversión.");
                 investmentCard.UpdatePlayerCard(jugador);
             }
         }
     }
 
-    
+
 
 
     public void SetDiceResult(int result)
