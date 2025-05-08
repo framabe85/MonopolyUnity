@@ -25,6 +25,8 @@ public class ContinuePlySelect : MonoBehaviour
         textMeshPro.text = "SELECCIONA EL NÚMERO DE JUGADORES";
         teamNames.Clear();
         originalPlaceholderText = inputField.placeholder.GetComponent<TextMeshProUGUI>().text;
+        inputField.onSubmit.AddListener(delegate { OnPlayButtonClick(); });//utilizamos el enter para avanzar a la seleccion de nombre del siguiente jugador
+
     }
 
     void OnPlayButtonClick()
