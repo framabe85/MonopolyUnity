@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Diagnostics;
 using UnityEngine;
 using UnityEngine.Events;
 
@@ -14,7 +15,8 @@ public class DiceSideCalculator : MonoBehaviour
     private bool _delayFinished;
 
     public static UnityAction<int, int> OnDiceResult;
-
+    
+    public int pasos;   //opcional Efren
     private void Awake()
     {
         rb = GetComponent<Rigidbody>();
@@ -31,8 +33,9 @@ public class DiceSideCalculator : MonoBehaviour
     }
 
     [ContextMenu("Get Top Face")]
-    public int GetNumberOnTopFace()
+    public int GetNumberOnTopFace() 
     {
+        
         if (diceFaces == null) return -1;
 
         var topFace = 0;
@@ -47,7 +50,7 @@ public class DiceSideCalculator : MonoBehaviour
             }
         }
 
-        OnDiceResult?.Invoke(_diceIndex, topFace + 1);
-        return topFace + 1;
+       // return topFace +1;
+        return pasos;
     }
 }

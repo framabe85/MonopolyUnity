@@ -1,9 +1,11 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngineInternal;
 
 [System.Serializable]
 public class TeamAnswer
@@ -46,7 +48,9 @@ public class EventManager : MonoBehaviour
     public Button confirmButton;                          // Botón para confirmar las selecciones
     public bool isAcceptOnlyCase;
     private Dictionary<int, Dictionary<string, int>> playerDecisions = new Dictionary<int, Dictionary<string, int>>();
-
+    public List<int> cardsOffComBox = new List<int>();//creo una lista para guardar las opciones que se desactivan
+    public List<int> cardsOffLuck = new List<int>();//creo una lista para guardar las opciones que se desactivan
+    
     [Header("Audio")]
     public AudioSource audioSource;
     public AudioClip cardActivatedSound;
@@ -467,6 +471,216 @@ public class EventManager : MonoBehaviour
         audioSource.PlayOneShot(cardActivatedSound);
         switch (tag)
         {
+            case "ComunityBox":
+                SetCardSprites(eventImages[1]);
+                isAcceptOnlyCase = true;
+                firstAnswer.SetActive(false);
+                firstAnswerBox.SetActive(false);
+                thirdAnswer.SetActive(false);
+                thirdAnswerBox.SetActive(false);
+                teamAnswers[0].answerPanel.SetActive(false);
+                teamAnswers[2].answerPanel.SetActive(false);
+                teamAnswers[1].answerPanel.SetActive(true);
+                
+                
+                prompt = "¡Caja de comunidad!";
+
+                int rangeList = 9;
+                int na;
+                if(cardsOffComBox.Count != rangeList) //si hay cartas de comunidad disponibles entro.
+                {
+                    do //realizo un bucle para que la variable na no se repita en la lista de cartas mientras la variable na este en cardsOffComBox
+                    {
+                        na = UnityEngine.Random.Range(0, 9);
+
+                    } while (cardsOffComBox.Contains(na)); 
+
+                    switch (na)
+                        {
+                            case 0:
+                                answer2 = "Hay que pagar una derrama por pintar la fachada de la comunidad";
+                                moneyResult2 = -200;
+                                happinessResult2 = -4;
+                                cardsOffComBox.Add(na);
+                                break;
+                            case 1:
+                                answer2 = "Colaboras con un proyecto de CajaSol en defensa de los delfines";
+                                moneyResult2 = -400;
+                                happinessResult2 = 6;
+                                cardsOffComBox.Add(na);
+                                break;
+                            case 2:
+                                answer2 = "Colaboras con tu vecino y le compras 2 papeletas para su viaje de fin de curso";
+                                moneyResult2 = -20;
+                                happinessResult2 = 2;
+                                cardsOffComBox.Add(na);
+                                break;
+                            case 3:
+                                answer2 = "Tras las lluvias torrenciales en tu ciudad decides ayudar a los afectados.";
+                                moneyResult2 = -100;
+                                happinessResult2 = 4;
+                                cardsOffComBox.Add(na);
+                                break;
+                            case 4:
+                                answer2 = "Reparaciones urgentes de la tubería general en tu comunidad.";
+                                moneyResult2 = -200;
+                                happinessResult2 = -4;
+                                cardsOffComBox.Add(na);
+                                break;
+                            case 5:
+                                answer2 = "¡Llegan las fiestas de la comunidad! Debes contribuir con el vecindario.";
+                                moneyResult2 = -60;
+                                happinessResult2 = 1;
+                                cardsOffComBox.Add(na);
+                                break;
+                            case 6:
+                                answer2 = "Debes pagar la tarifa de limpieza de las calles de tu comunidad.";
+                                moneyResult2 = -80;
+                                happinessResult2 = -2;
+                                cardsOffComBox.Add(na);
+                                break;
+                            case 7:
+                                answer2 = "Descubres que tu seguro no cubre algunos daños causados por falta de mantenimiento de tus electrodomesticos.";
+                                moneyResult2 = -200;
+                                happinessResult2 = -6;
+                                cardsOffComBox.Add(na);
+                                break;
+                            case 8:
+                                answer2 = "Has perdido tu pasaporte y necesitas uno nuevo";
+                                moneyResult2 = -100;
+                                happinessResult2 = -3;
+                                cardsOffComBox.Add(na);
+                                break;
+
+                        }
+
+                }
+                else //Si ya no hay cartas de comunidad disponibles muestro un mensaje en la carta.
+                {
+                    answer2 = "No hay más cartas de comunidad disponibles, pero tranquilo, se volveran a barajar las cartas para el proximo turno.";
+                    moneyResult2 = 0;
+                    happinessResult2 = 0;
+                    prompt = "¡Te libraste por los pelos! ";
+                    cardsOffComBox.Clear();
+                }
+
+                foreach (var toggle in teamAnswers[1].teamToggles) //aqui desactivo los toggles de la segunda respuesta
+                                {
+                    toggle.gameObject.SetActive(false);
+                }
+               
+                submitButton.interactable = true;
+                break;
+
+            case "Luck":
+                
+                SetCardSprites(eventImages[6]);
+                isAcceptOnlyCase = true;
+                firstAnswer.SetActive(false);
+                firstAnswerBox.SetActive(false);
+                thirdAnswer.SetActive(false);
+                thirdAnswerBox.SetActive(false);
+                teamAnswers[0].answerPanel.SetActive(false);
+                teamAnswers[2].answerPanel.SetActive(false);
+                teamAnswers[1].answerPanel.SetActive(true);
+
+                int rangeListLuck = 11;
+                int naLuck;
+
+                if (cardsOffLuck.Count != rangeListLuck) //si hay cartas de suerte disponibles entro.
+                {
+                    do //realizo un bucle para que la variable na no se repita en la lista de cartas mientras la variable na este en cardsOffLuck
+                    {
+                        naLuck = UnityEngine.Random.Range(0, 11);
+                    } while (cardsOffLuck.Contains(naLuck));
+                    switch (naLuck)
+                    {
+                        case 0:
+                            answer2 = "Recibes un pequeño premio en un sorteo.";
+                            moneyResult2 = 150;
+                            happinessResult2 = 1; //en lugar de 2
+                            cardsOffLuck.Add(naLuck);
+                            break;
+                        case 1:
+                            answer2 = "Recibes un reembolso de impuestos.";
+                            moneyResult2 = 200;
+                            happinessResult2 = 2;
+                            cardsOffLuck.Add(naLuck);
+                            break;
+                        case 2:
+                            answer2 = "Recibes una multa de trafico por circular manipulando el teléfono movil";
+                            moneyResult2 = -600;
+                            happinessResult2 = -6;
+                            cardsOffLuck.Add(naLuck);
+                            break;
+                        case 3:
+                            answer2 = "Recibes una carta de tu abuela con un regalo sorpresa.";
+                            moneyResult2 = 200;
+                            happinessResult2 = 5;
+                            cardsOffLuck.Add(naLuck);
+                            break;
+                        case 4:
+                            answer2 = "Recibes un regalo de tus abuelos.";
+                            moneyResult2 = 150;
+                            happinessResult2 = 5;
+                            cardsOffLuck.Add(naLuck);
+                            break;
+                        case 5:
+                            answer2 = "¡Vaya suerte! Te encuentras dinero en la calle";
+                            moneyResult2 = 100;
+                            happinessResult2 = 2;
+                            cardsOffLuck.Add(naLuck);
+                            break;
+                        case 6:
+                            answer2 = "Te toca ir a un viaje que no deseas, pero lo haces por un buen amigo.";
+                            moneyResult2 = -200;
+                            happinessResult2 = -2;
+                            cardsOffLuck.Add(naLuck);
+                            break;
+                        case 7:
+                            answer2 = "¡Qué cabeza! Debes pagar una sanción por un error al declarar tus impuestos";
+                            moneyResult2 = -250;
+                            happinessResult2 = -2;
+                            cardsOffLuck.Add(naLuck);
+                            break;
+                        case 8:
+                            answer2 = "¡Desazte de la ropa vieja! Dijo tu madre, y encontraste una sorpresa en un pantalón.";
+                            moneyResult2 = 120;
+                            happinessResult2 = 4;
+                            cardsOffLuck.Add(naLuck);
+                            break;
+                        case 9:
+                            answer2 = "Cuidado con el Fishing! Caiste en una estafa, ¡nunca des tus datos bancarios a nadie!";
+                            moneyResult2 = -600;
+                            happinessResult2 = -8;
+                            cardsOffLuck.Add(naLuck);
+                            break;
+                        case 10:
+                            answer2 = "¡Qué suerte! Ganas un bonus por el trabajo bien hecho.";
+                            moneyResult2 = 500;
+                            happinessResult2 = 8;
+                            cardsOffLuck.Add(naLuck);
+                            break;
+                    }
+                }
+                else //Si ya no hay cartas de suerte disponibles muestro un mensaje en la carta.
+                {
+                    answer2 = "No hay más cartas de suerte disponibles, pero tranquilo, se volveran a barajar las cartas para el proximo turno.";
+                    moneyResult2 = 0;
+                    happinessResult2 = 0;
+                    prompt = "¡Ups! ";
+                    cardsOffLuck.Clear();
+                }
+
+                foreach (var toggle in teamAnswers[1].teamToggles)
+                {
+                    toggle.gameObject.SetActive(false);
+                }
+                prompt = "¡Suerte!";
+
+                submitButton.interactable = true;
+                break;
+
             case "NoEffect":
                 isAcceptOnlyCase = true;
                 firstAnswer.SetActive(false);
@@ -514,9 +728,35 @@ public class EventManager : MonoBehaviour
                     toggle.gameObject.SetActive(false);
                 }
                 prompt = "¡Caja de comunidad!";
-                answer2 = "Recibes un reembolso de impuestos.";
-                moneyResult2 = 200;
-                happinessResult2 = 1;
+                
+                int na1 = UnityEngine.Random.Range(0, 4);
+                switch (na1)
+                {
+                    case 0:
+                        answer2 = "Hay que pagar una derrama por pintar la fachada de la comunidad";
+                        moneyResult2 = -200;
+                        happinessResult2 = -4;
+                        break;
+                    case 1:
+                        answer2 = "Colaboras con un proyecto de CajaSol en defensa de los delfines";
+                        moneyResult2 = -400;
+                        happinessResult2 = 6;
+                        break;
+                    case 2:
+                        answer2 = "Colaboras con tu vecino y le compras 2 papeletas para su viaje de fin de curso";
+                        moneyResult2 = -20;
+                        happinessResult2 = 2;
+                        break;
+                    case 3:
+                        answer2 = "Tras las lluvias torrenciales en tu ciudad decides ayudar a los afectados.";
+                        moneyResult2 = -100;
+                        happinessResult2 = 4;
+                        break;
+
+                }
+                //answer2 = "Recibes un reembolso de impuestos.";
+                //moneyResult2 = 200;
+                //happinessResult2 = 1;
                 submitButton.interactable = true;
                 break;
             case "BuyPet1":
@@ -599,9 +839,35 @@ public class EventManager : MonoBehaviour
                     toggle.gameObject.SetActive(false);
                 }
                 prompt = "¡Suerte!";
-                answer2 = "Recibes un pequeño premio en un sorteo.";
-                moneyResult2 = 300;
-                happinessResult2 = 3; //en lugar de 2
+                int na2 = UnityEngine.Random.Range(0, 4);
+                switch (na2)
+                {
+                    case 0:
+                        answer2 = "Recibes un pequeño premio en un sorteo.";
+                        moneyResult2 = 300;
+                        happinessResult2 = 2; //en lugar de 3
+                        break;
+                    case 1:
+                        answer2 = "Recibes un reembolso de impuestos.";
+                        moneyResult2 = 200;
+                        happinessResult2 = 1;
+                        break;
+                    case 2:
+                        answer2 = "Recibes una multa de trafico por circular manipulando el teléfono movil";
+                        moneyResult2 = -400;
+                        happinessResult2 = -5;
+                        break;
+                    case 3:
+                        answer2 = "Recibes una carta de tu abuela con un regalo sorpresa.";
+                        moneyResult2 = 100;
+                        happinessResult2 = 5;
+                        break;
+
+                }
+
+                //answer2 = "Recibes un pequeño premio en un sorteo.";
+                //moneyResult2 = 300;
+                //happinessResult2 = 3; //en lugar de 2
                 submitButton.interactable = true;
                 break;
             case "JobOffer1":
@@ -871,11 +1137,35 @@ public class EventManager : MonoBehaviour
                 {
                     toggle.gameObject.SetActive(false);
                 }
+                int na3 = UnityEngine.Random.Range(0, 4);
+                switch(na3)
+                {
+                    case 0:
+                        answer2 = "Recibes un reembolso de impuestos.";
+                        moneyResult2 = 200;
+                        happinessResult2 = 1;
+                        break;
+                    case 1:
+                        answer2 = "Recibes una multa de tráfico por circular manipulando el teléfono móvil.";
+                        moneyResult2 = -400;
+                        happinessResult2 = -5;
+                        break;
+                    case 2:
+                        answer2 = "Recibes una carta de tu abuela con un regalo sorpresa.";
+                        moneyResult2 = 100;
+                        happinessResult2 = 5;
+                        break;
+                    case 3:
+                        answer2 = "Recibes un pequeño premio en un sorteo.";
+                        moneyResult2 = 300;
+                        happinessResult2 = 3; //en lugar de 2
+                        break;
+                }
                 submitButton.interactable = true;
-                prompt = "¡Enhorabuena! Has recibido una beca por rendimiento académico.";
-                answer2 = "Aceptar beca";
-                moneyResult2 = 600;
-                happinessResult2 = 4;
+                prompt = "¡Suerte!";
+                //answer2 = "Aceptar beca";
+                //moneyResult2 = 600;
+                //happinessResult2 = 4;
                 break;
             case "JobOffer4":
                 SetCardSprites(eventImages[22]);
@@ -1216,11 +1506,35 @@ public class EventManager : MonoBehaviour
                 {
                     toggle.gameObject.SetActive(false);
                 }
+                int na4 = UnityEngine.Random.Range(0, 4);
+                switch (na4)
+                {
+                    case 0:
+                        answer2 = "Tus familiares te han enviado dinero por tu cumpleaños.";
+                        moneyResult2 = 200;
+                        happinessResult2 = 2;
+                        break;
+                    case 1:
+                        answer2 = "Pierdes un billete de 50 que tenias el bolsillo del pantalon";
+                        moneyResult2 = -50;
+                        happinessResult2 = -4;
+                        break;
+                    case 2:
+                        answer2 = "Recibes un premio en la feria de navidad";
+                        moneyResult2 = 100;
+                        happinessResult2 = 5;
+                        break;
+                    case 3:
+                        answer2 = "recibes una beca que solicitaste por tus estudios";
+                        moneyResult2 = 300;
+                        happinessResult2 = 3; //en lugar de 2
+                        break;
+                }
                 submitButton.interactable = true;
-                prompt = "¡Sorpresa! Tus familiares te han enviado dinero por tu cumpleaños.";
-                answer2 = "Aceptar regalo";
-                moneyResult2 = 250;
-                happinessResult2 = 3;
+                prompt = "¡Suerte! Tus familiares te han enviado dinero por tu cumpleaños.";
+                //answer2 = "Aceptar regalo";
+                //moneyResult2 = 250;
+                //happinessResult2 = 3;
                 break;
             case "Rise":
                 SetCardSprites(eventImages[36]);

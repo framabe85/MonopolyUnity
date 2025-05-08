@@ -38,6 +38,7 @@ public class GameManager : MonoBehaviour
 
 
 
+
     Vector3[] cameraPositions = new Vector3[4]
     {
         new Vector3(0f, 3.43f, -3.92f),
@@ -88,12 +89,14 @@ public class GameManager : MonoBehaviour
 
     void Start()
     {
-        int difficulty = PlayerPrefs.GetInt("GameDifficulty", 1); // 0: Fácil, 1: Normal, 2: Difícil
-        Debug.Log("Dificultad seleccionada " + difficulty); 
+        //creado por Ignacio
+
+        //int difficulty = PlayerPrefs.GetInt("GameDifficulty", 1); // 0: Fácil, 1: Normal, 2: Difícil
+        //Debug.Log("Dificultad seleccionada " + difficulty); 
 
         // Valores predeterminados
-        int startingMoney = 1000;
-        int startingHappiness = 100;
+        //int startingMoney = 1000;
+        //int startingHappiness = 100;
 
         /*switch (difficulty)
         {
