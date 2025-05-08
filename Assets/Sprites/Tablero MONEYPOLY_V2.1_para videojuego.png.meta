@@ -147,7 +147,8 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      Tablero MONEYPOLY_V2.1_para videojuego_0: -6556813308293677156
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
