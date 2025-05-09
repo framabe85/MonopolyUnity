@@ -2576,6 +2576,10 @@ PrefabInstance:
       propertyPath: m_LocalPosition.x
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5586949192293292075, guid: 0b53a6f06947b7c4aaebb3a1f2ebe76a, type: 3}
+      propertyPath: m_SortingOrder
+      value: 10
+      objectReference: {fileID: 0}
     - target: {fileID: 5604434008102714826, guid: 0b53a6f06947b7c4aaebb3a1f2ebe76a, type: 3}
       propertyPath: 'm_ActiveFontFeatures.Array.data[0]'
       value: 1801810542
