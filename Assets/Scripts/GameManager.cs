@@ -89,6 +89,7 @@ public class GameManager : MonoBehaviour
 
     void Start()
     {
+
         //creado por Ignacio
 
         //int difficulty = PlayerPrefs.GetInt("GameDifficulty", 1); // 0: Fácil, 1: Normal, 2: Difícil
@@ -114,7 +115,7 @@ public class GameManager : MonoBehaviour
                 break;
         }*/
 
-     EventManager eventManager = Instantiate(eventManagerPrefab);
+        EventManager eventManager = Instantiate(eventManagerPrefab);
 
      // Inicializar jugadores usando las cartas
      for (int i = 0; i < PlayersManager.currentNumber; i++)
@@ -176,6 +177,7 @@ public class GameManager : MonoBehaviour
 
     private void Update()
     {
+
         if (Input.GetKeyDown(KeyCode.Space) && !isMoving && !diceThrown && puedeLanzarDado)
         {
             Debug.Log("Intentando lanzar dado. puedeLanzarDado: " + puedeLanzarDado);//bloquea el lanzar el dado pulsando Space hasta que todos los jugadores acaben su inversion
