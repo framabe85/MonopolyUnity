@@ -34,6 +34,8 @@ public class GameManager : MonoBehaviour
     public InvestmentCard investmentCard;//para mostrar la inversion de cada jugador y su crecimiento
     public bool puedeLanzarDado = false;//bloquea el lanzar el dado pulsando Space hasta que todos los jugadores acaben su inversion
 
+    public GameObject playerCards;
+
 
 
 
@@ -502,5 +504,22 @@ public class GameManager : MonoBehaviour
 
         currentPlayer = playersList[0];
     }
+
+    public void MostrarTarjetasActivas()
+    {
+        Debug.Log("Activando tarjetas de jugadores activos...");
+
+        if (playerCards != null && !playerCards.activeSelf)
+        {
+            Debug.Log("ScoreSystem estaba desactivado. Activándolo...");
+            playerCards.SetActive(true);
+        }
+
+        for (int i = 0; i < PlayersManager.currentNumber && i < cardImages.Count; i++)
+        {
+            cardImages[i].SetActive(true);
+        }
+    }
+
 
 }
