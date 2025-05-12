@@ -5447,7 +5447,7 @@ Canvas:
   m_AdditionalShaderChannelsFlag: 25
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 10
   m_TargetDisplay: 0
 --- !u!224 &409373563
 RectTransform:
@@ -25671,6 +25671,7 @@ MonoBehaviour:
   totalSteps: 0
   investmentCard: {fileID: 293566022}
   puedeLanzarDado: 0
+  playerCards: {fileID: 1413400727}
 --- !u!4 &1813537585
 Transform:
   m_ObjectHideFlags: 0
@@ -30441,7 +30442,7 @@ PrefabInstance:
     - target: {fileID: 2455658576912566310, guid: bc98a1842ea47ab4395cab1438471442, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: -7124790486207209416, guid: aaf40ba31bdaa554aacabec7a1569ef7, type: 3}
+      objectReference: {fileID: -3370414059521044732, guid: 0c94852d54b916243b97ee4b0e124527, type: 3}
     - target: {fileID: 2902614436600950883, guid: bc98a1842ea47ab4395cab1438471442, type: 3}
       propertyPath: m_TagString
       value: JobOffer1
@@ -30606,8 +30607,8 @@ SceneRoots:
   - {fileID: 1374465737}
   - {fileID: 1990447579}
   - {fileID: 351302584}
-  - {fileID: 1023075445}
   - {fileID: 409373563}
+  - {fileID: 1023075445}
   - {fileID: 727840301}
   - {fileID: 1052781531}
   - {fileID: 406632090}

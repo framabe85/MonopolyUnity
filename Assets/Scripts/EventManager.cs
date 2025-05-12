@@ -1612,6 +1612,7 @@ public class EventManager : MonoBehaviour
         answerObject3.text = answer3;
         UpdateEventUI();
         eventCard.SetActive(true);
+        GameManager.instance.MostrarTarjetasActivas();
         cardBackIsActive = false;
     }
 
