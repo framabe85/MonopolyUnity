@@ -34,6 +34,8 @@ public class GameManager : MonoBehaviour
     public InvestmentCard investmentCard;//para mostrar la inversion de cada jugador y su crecimiento
     public bool puedeLanzarDado = false;//bloquea el lanzar el dado pulsando Space hasta que todos los jugadores acaben su inversion
 
+    public GameObject playerCards;
+
 
 
 
@@ -89,6 +91,7 @@ public class GameManager : MonoBehaviour
 
     void Start()
     {
+
         //creado por Ignacio
 
         //int difficulty = PlayerPrefs.GetInt("GameDifficulty", 1); // 0: Fácil, 1: Normal, 2: Difícil
@@ -114,7 +117,7 @@ public class GameManager : MonoBehaviour
                 break;
         }*/
 
-     EventManager eventManager = Instantiate(eventManagerPrefab);
+        EventManager eventManager = Instantiate(eventManagerPrefab);
 
      // Inicializar jugadores usando las cartas
      for (int i = 0; i < PlayersManager.currentNumber; i++)
@@ -176,6 +179,7 @@ public class GameManager : MonoBehaviour
 
     private void Update()
     {
+
         if (Input.GetKeyDown(KeyCode.Space) && !isMoving && !diceThrown && puedeLanzarDado)
         {
             Debug.Log("Intentando lanzar dado. puedeLanzarDado: " + puedeLanzarDado);//bloquea el lanzar el dado pulsando Space hasta que todos los jugadores acaben su inversion
@@ -266,7 +270,7 @@ public class GameManager : MonoBehaviour
         // Comprobar si el siguiente movimiento sobrepasará 40
         if (totalSteps + result >= 40)
         {
-            Debug.Log($"Movimiento alcanzaría o superaría 40 pasos (Actual: {totalSteps} + Dado: {result} = {totalSteps + result})");
+            /*Debug.Log($"Movimiento alcanzaría o superaría 40 pasos (Actual: {totalSteps} + Dado: {result} = {totalSteps + result})");
             Debug.Log("Deteniendo en casilla 40 y mostrando pantalla final");
             totalSteps = 40;  // Establecer a 40 exactamente
             steps = 0;        // No realizar movimiento
@@ -282,7 +286,19 @@ public class GameManager : MonoBehaviour
             {
                 GuardarPuntuaciones(); // llamar al metodo para guardar puntuaciones antes de que termine la partida
                 endGamePanel.ShowEndGamePanel();
-            }
+            }*/
+
+            // JUEGO CONTINUA
+
+            Debug.Log($"Superando 40 pasos (Actual: {totalSteps} + Dado: {result} = {totalSteps + result})");
+
+            // Puedes quitar el límite de 40
+            steps = result;
+            totalSteps += result;
+            AplicarGananciaDeInversionATodos();
+
+            Debug.Log($"Total de pasos acumulados: {totalSteps}");
+            StartCoroutine(Move());
 
         }
         else
@@ -355,7 +371,7 @@ public class GameManager : MonoBehaviour
             }
 
             // Verificar si hemos llegado a 40 pasos totales
-            if (totalSteps >= 40)
+            /*if (totalSteps >= 40)
             {
                 pawnCamera.gameObject.SetActive(false);
                 mainCamera.gameObject.SetActive(true);
@@ -366,7 +382,7 @@ public class GameManager : MonoBehaviour
                     endGamePanel.ShowEndGamePanel();
                 }
                 break;
-            }
+            }*/
 
             yield return null;
         }
@@ -488,5 +504,22 @@ public class GameManager : MonoBehaviour
 
         currentPlayer = playersList[0];
     }
+
+    public void MostrarTarjetasActivas()
+    {
+        Debug.Log("Activando tarjetas de jugadores activos...");
+
+        if (playerCards != null && !playerCards.activeSelf)
+        {
+            Debug.Log("ScoreSystem estaba desactivado. Activándolo...");
+            playerCards.SetActive(true);
+        }
+
+        for (int i = 0; i < PlayersManager.currentNumber && i < cardImages.Count; i++)
+        {
+            cardImages[i].SetActive(true);
+        }
+    }
+
 
 }

@@ -85,21 +85,21 @@ public class DificultySelector : MonoBehaviour
         switch (text)
         {
             case "FACIL":
-                this.initMout = 6000;
-                this.initHappines = 1000;
+                this.initMout = 1500;
+                this.initHappines = 20;
                 break;
             case "MEDIO":
-                this.initMout = 3000;
-                this.initHappines = 500;
+                this.initMout = 1200;
+                this.initHappines = 15;
                 break;
             case "DIFICIL":
                 this.initMout = 1000;
-                this.initHappines = 100;
+                this.initHappines = 10;
                 break;
             
             default:
-                this.initMout = 6000;
-                this.initHappines = 1000;
+                this.initMout = 1200;
+                this.initHappines = 15;
                 break;
         }
     }
