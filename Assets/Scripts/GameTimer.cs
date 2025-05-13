@@ -16,6 +16,7 @@ public class GameTimer : MonoBehaviour
     private bool gameEnded = false;
     void Start()
     {
+        timeInSeconds = TimeSettings.tiempoSeleccionado; // Asignamos el tiempo seleccionado en el dropdown
         UpdateTimerUI(); //esto asegura que el tiempo se muestre correctamente desde el principio
     }
 

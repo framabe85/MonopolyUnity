@@ -511,7 +511,6 @@ public class GameManager : MonoBehaviour
 
         if (playerCards != null && !playerCards.activeSelf)
         {
-            Debug.Log("ScoreSystem estaba desactivado. Activándolo...");
             playerCards.SetActive(true);
         }
 
