@@ -974,10 +974,10 @@ public class EventManager : MonoBehaviour
                 answer1 = "Voy a les invito a las entradas";
                 answer2 = "Voy pero dejo que me lo paguen";
                 answer3 = "Me voy a las recreativas";
-                moneyResult1 = -32;
+                moneyResult1 = -30;
                 happinessResult1 = 3;
                 moneyResult2 = 0; 
-                happinessResult2 = -1;
+                happinessResult2 = -2;
                 moneyResult3 = -25;
                 happinessResult3 = 1;
                 break;
