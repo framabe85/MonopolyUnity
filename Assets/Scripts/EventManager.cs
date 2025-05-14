@@ -316,7 +316,20 @@ public class EventManager : MonoBehaviour
                 {
                     if (currentCase == "CyberAttack")
                     {
-                        if (CheckPlayerDecision(teamId, "Courses1", 1))
+                        if (CheckPlayerDecision(teamId, "Courses1", 1) )
+                        {
+                            player.Money += moneyResult1;
+                            player.Happiness += happinessResult1;
+                        }
+                        else
+                        {
+                            player.Money += moneyResult2;
+                            player.Happiness += happinessResult2;
+                        }
+                    }
+                    else if(currentCase == "FaultTile")
+                    {
+                        if (CheckPlayerDecision(teamId, "BuyObject", 1,2))
                         {
                             player.Money += moneyResult1;
                             player.Happiness += happinessResult1;
@@ -1120,19 +1133,31 @@ public class EventManager : MonoBehaviour
                 }
                 foreach (int teamId in Enumerable.Range(0, GameManager.instance.playersList.Count))
                 {
-                    if (CheckPlayerDecision(teamId, "BuyObject", 1))  // Comprobamos si compró bici (respuesta 1)
-                    {
-                        // El jugador tiene bici, no paga la reparación
-                        moneyResult1 = 0;
-                        happinessResult1 = 0;
-                    }
-                    else
-                    {
-                        // El jugador no tiene bici, paga la reparación
-                        moneyResult2 = -300;
-                        happinessResult2 = -3;
-                    }
+                    Player player = GameManager.instance.playersList[teamId];
+                    moneyResult1 = 0; // Sin coste inicial
+                    happinessResult1= -1; // Decepción por la avería
+
+                    moneyResult2 = -300; // Coste de reparación
+                    happinessResult2 = -3; // Decepción por la avería y no tener bici
+
+
+
+                    //if (CheckPlayerDecision(teamId, "BuyObject", 1))  // Comprobamos si compró bici (respuesta 1)
+                    //{
+                    //    // El jugador tiene bici, no paga la reparación
+                    //    moneyResult1 = 0;
+                    //    happinessResult1 = 0;
+                    //}
+                    //else
+                    //{
+                    //    // El jugador no tiene bici, paga la reparación
+                    //    moneyResult2 = -300;
+                    //    happinessResult2 = -3;
+                    //}
                 }
+
+                
+
                 submitButton.interactable = true;
                 break;
             case "JobOffer3":
@@ -1322,8 +1347,6 @@ public class EventManager : MonoBehaviour
                 // Por cada jugador, verificar si tiene el curso y ajustar sus consecuencias
                 foreach (int teamId in Enumerable.Range(0, GameManager.instance.playersList.Count))
                 {
-
-
 
                     Player player = GameManager.instance.playersList[teamId];
                    
