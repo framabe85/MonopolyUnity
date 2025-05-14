@@ -71,8 +71,7 @@ public class EventManager : MonoBehaviour
     [Header("Submit Button")]
     public Button submitButton;
 
-    [Header("Cursos")]
-    public List<int> cybersecurityCoursePlayers = new List<int>(); // Lista para jugadores que hacen el curso de ciberseguridad
+    
 
 
     void Start()
@@ -82,7 +81,7 @@ public class EventManager : MonoBehaviour
         submitButton.interactable = false;  // Empezar con el botón desactivado
     }
 
-    void InitializeToggles()
+    void InitializeToggles() 
     {
         int playerCount = PlayersManager.currentNumber;
 
@@ -121,7 +120,7 @@ public class EventManager : MonoBehaviour
     }
 
    void OnToggleChanged(bool isOn, int answerId, int teamId)
-{
+    {
     if (!GameManager.instance?.playersList[teamId].HasLost() ?? false)
     {
         if (isOn)
@@ -144,7 +143,7 @@ public class EventManager : MonoBehaviour
             }
         }
 
-        UpdateSubmitButtonState();
+        UpdateSubmitButtonState(); 
     }
 }
     void UpdateEventResults(int money1, int happiness1, int money2, int happiness2, int money3, int happiness3)
@@ -157,7 +156,7 @@ public class EventManager : MonoBehaviour
         happyObject3.text = happiness3.ToString();
     }
 
-    private void SetCardSprites(Sprite sprite)
+    private void SetCardSprites(Sprite sprite) 
     {
         eventImageObject.sprite = sprite;
         eventImgFront.sprite = sprite;
@@ -218,17 +217,10 @@ public class EventManager : MonoBehaviour
 
                 if (teamAnswer.teamToggles[teamId] != null)
                 {
-                    // Verifico si el jugador ya hizo el curso de ciberseguridad
-                    if ( currentCase == "Courses1" && cybersecurityCoursePlayers.Contains(teamId))
-                    {
-                        teamAnswer.teamToggles[teamId].interactable = false; // Deshabilitar el toggle
-                        teamAnswer.teamToggles[teamId].isOn = true; // Marcarlo como seleccionado
-                    }
-                    else
-                    {
-                        teamAnswer.teamToggles[teamId].gameObject.SetActive(!playerHasLost);
-                        teamAnswer.teamToggles[teamId].interactable = !playerHasLost; // Habilitar/deshabilitar según el estado del jugador
-                    }
+                    
+                    teamAnswer.teamToggles[teamId].gameObject.SetActive(!playerHasLost);
+                    teamAnswer.teamToggles[teamId].interactable = !playerHasLost; // Habilitar/deshabilitar según el estado del jugador
+                   
 
                     // Si el jugador ha perdido, limpiar su selección
                     if (playerHasLost)
@@ -316,12 +308,30 @@ public class EventManager : MonoBehaviour
         if (isAcceptOnlyCase)
         {
             // Aplicar efectos a todos los jugadores activos
-            foreach (Player player in GameManager.instance.playersList)
+            foreach (int teamId in Enumerable.Range(0, GameManager.instance.playersList.Count))
             {
-                if (!player.HasLost())
+                Player player = GameManager.instance.playersList[teamId];
+
+                if (player != null && !player.HasLost())
                 {
-                    player.Money += moneyResult2;
-                    player.Happiness += happinessResult2;
+                    if (currentCase == "CyberAttack")
+                    {
+                        if (CheckPlayerDecision(teamId, "Courses1", 1))
+                        {
+                            player.Money += moneyResult1;
+                            player.Happiness += happinessResult1;
+                        }
+                        else
+                        {
+                            player.Money += moneyResult2;
+                            player.Happiness += happinessResult2;
+                        }
+                    }
+                    else
+                    {
+                        player.Money += moneyResult2;
+                        player.Happiness += happinessResult2;
+                    }
                 }
             }
 
@@ -364,13 +374,7 @@ public class EventManager : MonoBehaviour
                     {
                         SavePlayerDecision(teamId, currentCase, answerId + 1);
 
-                        if (currentCase == "Courses1" && answerId == 0) // Respuesta 1: "Hago el curso"
-                        {
-                            if (!cybersecurityCoursePlayers.Contains(teamId)) // Evitar duplicados
-                            {
-                                cybersecurityCoursePlayers.Add(teamId); // Añadir jugador a la lista
-                            }
-                        }
+                        
 
                         switch (answerId)
                         {
@@ -442,7 +446,7 @@ public class EventManager : MonoBehaviour
     }
 
     // Método para verificar decisiones
-    private bool CheckPlayerDecision(int teamId, string caseId, params int[] validAnswers)
+    private bool CheckPlayerDecision(int teamId, string caseId, params int[] validAnswers) 
     {
         if (playerDecisions.ContainsKey(teamId) &&
             playerDecisions[teamId].ContainsKey(caseId))
@@ -1319,33 +1323,15 @@ public class EventManager : MonoBehaviour
                 foreach (int teamId in Enumerable.Range(0, GameManager.instance.playersList.Count))
                 {
 
-                    Player player = GameManager.instance.playersList[teamId];
-                    if (cybersecurityCoursePlayers.Contains(teamId))
-                    {
-                        // El jugador tiene el curso de ciberseguridad, no pierde dinero ni felicidad
-                        // No se realiza ningún cambio
-                        player.Money += 0;
-                        player.Happiness += 0;
-                    }
-                    else
-                    {
-                        // El jugador no tiene el curso, pierde dinero y felicidad
-                        player.Money -= 200;
-                        player.Happiness -= 3;
-                    }
 
-                    //if (CheckPlayerDecision(teamId, "Courses1", 1))  // Comprobamos si tiene el curso de ciberseguridad (respuesta 1)
-                    //{
-                    //    // El jugador tiene el curso de ciberseguridad por lo que pierde la mitad del dinero
-                    //    moneyResult1 = -50;
-                    //    happinessResult1 = -1;
-                    //}
-                    //else
-                    //{
-                    //    // El jugador no tiene el curso, pierde 200
-                    //    moneyResult2 = -200;
-                    //    happinessResult2 = -3;
-                    //}
+
+                    Player player = GameManager.instance.playersList[teamId];
+                   
+                    moneyResult1 = 0;
+                    happinessResult1 = 0;
+                    moneyResult2 = -200;
+                    happinessResult2 = -3;
+
                 }
                 submitButton.interactable = true;
                 break;
