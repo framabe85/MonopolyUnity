@@ -35,7 +35,7 @@ public class Player : MonoBehaviour
 
     public bool HasLost()
     {
-        bool hasLost = Money <= 0 || Happiness <= 0;
+        bool hasLost = Money <= 0;
 
         // Si el jugador ha perdido, mostrar la imagen
         if (hasLost)
