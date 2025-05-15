@@ -1211,8 +1211,8 @@ public class EventManager : MonoBehaviour
                 break;
             case "Travels1":
                 SetCardSprites(eventImages[26]);
-                prompt = @"Te proponen un viaje a un camping en la montaña. Será una experiencia más económica, en contacto con la naturaleza 
-                y alejado de las comodidades. ¿Qué decides hacer?";
+                prompt = @"Te proponen un viaje a un camping en la montaña. Será una experiencia más económica, en contacto con la naturaleza" +
+                "y alejado de las comodidades. ¿Qué decides hacer?";
                 answer1 = "Voy y disfruto la experiencia al máximo.";
                 answer2 = "Voy, pero hago lo justo para ahorrar.";
                 answer3 = "No voy y prefiero quedarme en casa.";

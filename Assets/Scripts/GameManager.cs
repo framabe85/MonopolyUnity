@@ -367,19 +367,42 @@ public class GameManager : MonoBehaviour
             {
                 routePosition = (routePosition + 1) % currentRoute.childNodeList.Count;
 
+                if (routePosition != 0) // no se pierde felicidad al pasar po el inicio
+                {
+                    foreach (Player player in playersList)
+                    {
+                        if (player.GetRegularJobBonus() > 0 && !player.HasLost())
+                        {
+                            // comienza a contar los pasos desde el inicio
+                            player.IncrementJobStepCounter();
+
+                            // pierde felicidad si ha pasado por 2 pasos
+                            if (player.ShouldLoseHappinessFromJob())
+                            {
+                                player.DecreaseHappinessFromJob();
+                                Debug.Log($"{player.TeamName} pierde 1 de felicidad por estar trabajando. Felicidad actual: {player.Happiness}");
+                            }
+                        }
+                    }
+                }
+
+
                 if (routePosition == 0)
                 {
                     foreach (Player player in playersList)
                     {
-                        if (player != null && !player.HasLost())
+                        if (player.GetRegularJobBonus() > 0)
                         {
-                            // Pago automático por trabajo
-                            if (player.GetRegularJobBonus() > 0)
-                            {
-                                player.Money += player.GetRegularJobBonus();
-                                Debug.Log($"{player.TeamName} cobra {player.GetRegularJobBonus()}€ por trabajo continuo");
-                            }
+                            player.Money += player.GetRegularJobBonus();
+
+                            int happinessToRecover = player.GetHappinessLostThisCycle() + 2;
+                            player.Happiness += happinessToRecover;
+
+                            Debug.Log($"{player.TeamName} cobra {player.GetRegularJobBonus()}€ y recupera {happinessToRecover} de felicidad.");
+
+                            player.ResetJobStepCounter();
                         }
+
                     }
                 }
 
@@ -406,9 +429,9 @@ public class GameManager : MonoBehaviour
         }
 
         // Modificamos esta parte para evitar el error
-        if (routePosition > 0 && routePosition <= currentRoute.childNodeList.Count)
+        if (routePosition >= 0 && routePosition < currentRoute.childNodeList.Count)
         {
-            int eventPosition = (routePosition - 1) % currentRoute.childNodeList.Count;
+            int eventPosition = (routePosition - 1 + currentRoute.childNodeList.Count) % currentRoute.childNodeList.Count;
             eventManagerPrefab.HandleEvent(currentRoute.childNodeList[eventPosition].gameObject.tag);
         }
 
