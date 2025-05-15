@@ -366,6 +366,24 @@ public class GameManager : MonoBehaviour
             if (Vector3.Distance(pawn.transform.position, nextPos) < 0.01f)
             {
                 routePosition = (routePosition + 1) % currentRoute.childNodeList.Count;
+
+                if (routePosition == 0)
+                {
+                    foreach (Player player in playersList)
+                    {
+                        if (player != null && !player.HasLost())
+                        {
+                            // Pago automático por trabajo
+                            if (player.GetRegularJobBonus() > 0)
+                            {
+                                player.Money += player.GetRegularJobBonus();
+                                Debug.Log($"{player.TeamName} cobra {player.GetRegularJobBonus()}€ por trabajo continuo");
+                            }
+                        }
+                    }
+                }
+
+
                 steps--;
                 shouldPlaySound = true;
             }

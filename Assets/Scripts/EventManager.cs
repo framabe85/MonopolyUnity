@@ -388,11 +388,11 @@ public class EventManager : MonoBehaviour
                     // Si acepta el trabajo (primera respuesta)
                     if (currentCase == "JobOffer1")
                     {
-                        player.SetRegularJobBonus(30);
+                        player.SetRegularJobBonus(400);
                     }
                     else if (currentCase == "JobOffer2")
                     {
-                        player.SetRegularJobBonus(50);  // Sobreescribe el bonus anterior si existía
+                        player.SetRegularJobBonus(600);  // Sobreescribe el bonus anterior si existía
                     }
                 }
             }
@@ -873,7 +873,7 @@ public class EventManager : MonoBehaviour
             case "JobOffer1":
                 SetCardSprites(eventImages[7]);
                 prompt = @"Una pizzería te ofrece trabajar como repartidor los viernes y sábados de manera continua." + 
-                @"Esto significa menos tiempo para ocio, pero tendrás un ingreso regular. ¿Qué decides hacer?";
+                @"Esto significa menos tiempo para ocio, pero tendrás un ingreso regular al dar la vuelta al tablero. ¿Qué decides hacer?";
                 answer1 = "Acepto el trabajo.";
                 answer2 = "Rechazo el trabajo y aprovecho el tiempo libre para ocio con amigos.";
                 answer3 = "Rechazo el trabajo y me quedo en casa estudiando o descansando.";
@@ -887,7 +887,7 @@ public class EventManager : MonoBehaviour
             case "JobOffer2":
                 SetCardSprites(eventImages[8]);
                 prompt = @"Un local de comida rápida te ofrece trabajar en la caja los fines de semana de manera continua." + 
-                @"Es un trabajo rutinario, pero bien remunerado. ¿Qué decides hacer?";
+                @"Es un trabajo rutinario, pero bien remunerado. Cobrarás al dar la vuelta al tablero. ¿Qué decides hacer?";
                 answer1 = "Acepto el trabajo.";
                 answer2 = "Rechazo el trabajo y salgo con amigos a un restaurante de hamburguesas.";
                 answer3 = "Rechazo el trabajo y paso el tiempo en casa con una actividad tranquila.";

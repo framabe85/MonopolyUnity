@@ -9,6 +9,7 @@ public class Player : MonoBehaviour
     public TextMeshProUGUI HappinessText;
     private int regularJobBonus = 0; //si cae en casilla de trabajo y lo acepta
     private int turnsSinceBonus = 0;
+    
     public string TeamName { get; set; }
     public float InvestmentAmount { get; set; } = 0;
 
@@ -52,6 +53,12 @@ public class Player : MonoBehaviour
         turnsSinceBonus = 0;
     }
 
+    public int GetRegularJobBonus()
+    {
+        return regularJobBonus;
+    }
+
+
     public void ProcessTurn()
     {
         if (regularJobBonus > 0)
@@ -65,4 +72,5 @@ public class Player : MonoBehaviour
             }
         }
     }
+
 }

@@ -50,7 +50,7 @@ public class DiceSideCalculator : MonoBehaviour
             }
         }
 
-        return topFace +1;
-        //return pasos;
+        //return topFace +1;
+        return pasos;
     }
 }
