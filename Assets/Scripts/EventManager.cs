@@ -211,10 +211,22 @@ public class EventManager : MonoBehaviour
             {
                 Player player = GameManager.instance.playersList[i];
                 bool playerHasLost = player.HasLost();
+                bool playerHasJob = player.HasRegularJob();
 
                 if (teamAnswer.teamToggles[i] != null)
                 {
-                    teamAnswer.teamToggles[i].gameObject.SetActive(!playerHasLost);
+                    //teamAnswer.teamToggles[i].gameObject.SetActive(!playerHasLost);
+
+                    bool toggleShouldBeActive = !playerHasLost;
+
+                    // Si es una casilla de trabajo continuo, y el jugador ya tiene uno, no dejarle elegir
+                    if ((currentCase == "JobOffer1" || currentCase == "JobOffer2") && playerHasJob)
+                    {
+                        toggleShouldBeActive = false;
+                    }
+
+                    teamAnswer.teamToggles[i].gameObject.SetActive(toggleShouldBeActive);
+
 
                     // Si el jugador ha perdido, limpiar su selección
                     if (playerHasLost)
@@ -254,11 +266,20 @@ public class EventManager : MonoBehaviour
         List<int> activePlayers = new List<int>();
         for (int i = 0; i < GameManager.instance.playersList.Count; i++)
         {
-            if (!GameManager.instance.playersList[i].HasLost())
+            Player player = GameManager.instance.playersList[i];
+
+            if (!player.HasLost())
             {
-                activePlayers.Add(i);
+                // en casillas de trabajo continuo los que ya tienen trabajo no pueden elegir
+                if ((currentCase == "JobOffer1" || currentCase == "JobOffer2") && player.HasRegularJob())
+                {
+                    continue; // ignoramos este jugador
+                }
+
+                activePlayers.Add(i); // solo deben elegir los que si están activos
             }
         }
+
 
         // Verificar si todos los jugadores activos han seleccionado
         bool allActivePlayersSelected = true;
@@ -268,6 +289,13 @@ public class EventManager : MonoBehaviour
             {
                 allActivePlayersSelected = false;
                 break;
+            }
+
+            // si todos tienen trabajo, se puede continuar igualmente
+            if ((currentCase == "JobOffer1" || currentCase == "JobOffer2") && activePlayers.Count == 0)
+            {
+                submitButton.interactable = true;
+                return;
             }
         }
 
@@ -1561,8 +1589,8 @@ public class EventManager : MonoBehaviour
                 }
                 prompt = "Ganas un premio gordo de lotería de 500€."; 
                 answer2 = "Aceptar";
-                happinessResult2 = 500;
-                moneyResult2 = 5;
+                happinessResult2 = 5;
+                moneyResult2 = 500;
                 submitButton.interactable = true;   
                 break;
             case "StartTile":

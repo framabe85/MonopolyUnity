@@ -365,27 +365,8 @@ public class GameManager : MonoBehaviour
 
             if (Vector3.Distance(pawn.transform.position, nextPos) < 0.01f)
             {
+
                 routePosition = (routePosition + 1) % currentRoute.childNodeList.Count;
-
-                if (routePosition != 0) // no se pierde felicidad al pasar po el inicio
-                {
-                    foreach (Player player in playersList)
-                    {
-                        if (player.GetRegularJobBonus() > 0 && !player.HasLost())
-                        {
-                            // comienza a contar los pasos desde el inicio
-                            player.IncrementJobStepCounter();
-
-                            // pierde felicidad si ha pasado por 2 pasos
-                            if (player.ShouldLoseHappinessFromJob())
-                            {
-                                player.DecreaseHappinessFromJob();
-                                Debug.Log($"{player.TeamName} pierde 1 de felicidad por estar trabajando. Felicidad actual: {player.Happiness}");
-                            }
-                        }
-                    }
-                }
-
 
                 if (routePosition == 0)
                 {
@@ -406,6 +387,24 @@ public class GameManager : MonoBehaviour
                     }
                 }
 
+                if (routePosition != 0) // no se pierde felicidad al pasar po el inicio
+                {
+                    foreach (Player player in playersList)
+                    {
+                        if (player.GetRegularJobBonus() > 0 && !player.HasLost())
+                        {
+                            // comienza a contar los pasos desde el inicio
+                            player.IncrementJobStepCounter();
+
+                            // pierde felicidad si ha pasado por 2 pasos
+                            if (player.ShouldLoseHappinessFromJob())
+                            {
+                                player.DecreaseHappinessFromJob();
+                                Debug.Log($"{player.TeamName} pierde 1 de felicidad por estar trabajando. Felicidad actual: {player.Happiness}");
+                            }
+                        }
+                    }
+                }
 
                 steps--;
                 shouldPlaySound = true;
@@ -437,9 +436,6 @@ public class GameManager : MonoBehaviour
 
         isMoving = false;
     }
-
-
-
 
     private Vector3 GetOffsetForCell(int cellIndex)
     {

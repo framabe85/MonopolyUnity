@@ -89,6 +89,10 @@ public class Player : MonoBehaviour
         happinessLostThisCycle += 1;
     }
 
+    public bool HasRegularJob()
+    {
+        return regularJobBonus > 0;
+    }
 
 
 
