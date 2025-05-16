@@ -98,8 +98,8 @@ public class DificultySelector : MonoBehaviour
                 break;
             
             default:
-                this.initMout = 1200;
-                this.initHappines = 15;
+                this.initMout = 1500;
+                this.initHappines = 25;
                 break;
         }
     }

@@ -9,7 +9,7 @@ public class DiceSideCalculator : MonoBehaviour
 {
     public Transform[] diceFaces;
     public Rigidbody rb;
-    private int _diceIndex = -1;
+    //private int _diceIndex = -1;
     [SerializeField]
     private bool _hasStoppedRolling;
     private bool _delayFinished;

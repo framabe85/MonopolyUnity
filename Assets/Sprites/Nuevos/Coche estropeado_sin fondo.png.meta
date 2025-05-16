@@ -144,6 +144,32 @@ TextureImporter:
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
     sprites:
@@ -534,7 +560,24 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      Coche estropeado_sin fondo_0: 3113821326760151950
+      Coche estropeado_sin fondo_1: -4071916994889382854
+      Coche estropeado_sin fondo_10: 7348573220600281517
+      Coche estropeado_sin fondo_11: -6601884551787921723
+      Coche estropeado_sin fondo_12: -341677091605954202
+      Coche estropeado_sin fondo_13: 701730098680650920
+      Coche estropeado_sin fondo_14: -3651555861770735885
+      Coche estropeado_sin fondo_15: 5237312954615165679
+      Coche estropeado_sin fondo_16: -7976593124161927557
+      Coche estropeado_sin fondo_2: -5266208674983975172
+      Coche estropeado_sin fondo_3: -1385078113464180602
+      Coche estropeado_sin fondo_4: 4430674701983265041
+      Coche estropeado_sin fondo_5: -4753492991060118900
+      Coche estropeado_sin fondo_6: 4106331576287075397
+      Coche estropeado_sin fondo_7: 6582965857878783627
+      Coche estropeado_sin fondo_8: -1382663984662330780
+      Coche estropeado_sin fondo_9: -2742141389562183807
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

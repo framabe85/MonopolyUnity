@@ -602,8 +602,8 @@ MonoBehaviour:
   myDropdown: {fileID: 282030560}
   selectedIndex: 0
   selectedText: 
-  initMout: 6000
-  initHappines: 1000
+  initMout: 1500
+  initHappines: 20
 --- !u!114 &282030560
 MonoBehaviour:
   m_ObjectHideFlags: 0
