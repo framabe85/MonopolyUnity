@@ -209,7 +209,11 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      Icono bombilla_0: 2373636909830791251
+      Icono bombilla_1: -5862242222905336446
+      Icono bombilla_2: 4258641021338939205
+      Icono bombilla_3: 8031653861081127047
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

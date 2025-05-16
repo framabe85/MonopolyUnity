@@ -134,7 +134,8 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      cajero_0: -2179474211135607850
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

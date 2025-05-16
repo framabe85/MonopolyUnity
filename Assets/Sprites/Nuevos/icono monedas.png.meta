@@ -134,7 +134,8 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      icono monedas_0: 1977154402054085131
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

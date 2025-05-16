@@ -159,7 +159,9 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      icono playa_0: -9191010241911446274
+      icono playa_1: -5427215892070370131
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

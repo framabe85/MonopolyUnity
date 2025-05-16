@@ -134,7 +134,8 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      icono devaluacion_0: -94849648300252080
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

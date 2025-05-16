@@ -134,7 +134,8 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      icono gato_0: -6507693001213720400
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

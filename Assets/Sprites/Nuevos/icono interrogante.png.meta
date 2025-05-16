@@ -159,7 +159,9 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      icono interrogante_0: 6050051470096371630
+      icono interrogante_1: 4039623907012099906
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -134,7 +134,8 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      icono robo_0: 4492274195608943946
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

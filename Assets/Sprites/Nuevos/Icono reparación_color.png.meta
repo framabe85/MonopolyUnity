@@ -134,7 +134,8 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      "Icono reparaci\xF3n_color_0": -7326707642453093563
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

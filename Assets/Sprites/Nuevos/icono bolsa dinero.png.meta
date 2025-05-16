@@ -134,7 +134,8 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      icono bolsa dinero_0: 494234607845867366
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

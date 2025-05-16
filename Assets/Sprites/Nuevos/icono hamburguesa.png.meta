@@ -134,7 +134,8 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      icono hamburguesa_0: 9168130382712296635
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

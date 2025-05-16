@@ -134,7 +134,8 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      icono emoji feliz_2_0: 1513396070820408791
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

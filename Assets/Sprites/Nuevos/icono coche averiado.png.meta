@@ -209,7 +209,11 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      icono coche averiado_0: 193591060152855127
+      icono coche averiado_1: 4856000587992757384
+      icono coche averiado_2: 687205199948648857
+      icono coche averiado_3: 6019662969103189846
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

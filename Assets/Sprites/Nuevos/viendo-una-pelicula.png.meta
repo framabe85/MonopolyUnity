@@ -134,7 +134,8 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      viendo-una-pelicula_0: 6219153148153097140
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

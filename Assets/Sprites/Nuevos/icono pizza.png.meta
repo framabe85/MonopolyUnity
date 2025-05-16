@@ -134,7 +134,8 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      icono pizza_0: -568854145065790572
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

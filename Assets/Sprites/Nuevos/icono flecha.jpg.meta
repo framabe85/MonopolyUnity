@@ -134,7 +134,8 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      icono flecha_0: 4188155213838778839
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

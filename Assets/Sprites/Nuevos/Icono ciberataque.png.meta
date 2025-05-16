@@ -134,7 +134,8 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      Icono ciberataque_0: 1224052458427778011
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

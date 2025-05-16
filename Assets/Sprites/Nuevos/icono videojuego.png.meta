@@ -134,7 +134,8 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      icono videojuego_0: 7898772828981791791
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

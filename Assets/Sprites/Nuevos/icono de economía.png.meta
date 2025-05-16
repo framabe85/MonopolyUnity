@@ -134,7 +134,8 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      "icono de econom\xEDa_0": -3315298464994741091
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -209,7 +209,11 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      paciente_0: 3725762438213292835
+      paciente_1: 2511734656832014945
+      paciente_2: -6446452016141119323
+      paciente_3: -5214528658757364271
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

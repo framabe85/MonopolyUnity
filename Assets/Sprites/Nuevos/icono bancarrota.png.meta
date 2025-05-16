@@ -159,7 +159,9 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      icono bancarrota_0: -1483574797226550994
+      icono bancarrota_1: -5885341009394066465
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

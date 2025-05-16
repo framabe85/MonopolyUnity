@@ -134,7 +134,8 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      Coche estropeado_0: -9091076916610663118
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

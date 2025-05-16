@@ -134,7 +134,8 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      Icono anillo_0: 3026521880495975076
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

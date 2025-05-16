@@ -134,7 +134,8 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      icono repartidor_0: -5516539953894166813
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

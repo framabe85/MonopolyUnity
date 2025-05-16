@@ -134,7 +134,8 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      Icono oferta_0: -8276281926989252019
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -134,7 +134,8 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      Emoji_ficha_tablero_0: 4056869061053744508
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

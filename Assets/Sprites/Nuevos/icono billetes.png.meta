@@ -134,7 +134,8 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      icono billetes_0: 8289535213193485340
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

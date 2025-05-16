@@ -184,7 +184,10 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      feria copia_0: 265221751116686622
+      feria copia_1: 7450087430016465878
+      feria copia_2: 3586616929507346785
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

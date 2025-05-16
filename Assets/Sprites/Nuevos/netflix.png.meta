@@ -134,7 +134,8 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      netflix_0: -3352980098345358038
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

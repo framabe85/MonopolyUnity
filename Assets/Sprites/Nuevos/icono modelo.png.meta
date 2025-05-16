@@ -384,7 +384,18 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      icono modelo_0: -1118439698135438342
+      icono modelo_1: -1287073094829214684
+      icono modelo_10: 165237889239146451
+      icono modelo_2: 5233806681720298837
+      icono modelo_3: 7947256818067559739
+      icono modelo_4: -8722857063740184624
+      icono modelo_5: -6945148303326205647
+      icono modelo_6: 7158333810057751511
+      icono modelo_7: 5802295955872695002
+      icono modelo_8: -2741468179108312728
+      icono modelo_9: 5369937979565012478
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

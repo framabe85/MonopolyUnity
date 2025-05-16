@@ -259,7 +259,13 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      icono camping_0: 1162973922238135151
+      icono camping_1: 613385234170197757
+      icono camping_2: 9121779895294553732
+      icono camping_3: 9193041858174804962
+      icono camping_4: -1727428319112918787
+      icono camping_5: -1089753999043548442
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
