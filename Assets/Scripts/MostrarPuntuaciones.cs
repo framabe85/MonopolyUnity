@@ -68,7 +68,7 @@ public class MostrarPuntuaciones : MonoBehaviour
             string emoji = "😊 ";
             string porcentaje = $"{rankingFinal[i].media:F1}%".PadLeft(6);
 
-            texto.text = $"<mspace=0.45em>{posicion} {nombre} {dinero} + {numFelicidad} {emoji}→ </mspace><b>{porcentaje}</b>";
+            texto.text = $"<mspace=0.45em>{posicion} {nombre} {dinero} + {numFelicidad} {emoji} → </mspace><b>{porcentaje}</b>";
         }
 
     }
