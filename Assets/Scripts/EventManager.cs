@@ -51,6 +51,7 @@ public class EventManager : MonoBehaviour
     public List<int> cardsOffComBox = new List<int>();//creo una lista para guardar las opciones que se desactivan
     public List<int> cardsOffLuck = new List<int>();//creo una lista para guardar las opciones que se desactivan
     
+    
     [Header("Audio")]
     public AudioSource audioSource;
     public AudioClip cardActivatedSound;
@@ -70,6 +71,8 @@ public class EventManager : MonoBehaviour
     [Header("Submit Button")]
     public Button submitButton;
 
+    
+
 
     void Start()
     {
@@ -78,7 +81,7 @@ public class EventManager : MonoBehaviour
         submitButton.interactable = false;  // Empezar con el botón desactivado
     }
 
-    void InitializeToggles()
+    void InitializeToggles() 
     {
         int playerCount = PlayersManager.currentNumber;
 
@@ -117,7 +120,7 @@ public class EventManager : MonoBehaviour
     }
 
    void OnToggleChanged(bool isOn, int answerId, int teamId)
-{
+    {
     if (!GameManager.instance?.playersList[teamId].HasLost() ?? false)
     {
         if (isOn)
@@ -140,7 +143,7 @@ public class EventManager : MonoBehaviour
             }
         }
 
-        UpdateSubmitButtonState();
+        UpdateSubmitButtonState(); 
     }
 }
     void UpdateEventResults(int money1, int happiness1, int money2, int happiness2, int money3, int happiness3)
@@ -153,7 +156,7 @@ public class EventManager : MonoBehaviour
         happyObject3.text = happiness3.ToString();
     }
 
-    private void SetCardSprites(Sprite sprite)
+    private void SetCardSprites(Sprite sprite) 
     {
         eventImageObject.sprite = sprite;
         eventImgFront.sprite = sprite;
@@ -205,19 +208,21 @@ public class EventManager : MonoBehaviour
     {
         if (teamAnswer == null) return;
 
-        for (int i = 0; i < teamAnswer.teamToggles.Count; i++)
+        for (int teamId = 0; teamId < teamAnswer.teamToggles.Count; teamId++)
         {
-            if (i < GameManager.instance.playersList.Count)
+            if (teamId < GameManager.instance.playersList.Count)
             {
-                Player player = GameManager.instance.playersList[i];
+                Player player = GameManager.instance.playersList[teamId];
                 bool playerHasLost = player.HasLost();
                 bool playerHasJob = player.HasRegularJob();
 
-                if (teamAnswer.teamToggles[i] != null)
+                if (teamAnswer.teamToggles[teamId] != null)
                 {
                     //teamAnswer.teamToggles[i].gameObject.SetActive(!playerHasLost);
 
                     bool toggleShouldBeActive = !playerHasLost;
+
+                    
 
                     // Si es una casilla de trabajo continuo, y el jugador ya tiene uno, no dejarle elegir
                     if ((currentCase == "JobOffer1" || currentCase == "JobOffer2") && playerHasJob)
@@ -225,32 +230,36 @@ public class EventManager : MonoBehaviour
                         toggleShouldBeActive = false;
                     }
 
-                    teamAnswer.teamToggles[i].gameObject.SetActive(toggleShouldBeActive);
+                    //teamAnswer.teamToggles[teamId].gameObject.SetActive(toggleShouldBeActive);
+
+                    teamAnswer.teamToggles[teamId].gameObject.SetActive(!playerHasLost);
+                    teamAnswer.teamToggles[teamId].interactable = !playerHasLost; // Habilitar/deshabilitar según el estado del jugador
 
 
                     // Si el jugador ha perdido, limpiar su selección
                     if (playerHasLost)
                     {
-                        teamAnswer.teamToggles[i].isOn = false;
-                        if (selectedToggles.ContainsKey(i))
+                        teamAnswer.teamToggles[teamId].isOn = false;
+                        if (selectedToggles.ContainsKey(teamId))
                         {
-                            selectedToggles.Remove(i);
+                            selectedToggles.Remove(teamId);
                         }
                     }
                 }
             }
             else
             {
-                if (teamAnswer.teamToggles[i] != null)
+                if (teamAnswer.teamToggles[teamId] != null)
                 {
-                    teamAnswer.teamToggles[i].gameObject.SetActive(false);
-                    teamAnswer.teamToggles[i].isOn = false;
+                    teamAnswer.teamToggles[teamId].gameObject.SetActive(false);
+                    teamAnswer.teamToggles[teamId].isOn = false;
                 }
             }
         }
 
         UpdateSubmitButtonState();
     }
+
 
 
     private void UpdateSubmitButtonState()
@@ -329,12 +338,43 @@ public class EventManager : MonoBehaviour
         if (isAcceptOnlyCase)
         {
             // Aplicar efectos a todos los jugadores activos
-            foreach (Player player in GameManager.instance.playersList)
+            foreach (int teamId in Enumerable.Range(0, GameManager.instance.playersList.Count))
             {
-                if (!player.HasLost())
+                Player player = GameManager.instance.playersList[teamId];
+
+                if (player != null && !player.HasLost())
                 {
-                    player.Money += moneyResult2;
-                    player.Happiness += happinessResult2;
+                    if (currentCase == "CyberAttack")
+                    {
+                        if (CheckPlayerDecision(teamId, "Courses1", 1) )
+                        {
+                            player.Money += moneyResult1;
+                            player.Happiness += happinessResult1;
+                        }
+                        else
+                        {
+                            player.Money += moneyResult2;
+                            player.Happiness += happinessResult2;
+                        }
+                    }
+                    else if(currentCase == "FaultTile")
+                    {
+                        if (CheckPlayerDecision(teamId, "BuyPet1", 1,2))
+                        {
+                            player.Money += moneyResult1;
+                            player.Happiness += happinessResult1;
+                        }
+                        else
+                        {
+                            player.Money += moneyResult2;
+                            player.Happiness += happinessResult2;
+                        }
+                    }
+                    else
+                    {
+                        player.Money += moneyResult2;
+                        player.Happiness += happinessResult2;
+                    }
                 }
             }
 
@@ -376,6 +416,8 @@ public class EventManager : MonoBehaviour
                     if (teamAnswers[answerId].teamToggles.Contains(teamSelection.Value))
                     {
                         SavePlayerDecision(teamId, currentCase, answerId + 1);
+
+                        
 
                         switch (answerId)
                         {
@@ -447,7 +489,7 @@ public class EventManager : MonoBehaviour
     }
 
     // Método para verificar decisiones
-    private bool CheckPlayerDecision(int teamId, string caseId, params int[] validAnswers)
+    private bool CheckPlayerDecision(int teamId, string caseId, params int[] validAnswers) 
     {
         if (playerDecisions.ContainsKey(teamId) &&
             playerDecisions[teamId].ContainsKey(caseId))
@@ -1106,19 +1148,31 @@ public class EventManager : MonoBehaviour
                 }
                 foreach (int teamId in Enumerable.Range(0, GameManager.instance.playersList.Count))
                 {
-                    if (CheckPlayerDecision(teamId, "BuyObject", 1))  // Comprobamos si compró bici (respuesta 1)
-                    {
-                        // El jugador tiene bici, no paga la reparación
-                        moneyResult1 = 0;
-                        happinessResult1 = 0;
-                    }
-                    else
-                    {
-                        // El jugador no tiene bici, paga la reparación
-                        moneyResult2 = -300;
-                        happinessResult2 = -3;
-                    }
+                    Player player = GameManager.instance.playersList[teamId];
+                    moneyResult1 = 0; // Sin coste inicial
+                    happinessResult1= -1; // Decepción por la avería
+
+                    moneyResult2 = -300; // Coste de reparación
+                    happinessResult2 = -3; // Decepción por la avería y no tener bici
+
+
+
+                    //if (CheckPlayerDecision(teamId, "BuyObject", 1))  // Comprobamos si compró bici (respuesta 1)
+                    //{
+                    //    // El jugador tiene bici, no paga la reparación
+                    //    moneyResult1 = 0;
+                    //    happinessResult1 = 0;
+                    //}
+                    //else
+                    //{
+                    //    // El jugador no tiene bici, paga la reparación
+                    //    moneyResult2 = -300;
+                    //    happinessResult2 = -3;
+                    //}
                 }
+
+                
+
                 submitButton.interactable = true;
                 break;
             case "JobOffer3":
@@ -1306,18 +1360,14 @@ public class EventManager : MonoBehaviour
                 // Por cada jugador, verificar si tiene el curso y ajustar sus consecuencias
                 foreach (int teamId in Enumerable.Range(0, GameManager.instance.playersList.Count))
                 {
-                    if (CheckPlayerDecision(teamId, "Courses1", 1))  // Comprobamos si tiene el curso de ciberseguridad (respuesta 1)
-                    {
-                        // El jugador tiene el curso de ciberseguridad por lo que pierde la mitad del dinero
-                        moneyResult1 = -50;
-                        happinessResult1 = -1;
-                    }
-                    else
-                    {
-                        // El jugador no tiene el curso, pierde 200
-                        moneyResult2 = -200;
-                        happinessResult2 = -3;
-                    }
+
+                    Player player = GameManager.instance.playersList[teamId];
+                   
+                    moneyResult1 = 0;
+                    happinessResult1 = 0;
+                    moneyResult2 = -200;
+                    happinessResult2 = -3;
+
                 }
                 submitButton.interactable = true;
                 break;
@@ -1406,8 +1456,8 @@ public class EventManager : MonoBehaviour
                         toggle.gameObject.SetActive(false);
                     }
                 }
-                string coursesMessage = "";
-                //bool anyEconomyCourse = false;
+                //string coursesMessage = "";
+                bool anyEconomyCourse = false;
                 bool anyFinanceCourse = false;
                 bool anyNoCourse = false;
 
