@@ -222,18 +222,14 @@ public class EventManager : MonoBehaviour
 
                     bool toggleShouldBeActive = !playerHasLost;
 
-                    
-
                     // Si es una casilla de trabajo continuo, y el jugador ya tiene uno, no dejarle elegir
                     if ((currentCase == "JobOffer1" || currentCase == "JobOffer2") && playerHasJob)
                     {
                         toggleShouldBeActive = false;
                     }
 
-                    //teamAnswer.teamToggles[teamId].gameObject.SetActive(toggleShouldBeActive);
-
-                    teamAnswer.teamToggles[teamId].gameObject.SetActive(!playerHasLost);
-                    teamAnswer.teamToggles[teamId].interactable = !playerHasLost; // Habilitar/deshabilitar según el estado del jugador
+                    teamAnswer.teamToggles[teamId].gameObject.SetActive(toggleShouldBeActive);
+                    teamAnswer.teamToggles[teamId].interactable = toggleShouldBeActive;
 
 
                     // Si el jugador ha perdido, limpiar su selección
@@ -292,19 +288,20 @@ public class EventManager : MonoBehaviour
 
         // Verificar si todos los jugadores activos han seleccionado
         bool allActivePlayersSelected = true;
+
+        // si todos tienen trabajo, se puede continuar igualmente
+        if ((currentCase == "JobOffer1" || currentCase == "JobOffer2") && activePlayers.Count == 0)
+        {
+            submitButton.interactable = true;
+            return;
+        }
+
         foreach (int activePlayerId in activePlayers)
         {
             if (!selectedToggles.ContainsKey(activePlayerId))
             {
                 allActivePlayersSelected = false;
                 break;
-            }
-
-            // si todos tienen trabajo, se puede continuar igualmente
-            if ((currentCase == "JobOffer1" || currentCase == "JobOffer2") && activePlayers.Count == 0)
-            {
-                submitButton.interactable = true;
-                return;
             }
         }
 
