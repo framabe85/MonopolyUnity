@@ -1,5 +1,6 @@
 using UnityEngine;
 using TMPro;
+using UnityEngine.UI;
 
 public class Player : MonoBehaviour
 {
@@ -13,6 +14,12 @@ public class Player : MonoBehaviour
     private int stepsSinceLastJobPay = 0;
     private int happinessLostThisCycle = 0;
 
+    public Image iconTrabajo;
+    public Image iconBici;
+    public Image iconCiber;
+    public Image iconSeguro;
+    public Image iconFinan;
+
 
     public string TeamName { get; set; }
     public float InvestmentAmount { get; set; } = 0;
@@ -25,6 +32,14 @@ public class Player : MonoBehaviour
         Happiness = initialHappiness;
         if (MoneyText != null) MoneyText.text = Money.ToString();
         if (HappinessText != null) HappinessText.text = Happiness.ToString();
+
+        Color apagado = new Color(1, 1, 1, 0.25f);
+
+        if (iconTrabajo != null) iconTrabajo.color = apagado;
+        if (iconBici != null) iconBici.color = apagado;
+        if (iconCiber != null) iconCiber.color = apagado;
+        if (iconSeguro != null) iconSeguro.color = apagado;
+        if (iconFinan != null) iconFinan.color = apagado;
     }
 
     void Update()

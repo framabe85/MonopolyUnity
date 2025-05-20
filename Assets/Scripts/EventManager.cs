@@ -431,6 +431,39 @@ public class EventManager : MonoBehaviour
                                 player.Happiness += happinessResult3;
                                 break;
                         }
+
+                        // se activa icono de bici si acepta
+
+                        if (currentCase == "BuyPet1" && (answerId == 0 || answerId == 1))
+                        {
+                            if (player.iconBici != null)
+                                player.iconBici.color = Color.white;
+                        }
+
+                        // se activa icono de curso de ciberseguridad
+
+                        if (currentCase == "Courses1" && answerId == 0)
+                        {
+                            if (player.iconCiber != null)
+                                player.iconCiber.color = Color.white;
+                        }
+
+                        // se activa icono de seguro si acepta
+
+                        if (currentCase == "Courses2" && answerId == 0)
+                        {
+                            if (player.iconSeguro != null)
+                                player.iconSeguro.color = Color.white;
+                        }
+
+                        // se activa icono de curso de financas si acepta
+
+                        if (currentCase == "Travels" && answerId == 0)
+                        {
+                            if (player.iconFinan != null)
+                                player.iconFinan.color = Color.white;
+                        }
+
                         break;
                     }
                 }
@@ -456,10 +489,17 @@ public class EventManager : MonoBehaviour
                     if (currentCase == "JobOffer1")
                     {
                         player.SetRegularJobBonus(400);
+
+                        if (player.iconTrabajo != null)
+                            player.iconTrabajo.color = Color.white;
+
                     }
                     else if (currentCase == "JobOffer2")
                     {
                         player.SetRegularJobBonus(600);  // Sobreescribe el bonus anterior si existía
+
+                        if (player.iconTrabajo != null)
+                            player.iconTrabajo.color = Color.white;
                     }
                 }
             }
