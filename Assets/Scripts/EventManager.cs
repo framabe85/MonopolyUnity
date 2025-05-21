@@ -229,7 +229,52 @@ public class EventManager : MonoBehaviour
                     {
                         toggleShouldBeActive = false;
                     }
-
+                    
+                 
+                    else if ((currentCase == "Courses1"))
+                    {
+                        if (CheckPlayerDecision(teamId, "Courses1", 1))
+                        {
+                            // Si ya eligió la opción 1, dejar el toggle seleccionado y deshabilitarlo, pero permitir seleccionar otros
+                            teamAnswer.teamToggles[teamId].isOn = true;
+                            teamAnswer.teamToggles[teamId].interactable = false;
+                        }
+                        else
+                        {
+                            teamAnswer.teamToggles[teamId].interactable = true;
+                        }
+                    }
+                    else if ((currentCase == "Courses2"))
+                    {
+                        if (CheckPlayerDecision(teamId, "Courses2", 1))
+                        {
+                            teamAnswer.teamToggles[teamId].isOn = true;
+                            teamAnswer.teamToggles[teamId].interactable = false;
+                        }
+                        else
+                        {
+                            teamAnswer.teamToggles[teamId].interactable = true;
+                        }
+                    }
+                    else if ((currentCase == "BuyPet1"))
+                    {
+                        if (CheckPlayerDecision(teamId, "BuyPet1", 1))
+                        {
+                            teamAnswer.teamToggles[teamId].isOn = true;
+                            teamAnswer.teamToggles[teamId].interactable = false;
+                        }
+                        else if (CheckPlayerDecision(teamId, "BuyPet1", 2))
+                        {
+                            teamAnswer.teamToggles[teamId].isOn = true;
+                            teamAnswer.teamToggles[teamId].interactable = false;
+                        }
+                        else
+                        {
+                            teamAnswer.teamToggles[teamId].interactable = true;
+                        }
+                    }
+                  
+                   
                     //teamAnswer.teamToggles[teamId].gameObject.SetActive(toggleShouldBeActive);
 
                     teamAnswer.teamToggles[teamId].gameObject.SetActive(!playerHasLost);
