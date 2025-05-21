@@ -10,6 +10,7 @@ public class Player : MonoBehaviour
     public TextMeshProUGUI HappinessText;
     private int regularJobBonus = 0; //si cae en casilla de trabajo y lo acepta
     private int turnsSinceBonus = 0;
+    public string jobSource = ""; // "JobOffer1" o "JobOffer2"
 
     private int stepsSinceLastJobPay = 0;
     private int happinessLostThisCycle = 0;
@@ -66,9 +67,10 @@ public class Player : MonoBehaviour
         return hasLost;
     }
 
-    public void SetRegularJobBonus(int newBonus)
+    public void SetRegularJobBonus(int newBonus, string origin)
     {
         regularJobBonus = newBonus;
+        jobSource = origin;
         turnsSinceBonus = 0;
     }
 
@@ -109,6 +111,12 @@ public class Player : MonoBehaviour
         return regularJobBonus > 0;
     }
 
+    public void ReceiveInitialHalfJobPayment()
+    {
+        int halfPay = regularJobBonus / 2;
+        Money += halfPay;
+        Debug.Log("Cobro inicial por aceptar trabajo: " + halfPay + "€");
+    }
 
 
     public void ProcessTurn()
