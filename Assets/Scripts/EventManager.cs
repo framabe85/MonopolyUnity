@@ -1716,6 +1716,17 @@ public class EventManager : MonoBehaviour
             GameManager.instance.mainCamera.gameObject.SetActive(true);
         }
         GameManager.instance.EndTurn();
+        // Si la casilla era la de 500€, mostramos inversión después
+        if (currentCase == "Rise1")
+        {
+            GameManager.instance.StartCoroutine(MostrarInversionDespuesDePremio());
+        }
+
+    }
+    private IEnumerator MostrarInversionDespuesDePremio()
+    {
+        yield return new WaitForSeconds(0.3f); // Puedes ajustar este tiempo
+        GameManager.instance.MostrarTarjetasInversionTodosJugadores();
     }
 
     public void ResetCard()

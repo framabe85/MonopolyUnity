@@ -36,6 +36,10 @@ public class GameManager : MonoBehaviour
 
     public GameObject playerCards;
 
+    public InversionVueltaCard inversionVueltaCard;
+    public int currentPlayerIndex = 0;
+
+
 
 
 
@@ -318,6 +322,9 @@ public class GameManager : MonoBehaviour
     {
         if (isMoving) yield break;
         isMoving = true;
+
+
+
         bool shouldPlaySound = true;
 
         if (mainCamera != null && pawnCamera != null)
@@ -385,6 +392,16 @@ public class GameManager : MonoBehaviour
                         }
 
                     }
+                    MostrarTarjetasInversionTodosJugadores(); // ⬅️ Función que recorre todos los jugadores
+                    
+
+                    /*// ✅ NUEVO: Mostrar la tarjeta de inversión por vuelta
+                    Player jugadorActual = playersList[currentPlayerIndex];
+                    inversionVueltaCard.MostrarPanel(jugadorActual, () =>
+                    {
+                        Debug.Log("Inversión por vuelta completada.");
+                        // Aquí podrías continuar con lo que necesites tras cerrar el panel
+                    });*/
                 }
 
                 if (routePosition != 0) // no se pierde felicidad al pasar po el inicio
@@ -434,8 +451,29 @@ public class GameManager : MonoBehaviour
             eventManagerPrefab.HandleEvent(currentRoute.childNodeList[eventPosition].gameObject.tag);
         }
 
+      
+
+
         isMoving = false;
     }
+
+    public void MostrarTarjetasInversionTodosJugadores(int index = 0)
+    {
+        if (index >= playersList.Count)
+        {
+            Debug.Log("Todos los jugadores han hecho su inversión por vuelta.");
+            puedeLanzarDado = true; // ✅ Si quieres bloquear el dado hasta que todos inviertan
+            return;
+        }
+
+        Player jugador = playersList[index];
+        inversionVueltaCard.MostrarPanel(jugador, () =>
+        {
+            MostrarTarjetasInversionTodosJugadores(index + 1);
+        });
+    }
+
+
 
     private Vector3 GetOffsetForCell(int cellIndex)
     {
