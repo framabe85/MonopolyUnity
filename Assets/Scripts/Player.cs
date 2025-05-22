@@ -1,5 +1,6 @@
 using UnityEngine;
 using TMPro;
+using UnityEngine.UI;
 
 public class Player : MonoBehaviour
 {
@@ -9,9 +10,16 @@ public class Player : MonoBehaviour
     public TextMeshProUGUI HappinessText;
     private int regularJobBonus = 0; //si cae en casilla de trabajo y lo acepta
     private int turnsSinceBonus = 0;
+    public string jobSource = ""; // "JobOffer1" o "JobOffer2"
 
     private int stepsSinceLastJobPay = 0;
     private int happinessLostThisCycle = 0;
+
+    public Image iconTrabajo;
+    public Image iconBici;
+    public Image iconCiber;
+    public Image iconSeguro;
+    public Image iconFinan;
 
 
     public string TeamName { get; set; }
@@ -25,6 +33,14 @@ public class Player : MonoBehaviour
         Happiness = initialHappiness;
         if (MoneyText != null) MoneyText.text = Money.ToString();
         if (HappinessText != null) HappinessText.text = Happiness.ToString();
+
+        Color apagado = new Color(1, 1, 1, 0.25f);
+
+        if (iconTrabajo != null) iconTrabajo.color = apagado;
+        if (iconBici != null) iconBici.color = apagado;
+        if (iconCiber != null) iconCiber.color = apagado;
+        if (iconSeguro != null) iconSeguro.color = apagado;
+        if (iconFinan != null) iconFinan.color = apagado;
     }
 
     void Update()
@@ -51,9 +67,10 @@ public class Player : MonoBehaviour
         return hasLost;
     }
 
-    public void SetRegularJobBonus(int newBonus)
+    public void SetRegularJobBonus(int newBonus, string origin)
     {
         regularJobBonus = newBonus;
+        jobSource = origin;
         turnsSinceBonus = 0;
     }
 
@@ -94,6 +111,12 @@ public class Player : MonoBehaviour
         return regularJobBonus > 0;
     }
 
+    public void ReceiveInitialHalfJobPayment()
+    {
+        int halfPay = regularJobBonus / 2;
+        Money += halfPay;
+        Debug.Log("Cobro inicial por aceptar trabajo: " + halfPay + "€");
+    }
 
 
     public void ProcessTurn()

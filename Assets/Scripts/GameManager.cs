@@ -530,7 +530,7 @@ public class GameManager : MonoBehaviour
         foreach (Player player in playersList)
         {
             player.Initialize(1000, 100);  // Dinero y felicidad iniciales
-            player.SetRegularJobBonus(0);  // Resetear bonus de trabajo
+            player.SetRegularJobBonus(0, "");  // Resetear bonus de trabajo
         }
 
 
