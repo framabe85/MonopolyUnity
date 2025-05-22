@@ -225,15 +225,74 @@ public class EventManager : MonoBehaviour
                     // Si es una casilla de trabajo continuo, y el jugador ya tiene uno, no dejarle elegir
                     if ((currentCase == "JobOffer1" || currentCase == "JobOffer2") && playerHasJob)
                     {
+                        // Solo desactivamos si ya tiene trabajo EN LA MISMA casilla
+                        if (player.jobSource == currentCase)
+                        {
+                            toggleShouldBeActive = false;
+                        }
+                    }
+
+
+                    teamAnswer.teamToggles[teamId].gameObject.SetActive(toggleShouldBeActive);
+
+
+                    // Si es una casilla de trabajo continuo, y el jugador ya tiene uno, no dejarle elegir
+                    if ((currentCase == "JobOffer1" || currentCase == "JobOffer2") && playerHasJob)
+                    {
                         if (player.jobSource == currentCase)
                         {
                             toggleShouldBeActive = false; // misma casilla, no puede cambiar
                         }
                     }
 
-                    teamAnswer.teamToggles[teamId].gameObject.SetActive(toggleShouldBeActive);
-                    teamAnswer.teamToggles[teamId].interactable = toggleShouldBeActive;
+                    else if (currentCase == "Courses1")
+                    {
+                        if (CheckPlayerDecision(teamId, "Courses1", 1))
+                        {
+                            // Si ya eligió la opción 1, dejar el toggle seleccionado y deshabilitarlo, pero permitir seleccionar otros
+                            teamAnswer.teamToggles[teamId].isOn = true;
+                            teamAnswer.teamToggles[teamId].interactable = false;
+                        }
+                        else
+                        {
+                            teamAnswer.teamToggles[teamId].interactable = true;
+                        }
+                    }
 
+                    else if (currentCase == "Courses2")
+                    {
+                        if (CheckPlayerDecision(teamId, "Courses2", 1))
+                        {
+                            teamAnswer.teamToggles[teamId].isOn = true;
+                            teamAnswer.teamToggles[teamId].interactable = false;
+                        }
+                        else
+                        {
+                            teamAnswer.teamToggles[teamId].interactable = true;
+                        }
+                    }
+
+                    else if (currentCase == "BuyPet1")
+                    {
+                        // Si el jugador ya eligió la opción 1 o 2, desactiva todos sus toggles en BuyPet1
+                        if (CheckPlayerDecision(teamId, "BuyPet1", 1))
+                        {
+                            teamAnswer.teamToggles[teamId].isOn = true;
+                            teamAnswer.teamToggles[teamId].interactable = false;
+                            SavePlayerDecision(teamId, currentCase, 1);
+                        }
+                        else if (CheckPlayerDecision(teamId, "BuyPet1", 2))
+                        {
+                            teamAnswer.teamToggles[teamId].isOn = true;
+                            teamAnswer.teamToggles[teamId].interactable = false;
+                            SavePlayerDecision(teamId, currentCase, 2);
+                        }
+                       
+                        else
+                        {
+                            teamAnswer.teamToggles[teamId].interactable = true;
+                        }
+                    }
 
                     // Si el jugador ha perdido, limpiar su selección
                     if (playerHasLost)
@@ -245,6 +304,10 @@ public class EventManager : MonoBehaviour
                         }
                     }
                 }
+
+                /*teamAnswer.teamToggles[teamId].gameObject.SetActive(!playerHasLost);
+                teamAnswer.teamToggles[teamId].interactable = !playerHasLost;*/
+
             }
             else
             {
@@ -370,6 +433,33 @@ public class EventManager : MonoBehaviour
                             player.Happiness += happinessResult2;
                         }
                     }
+                    else if ( currentCase == "Ruins")
+                    {
+                        if (CheckPlayerDecision(teamId, "Courses2", 1))
+                        {
+                            player.Money += moneyResult1;
+                            player.Happiness += happinessResult1;
+                        }
+                        else
+                        {
+                            player.Money += moneyResult2;
+                            player.Happiness += happinessResult2;
+                        }
+                    }
+                    else if (currentCase == "Ruins2")
+                    {
+                        if (CheckPlayerDecision(teamId, "Courses2", 1))
+                        {
+                            player.Money += moneyResult1;
+                            player.Happiness += happinessResult1;
+                        }
+                        else
+                        {
+                            player.Money += moneyResult2;
+                            player.Happiness += happinessResult2;
+                        }
+                    }
+
                     else
                     {
                         player.Money += moneyResult2;
@@ -496,13 +586,6 @@ public class EventManager : MonoBehaviour
                     // Si acepta el trabajo (primera respuesta)
                     if (currentCase == "JobOffer1")
                     {
-                        if (currentCase == "JobOffer1")
-                        {
-                            player.SetRegularJobBonus(400,"");
-                            if (player.iconTrabajo != null)
-                                player.iconTrabajo.color = Color.white;
-                        }
-
                         bool isFirstJob = !player.HasRegularJob();
                         bool isJobSwitch = player.HasRegularJob() && player.jobSource == "JobOffer2";
 
@@ -514,18 +597,14 @@ public class EventManager : MonoBehaviour
                             {
                                 player.ReceiveInitialHalfJobPayment();
                             }
-                        }
-                    }
-                    if (currentCase == "JobOffer2")
-                    {
 
-                        if (currentCase == "JobOffer2")
-                        {
-                            player.SetRegularJobBonus(600,"");
                             if (player.iconTrabajo != null)
                                 player.iconTrabajo.color = Color.white;
                         }
+                    }
 
+                    if (currentCase == "JobOffer2")
+                    {
                         bool isFirstJob = !player.HasRegularJob();
                         bool isJobSwitch = player.HasRegularJob() && player.jobSource == "JobOffer1";
 
@@ -537,8 +616,12 @@ public class EventManager : MonoBehaviour
                             {
                                 player.ReceiveInitialHalfJobPayment();
                             }
+
+                            if (player.iconTrabajo != null)
+                                player.iconTrabajo.color = Color.white;
                         }
                     }
+
 
                 }
             }
@@ -1030,7 +1113,7 @@ public class EventManager : MonoBehaviour
                 moneyResult2 = -55;
                 happinessResult2 = 3; 
                 moneyResult3 = 0; 
-                happinessResult3 = 2; 
+                happinessResult3 = 0; 
                 break;
             case "JobOffer2":
                 SetCardSprites(eventImages[8]);
@@ -1044,7 +1127,7 @@ public class EventManager : MonoBehaviour
                 moneyResult2 = -20;
                 happinessResult2 = 0; 
                 moneyResult3 = 0; 
-                happinessResult3 = 1;
+                happinessResult3 = 0;
                 break;
             case "JustHappened":
                 isAcceptOnlyCase = true;
@@ -1435,40 +1518,44 @@ public class EventManager : MonoBehaviour
                         toggle.gameObject.SetActive(false);
                     }
                 }
-                // Por cada jugador, verificar si tiene el curso y ajustar sus consecuencias
-                foreach (int teamId in Enumerable.Range(0, GameManager.instance.playersList.Count))
-                {
+                
+                
 
-                    Player player = GameManager.instance.playersList[teamId];
-                   
                     moneyResult1 = 0;
                     happinessResult1 = 0;
                     moneyResult2 = -200;
                     happinessResult2 = -4;
 
-                }
+                
                 submitButton.interactable = true;
                 break;
             case "Ruins":
                 SetCardSprites(eventImages[31]);
                 isAcceptOnlyCase = true;
-                firstAnswer.SetActive(false);
-                firstAnswerBox.SetActive(false);
                 thirdAnswer.SetActive(false);
                 thirdAnswerBox.SetActive(false);
-                // Desactivar paneles no necesarios
-                teamAnswers[0].answerPanel.SetActive(false);
-                teamAnswers[2].answerPanel.SetActive(false);
-                // Activar solo panel central sin toggles
-                teamAnswers[1].answerPanel.SetActive(true);
-                foreach (var toggle in teamAnswers[1].teamToggles)
+                
+               
+                prompt = @"Has sido víctima de un robo. Aunque nadie resultó herido, te han sustraído algunas de tus pertenencias, y eso afecta a tu felicidad...¿O tenias un seguro contratado?";
+                
+                answer1 = "Menos mal que contrate el seguro";
+                answer2 = "Me temo que no tengo seguro";
+
+                foreach (var teamAnswers in teamAnswers)
                 {
-                    toggle.gameObject.SetActive(false);
+                    foreach (var toggle in teamAnswers.teamToggles)
+                    {
+                        toggle.gameObject.SetActive(false);
+                    }
                 }
-                prompt = @"Has sido víctima de un robo. Aunque nadie resultó herido, te han sustraído algunas de tus pertenencias, y eso afecta a tu felicidad.";
-                answer2 = "Aceptar";
-                moneyResult2 = -200;
-                happinessResult2 = -4;
+                
+                
+                moneyResult1 = 0;
+                happinessResult1 = 6;
+                moneyResult2 = -300;
+                happinessResult2 = -3;
+              
+
                 submitButton.interactable = true;
                 break;
             case "Ruins1":
@@ -1510,23 +1597,19 @@ public class EventManager : MonoBehaviour
                 break;
             case "Ruins2":
                 SetCardSprites(eventImages[33]);
-                prompt = "Te enfrentas a una pérdida de dinero importante. " +
-                "Malas decisiones financieras, inversiones fallidas o grandes deudas han llevado tus cuentas al límite. ";
-
+                //prompt = "Te enfrentas a una pérdida de dinero importante. " +
+                //"Malas decisiones financieras, inversiones fallidas o grandes deudas han llevado tus cuentas al límite. ";
+                prompt = "Has sufrido una perdidad de dinero importante. Pero tranquilo, en caso de tener el seguro contratado, esto no supondrá un problema.";
                 // Mantener los tres paneles visibles
-                firstAnswer.SetActive(false);
-                secondAnswer.SetActive(true);
-                thirdAnswer.SetActive(true);
-                firstAnswerBox.SetActive(false);
-                secondAnswerBox.SetActive(true);
-                thirdAnswerBox.SetActive(true);
-
-                // Activar los paneles de respuesta
-                teamAnswers[0].answerPanel.SetActive(false);
-                teamAnswers[1].answerPanel.SetActive(true);
-                teamAnswers[2].answerPanel.SetActive(true);
-
-                // Desactivar todos los toggles
+                
+                isAcceptOnlyCase = true;
+                
+                thirdAnswer.SetActive(false);
+                thirdAnswerBox.SetActive(false);
+                
+                answer1 = "Tengo seguro, no pasa nada";
+                answer2 = "¡Ouch! No tengo seguro";
+            // Desactivar todos los toggles
                 foreach (var teamAnswer in teamAnswers)
                 {
                     foreach (var toggle in teamAnswer.teamToggles)
@@ -1534,52 +1617,74 @@ public class EventManager : MonoBehaviour
                         toggle.gameObject.SetActive(false);
                     }
                 }
-                //string coursesMessage = "";
-                bool anyEconomyCourse = false;
-                bool anyFinanceCourse = false;
-                bool anyNoCourse = false;
 
-                // Verificar qué tipos de jugadores tenemos
-                foreach (int teamId in Enumerable.Range(0, GameManager.instance.playersList.Count))
-                {
-                    //bool hasEconomyCourse = CheckPlayerDecision(teamId, "Courses2", 1);
-                    bool hasFinanceCourse = CheckPlayerDecision(teamId, "Courses", 1);
+                moneyResult1 = -0;
+                happinessResult1 = 6;
+                moneyResult2 = -400;
+                happinessResult2 = -4;
 
-                    if (hasFinanceCourse)
-                    {
-                        anyFinanceCourse = true;
-                        moneyResult2 = -150;
-                        happinessResult2 = -3;
-                    }
-                    if (!hasFinanceCourse)
-                    {
-                        anyNoCourse = true;
-                        moneyResult3 = -300;
-                        happinessResult3 = -6;
-                    }
-                }
+              //*** version anterior ***
+              //* 
+              //  //string coursesMessage = "";
+              //  bool anyEconomyCourse = false;
+              //  bool anyFinanceCourse = false;
+              //  bool anyNoCourse = false;
 
-                if (anyFinanceCourse)
-                {
-                    answer2 = "Jugadores con curso de finanzas: Pierden 150€ y 2 de felicidad";
-                }
-                else
-                {
-                    answer2 = "Ningún jugador tiene curso de finanzas";
-                    teamAnswers[1].answerPanel.SetActive(false);
-                }
+              //  // Verificar qué tipos de jugadores tenemos
+              //  foreach (int teamId in Enumerable.Range(0, GameManager.instance.playersList.Count))
+              //  {
+              //      bool hasEconomyCourse = CheckPlayerDecision(teamId, "Courses2", 1);
+              //      bool hasFinanceCourse = CheckPlayerDecision(teamId, "Courses", 1);
 
-                if (anyNoCourse)
-                {
-                    answer3 = "Jugadores sin cursos: Pierden 300€ y 5 de felicidad";
-                    teamAnswers[2].answerPanel.SetActive(false);
-                }
-                /*else
-                {
-                    answer3 = "Todos los jugadores tienen algún curso";
-                    teamAnswers[2].answerPanel.SetActive(false);
-                }*/
+              //      /*if (hasEconomyCourse)
+              //      {
+              //          anyEconomyCourse = true;
+              //          moneyResult1 = -500;
+              //          happinessResult1 = -3;
+              //      }*/
+              //  if (hasFinanceCourse)
+              //      {
+              //          anyFinanceCourse = true;
+              //          moneyResult2 = -150;
+              //          happinessResult2 = -2;
+              //      }
+              //      if (!hasEconomyCourse && !hasFinanceCourse)
+              //      {
+              //          anyNoCourse = true;
+              //          moneyResult3 = -300;
+              //          happinessResult3 = -5;
+              //      }
+              //  }
+              //  /*if (anyEconomyCourse)
+              //  {
+              //      answer1 = "Jugadores con curso de economía: Pierden 500€ y 3 de felicidad";
+              //  }
+              //  else
+              //  {
+              //      answer1 = "Ningún jugador tiene curso de economía";
+              //      teamAnswers[0].answerPanel.SetActive(false);
+              //  }*/
 
+              //  if (anyFinanceCourse)
+              //  {
+              //      answer2 = "Jugadores con curso de finanzas: Pierden 150€ y 2 de felicidad";
+              //  }
+              //  else
+              //  {
+              //      answer2 = "Ningún jugador tiene curso de finanzas";
+              //      teamAnswers[1].answerPanel.SetActive(false);
+              //  }
+
+              //  if (anyNoCourse)
+              //  {
+              //      answer3 = "Jugadores sin cursos: Pierden 300€ y 5 de felicidad";
+              //  }
+              //  else
+              //  {
+              //      answer3 = "Todos los jugadores tienen algún curso";
+              //      teamAnswers[2].answerPanel.SetActive(false);
+              //  }
+                
                 submitButton.interactable = true;
                 break;
             case "SpecialSaleTile3":
@@ -1709,7 +1814,7 @@ public class EventManager : MonoBehaviour
                 submitButton.interactable = true;   
                 break;
             case "StartTile":
-                SetCardSprites(eventImages[39]); ;
+                SetCardSprites(eventImages[39]);
                 break;
 
         }
@@ -1781,6 +1886,8 @@ public class EventManager : MonoBehaviour
             GameManager.instance.mainCamera.gameObject.SetActive(true);
         }
         GameManager.instance.EndTurn();
+  
+
     }
 
     public void ResetCard()
