@@ -36,6 +36,12 @@ public class GameManager : MonoBehaviour
 
     public GameObject playerCards;
 
+    public InversionVueltaCard inversionVueltaCard;
+    public int currentPlayerIndex = 0;
+   
+
+
+
 
 
 
@@ -318,6 +324,9 @@ public class GameManager : MonoBehaviour
     {
         if (isMoving) yield break;
         isMoving = true;
+
+
+
         bool shouldPlaySound = true;
 
         if (mainCamera != null && pawnCamera != null)
@@ -368,7 +377,7 @@ public class GameManager : MonoBehaviour
 
                 routePosition = (routePosition + 1) % currentRoute.childNodeList.Count;
 
-                if (routePosition == 0)
+                if (routePosition == 1)
                 {
                     foreach (Player player in playersList)
                     {
@@ -385,7 +394,11 @@ public class GameManager : MonoBehaviour
                         }
 
                     }
+                    MostrarTarjetasInversionTodosJugadores(); // ⬅️ Función que recorre todos los jugadores
+                    
                 }
+                
+
 
                 if (routePosition != 0) // no se pierde felicidad al pasar po el inicio
                 {
@@ -409,6 +422,8 @@ public class GameManager : MonoBehaviour
                 steps--;
                 shouldPlaySound = true;
             }
+            
+
 
             // Verificar si hemos llegado a 40 pasos totales
             /*if (totalSteps >= 40)
@@ -434,8 +449,30 @@ public class GameManager : MonoBehaviour
             eventManagerPrefab.HandleEvent(currentRoute.childNodeList[eventPosition].gameObject.tag);
         }
 
+      
+
+
         isMoving = false;
     }
+    public void MostrarTarjetasInversionTodosJugadores(int index = 0)
+    {
+        
+        if (index >= playersList.Count)
+        {
+            Debug.Log("Todos los jugadores han hecho su inversión por vuelta.");
+            puedeLanzarDado = true; // ✅ Si quieres bloquear el dado hasta que todos inviertan
+            return;
+        }
+
+        Player jugador = playersList[index];
+        //Debug.Log($"→ Mostrando panel para {jugador.TeamName}");
+        inversionVueltaCard.MostrarPanel(jugador, () =>
+        {
+            MostrarTarjetasInversionTodosJugadores(index + 1);
+        });
+    }
+
+
 
     private Vector3 GetOffsetForCell(int cellIndex)
     {
@@ -530,7 +567,7 @@ public class GameManager : MonoBehaviour
         foreach (Player player in playersList)
         {
             player.Initialize(1000, 100);  // Dinero y felicidad iniciales
-            player.SetRegularJobBonus(0);  // Resetear bonus de trabajo
+            player.SetRegularJobBonus(0, "");  // Resetear bonus de trabajo
         }
 
 
