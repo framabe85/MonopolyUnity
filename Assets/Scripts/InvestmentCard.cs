@@ -22,7 +22,9 @@ public class InvestmentCard : MonoBehaviour
     void Start()
     {
         // Buscar todos los jugadores
-        players.AddRange(FindObjectsOfType<Player>());
+        //players.AddRange(FindObjectsOfType<Player>()); 1
+        players.AddRange(FindObjectsByType<Player>(FindObjectsSortMode.InstanceID));
+
 
         if (players.Count == 0)
         {
@@ -131,8 +133,10 @@ public class InvestmentCard : MonoBehaviour
             Debug.Log("Todos los jugadores han realizado su inversión.");
             GameManager.instance.puedeLanzarDado = true;//bloquea el lanzar el dado pulsando Space hasta que todos los jugadores acaben su inversion
             Debug.Log("puedeLanzarDado ACTIVADO desde AcceptInvestment");
-            GameObject.FindObjectOfType<GameTimer>().tiempoActivo = true;//hace que el tiempo empiece a contar cuando todos los jugadores acaben su inversion
-            GameTimer timer = GameObject.FindObjectOfType<GameTimer>();
+            GameObject.FindFirstObjectByType<GameTimer>().tiempoActivo = true;//hace que el tiempo empiece a contar cuando todos los jugadores acaben su inversion 2
+            //GameTimer timer = GameObject.FindObjectOfType<GameTimer>(); 3
+            GameTimer timer = GameObject.FindFirstObjectByType<GameTimer>();
+
             timer.tiempoActivo = true;
             timer.SendMessage("UpdateTimerUI");
         }
@@ -158,8 +162,12 @@ public class InvestmentCard : MonoBehaviour
             Debug.Log("Todos los jugadores han realizado su inversión o la han cancelado.");
             GameManager.instance.puedeLanzarDado = true;//bloquea el lanzar el dado pulsando Space hasta que todos los jugadores acaben su inversion
             Debug.Log("puedeLanzarDado ACTIVADO desde InvestmentCard");
-            GameObject.FindObjectOfType<GameTimer>().tiempoActivo = true;//hace que el tiempo empiece a contar cuando todos los jugadores acaben su inversion
-            GameTimer timer = GameObject.FindObjectOfType<GameTimer>();
+            //GameObject.FindObjectOfType<GameTimer>().tiempoActivo = true;//hace que el tiempo empiece a contar cuando todos los jugadores acaben su inversion 4
+            GameTimer timer = Object.FindFirstObjectByType<GameTimer>();
+
+            //GameTimer timer = GameObject.FindObjectOfType<GameTimer>(); 5
+            GameObject.FindFirstObjectByType<GameTimer>().tiempoActivo = true;
+
             timer.tiempoActivo = true;
             timer.SendMessage("UpdateTimerUI");
 

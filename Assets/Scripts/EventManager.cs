@@ -1691,7 +1691,7 @@ public class EventManager : MonoBehaviour
                 submitButton.interactable = true;   
                 break;
             case "StartTile":
-                SetCardSprites(eventImages[39]); ;
+                SetCardSprites(eventImages[39]);
                 break;
 
         }
@@ -1763,6 +1763,8 @@ public class EventManager : MonoBehaviour
             GameManager.instance.mainCamera.gameObject.SetActive(true);
         }
         GameManager.instance.EndTurn();
+  
+
     }
 
     public void ResetCard()
