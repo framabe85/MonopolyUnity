@@ -222,16 +222,19 @@ public class EventManager : MonoBehaviour
 
                     bool toggleShouldBeActive = !playerHasLost;
 
-                    
+                    //teamAnswer.teamToggles[teamId].gameObject.SetActive(toggleShouldBeActive);
+
+                    teamAnswer.teamToggles[teamId].gameObject.SetActive(!playerHasLost);
+                    teamAnswer.teamToggles[teamId].interactable = !playerHasLost; // Habilitar/deshabilitar según el estado del jugador
+
 
                     // Si es una casilla de trabajo continuo, y el jugador ya tiene uno, no dejarle elegir
                     if ((currentCase == "JobOffer1" || currentCase == "JobOffer2") && playerHasJob)
                     {
                         toggleShouldBeActive = false;
                     }
-                    
-                 
-                    else if ((currentCase == "Courses1"))
+
+                    else if (currentCase == "Courses1")
                     {
                         if (CheckPlayerDecision(teamId, "Courses1", 1))
                         {
@@ -244,7 +247,8 @@ public class EventManager : MonoBehaviour
                             teamAnswer.teamToggles[teamId].interactable = true;
                         }
                     }
-                    else if ((currentCase == "Courses2"))
+
+                    else if (currentCase == "Courses2")
                     {
                         if (CheckPlayerDecision(teamId, "Courses2", 1))
                         {
@@ -256,14 +260,11 @@ public class EventManager : MonoBehaviour
                             teamAnswer.teamToggles[teamId].interactable = true;
                         }
                     }
-                    else if ((currentCase == "BuyPet1"))
+
+                    else if (currentCase == "BuyPet1")
                     {
-                        if (CheckPlayerDecision(teamId, "BuyPet1", 1))
-                        {
-                            teamAnswer.teamToggles[teamId].isOn = true;
-                            teamAnswer.teamToggles[teamId].interactable = false;
-                        }
-                        else if (CheckPlayerDecision(teamId, "BuyPet1", 2))
+                        // Si el jugador ya eligió la opción 1 o 2, desactiva todos sus toggles en BuyPet1
+                        if (CheckPlayerDecision(teamId, "BuyPet1", 1) || CheckPlayerDecision(teamId, "BuyPet1", 2))
                         {
                             teamAnswer.teamToggles[teamId].isOn = true;
                             teamAnswer.teamToggles[teamId].interactable = false;
@@ -273,13 +274,8 @@ public class EventManager : MonoBehaviour
                             teamAnswer.teamToggles[teamId].interactable = true;
                         }
                     }
-                  
-                   
-                    //teamAnswer.teamToggles[teamId].gameObject.SetActive(toggleShouldBeActive);
 
-                    teamAnswer.teamToggles[teamId].gameObject.SetActive(!playerHasLost);
-                    teamAnswer.teamToggles[teamId].interactable = !playerHasLost; // Habilitar/deshabilitar según el estado del jugador
-
+                    
 
                     // Si el jugador ha perdido, limpiar su selección
                     if (playerHasLost)
