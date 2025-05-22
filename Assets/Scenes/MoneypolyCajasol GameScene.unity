@@ -10922,6 +10922,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   MoneyText: {fileID: 1037029841}
   HappinessText: {fileID: 2068029117}
+  jobSource: 
   iconTrabajo: {fileID: 227448324}
   iconBici: {fileID: 686683973}
   iconCiber: {fileID: 1111159282}
@@ -19991,6 +19992,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   MoneyText: {fileID: 1430144969}
   HappinessText: {fileID: 638379728}
+  jobSource: 
   iconTrabajo: {fileID: 471422151}
   iconBici: {fileID: 2049713707}
   iconCiber: {fileID: 468505851}
@@ -21282,6 +21284,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   MoneyText: {fileID: 1685084878}
   HappinessText: {fileID: 896479821}
+  jobSource: 
   iconTrabajo: {fileID: 1211729463}
   iconBici: {fileID: 1187509556}
   iconCiber: {fileID: 1809110138}
@@ -23533,6 +23536,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   MoneyText: {fileID: 942106140}
   HappinessText: {fileID: 559596255}
+  jobSource: 
   iconTrabajo: {fileID: 951494762}
   iconBici: {fileID: 470945185}
   iconCiber: {fileID: 731981323}
@@ -25778,8 +25782,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e0ed0767154d67544b61aa7c3b5710a4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  tooltipMessage: Curso de finanzas
-  tooltipPanel: {fileID: 1517676234}
 --- !u!1 &1624443232
 GameObject:
   m_ObjectHideFlags: 0
@@ -26351,6 +26353,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   MoneyText: {fileID: 1624443234}
   HappinessText: {fileID: 750938237}
+  jobSource: 
   iconTrabajo: {fileID: 1000297608}
   iconBici: {fileID: 364001532}
   iconCiber: {fileID: 632678363}
@@ -28111,6 +28114,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   MoneyText: {fileID: 1588505478}
   HappinessText: {fileID: 1627193044}
+  jobSource: 
   iconTrabajo: {fileID: 1073926451}
   iconBici: {fileID: 553483665}
   iconCiber: {fileID: 2108227812}
