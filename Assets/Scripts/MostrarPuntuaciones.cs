@@ -23,9 +23,11 @@ public class MostrarPuntuaciones : MonoBehaviour
         {
             if (DatosPuntuaciones.felicidad[i] > 0)
             {
+                int dineroTotal = DatosPuntuaciones.puntos[i] + DatosPuntuaciones.inversion[i];
+
                 ranking.Add((
                     DatosPuntuaciones.nombres[i],
-                    DatosPuntuaciones.puntos[i],
+                    dineroTotal,
                     DatosPuntuaciones.felicidad[i]
                 ));
             }

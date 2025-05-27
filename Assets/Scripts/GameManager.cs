@@ -206,22 +206,25 @@ public class GameManager : MonoBehaviour
         List<string> nombres = new List<string>();
         List<int> puntos = new List<int>();
         List<int> felicidad = new List<int>();
+        List<int> inversiones = new List<int>();
 
         foreach (Player player in playersList)
         {
             nombres.Add(player.TeamName);
             puntos.Add(player.Money);
             felicidad.Add(player.Happiness);
+            inversiones.Add(Mathf.FloorToInt(player.InvestmentAmount));
         }
 
         DatosPuntuaciones.nombres = nombres;
         DatosPuntuaciones.puntos = puntos;
         DatosPuntuaciones.felicidad = felicidad;
+        DatosPuntuaciones.inversion = inversiones;
 
         Debug.Log("Puntuaciones guardadas:");
         for (int i = 0; i < DatosPuntuaciones.nombres.Count; i++)
         {
-            Debug.Log($"{DatosPuntuaciones.nombres[i]} - {DatosPuntuaciones.puntos[i]}€ y {DatosPuntuaciones.felicidad[i]}");
+            Debug.Log($"{DatosPuntuaciones.nombres[i]} - {DatosPuntuaciones.puntos[i]}€ + {DatosPuntuaciones.inversion[i]}€ de inversión, Felicidad: {DatosPuntuaciones.felicidad[i]}"); ;
         }
     }
 
@@ -384,16 +387,21 @@ public class GameManager : MonoBehaviour
                         if (player.GetRegularJobBonus() > 0)
                         {
                             player.Money += player.GetRegularJobBonus();
-
                             int happinessToRecover = player.GetHappinessLostThisCycle() + 2;
                             player.Happiness += happinessToRecover;
 
-                            Debug.Log($"{player.TeamName} cobra {player.GetRegularJobBonus()}€ y recupera {happinessToRecover} de felicidad.");
+                            // mensaje para el popup cuando los jugadores cobran
+                            string mensaje = $"¡Día de cobro! {player.TeamName} cobra {player.GetRegularJobBonus()}€ y recupera {happinessToRecover} de felicidad";
+                            FindObjectOfType<TopPopupManager>().ShowPopup(mensaje);
+
+
+                            Debug.Log($"¡Día de cobro! {player.TeamName} cobra {player.GetRegularJobBonus()}€ y recupera {happinessToRecover} de felicidad.");
 
                             player.ResetJobStepCounter();
                         }
 
                     }
+
                     MostrarTarjetasInversionTodosJugadores(); // ⬅️ Función que recorre todos los jugadores
                     
                 }

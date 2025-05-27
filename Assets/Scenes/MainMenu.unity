@@ -2832,6 +2832,10 @@ PrefabInstance:
       propertyPath: m_Sprite
       value: 
       objectReference: {fileID: -3370414059521044732, guid: 0c94852d54b916243b97ee4b0e124527, type: 3}
+    - target: {fileID: 2455658576912566310, guid: bc98a1842ea47ab4395cab1438471442, type: 3}
+      propertyPath: m_SortingOrder
+      value: -79
+      objectReference: {fileID: 0}
     - target: {fileID: 4861598659570297922, guid: bc98a1842ea47ab4395cab1438471442, type: 3}
       propertyPath: m_Name
       value: Scenery

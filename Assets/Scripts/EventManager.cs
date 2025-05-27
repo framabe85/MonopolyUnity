@@ -838,7 +838,7 @@ public class EventManager : MonoBehaviour
                             break;
                         case 2:
                             answer2 = "Recibes una multa de trafico por circular manipulando el teléfono movil";
-                            moneyResult2 = -600;
+                            moneyResult2 = -400;
                             happinessResult2 = -7;
                             cardsOffLuck.Add(naLuck);
                             break;
@@ -880,14 +880,14 @@ public class EventManager : MonoBehaviour
                             break;
                         case 9:
                             answer2 = "Cuidado con el Fishing! Caiste en una estafa, ¡nunca des tus datos bancarios a nadie!";
-                            moneyResult2 = -600;
-                            happinessResult2 = -9;
+                            moneyResult2 = -300;
+                            happinessResult2 = -5;
                             cardsOffLuck.Add(naLuck);
                             break;
                         case 10:
                             answer2 = "¡Qué suerte! Ganas un bonus por el trabajo bien hecho.";
-                            moneyResult2 = 500;
-                            happinessResult2 = 8;
+                            moneyResult2 = 400;
+                            happinessResult2 = 6;
                             cardsOffLuck.Add(naLuck);
                             break;
                     }
@@ -1280,7 +1280,7 @@ public class EventManager : MonoBehaviour
                 SetCardSprites(eventImages[18]);
                 thirdAnswer.SetActive(false);
                 thirdAnswerBox.SetActive(false);
-                prompt = @"Tienes la opción de contratar un seguro del hogar." + 
+                prompt = @"Tienes la opción de contratar un seguro del hogar. " + 
                 "¿Cuál es tu decisión?";
                 answer1 = "Contrato el seguro";
                 answer2 = "De momento prefiero no contratarlo";
