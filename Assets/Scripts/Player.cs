@@ -1,6 +1,7 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 using TMPro;
 using UnityEngine.UI;
+using System.Collections;
 
 public class Player : MonoBehaviour
 {
@@ -21,11 +22,11 @@ public class Player : MonoBehaviour
     public Image iconSeguro;
     public Image iconFinan;
 
+    public Color CardColor { get; set; }
+
 
     public string TeamName { get; set; }
     public float InvestmentAmount { get; set; } = 0;
-
-
 
     public void Initialize(int initialMoney, int initialHappiness)
     {
@@ -45,7 +46,7 @@ public class Player : MonoBehaviour
 
     void Update()
     {
-        if (MoneyText != null) MoneyText.text = Money.ToString() + "€";
+        if (MoneyText != null) MoneyText.text = Money.ToString() + "â‚¬";
         if (HappinessText != null) HappinessText.text = Happiness.ToString();
     }
 
@@ -56,7 +57,7 @@ public class Player : MonoBehaviour
         // Si el jugador ha perdido, mostrar la imagen
         if (hasLost)
         {
-            // Obtener el índice del jugador
+            // Obtener el Ã­ndice del jugador
             int playerIndex = GameManager.instance.playersList.IndexOf(this);
             if (playerIndex >= 0 && playerIndex < GameManager.instance.lostImages.Count)
             {
@@ -115,7 +116,7 @@ public class Player : MonoBehaviour
     {
         int halfPay = regularJobBonus / 2;
         Money += halfPay;
-        Debug.Log("Cobro inicial por aceptar trabajo: " + halfPay + "€");
+        Debug.Log("Cobro inicial por aceptar trabajo: " + halfPay + "â‚¬");
     }
 
 
@@ -128,9 +129,12 @@ public class Player : MonoBehaviour
             {
                 Money += regularJobBonus;
                 turnsSinceBonus = 0;
-                Debug.Log($"Bonus de {regularJobBonus}€ por trabajo");
+                Debug.Log($"Bonus de {regularJobBonus}â‚¬ por trabajo");
             }
         }
     }
+
+   
+
 
 }

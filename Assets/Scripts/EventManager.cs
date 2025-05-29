@@ -222,10 +222,18 @@ public class EventManager : MonoBehaviour
 
                     bool toggleShouldBeActive = !playerHasLost;
 
-                    //teamAnswer.teamToggles[teamId].gameObject.SetActive(toggleShouldBeActive);
+                    // Si es una casilla de trabajo continuo, y el jugador ya tiene uno, no dejarle elegir
+                    if ((currentCase == "JobOffer1" || currentCase == "JobOffer2") && playerHasJob)
+                    {
+                        // Solo desactivamos si ya tiene trabajo EN LA MISMA casilla
+                        if (player.jobSource == currentCase)
+                        {
+                            toggleShouldBeActive = false;
+                        }
+                    }
 
-                    teamAnswer.teamToggles[teamId].gameObject.SetActive(!playerHasLost);
-                    teamAnswer.teamToggles[teamId].interactable = !playerHasLost; // Habilitar/deshabilitar según el estado del jugador
+
+                    teamAnswer.teamToggles[teamId].gameObject.SetActive(toggleShouldBeActive);
 
 
                     // Si es una casilla de trabajo continuo, y el jugador ya tiene uno, no dejarle elegir
@@ -286,8 +294,6 @@ public class EventManager : MonoBehaviour
                         }
                     }
 
-                    
-
                     // Si el jugador ha perdido, limpiar su selección
                     if (playerHasLost)
                     {
@@ -298,6 +304,10 @@ public class EventManager : MonoBehaviour
                         }
                     }
                 }
+
+                /*teamAnswer.teamToggles[teamId].gameObject.SetActive(!playerHasLost);
+                teamAnswer.teamToggles[teamId].interactable = !playerHasLost;*/
+
             }
             else
             {
@@ -542,7 +552,7 @@ public class EventManager : MonoBehaviour
                                 player.iconSeguro.color = Color.white;
                         }
 
-                        // se activa icono de curso de financas si acepta
+                        // se activa icono de curso de finanzas si acepta
 
                         if (currentCase == "Travels" && answerId == 0)
                         {
@@ -587,8 +597,12 @@ public class EventManager : MonoBehaviour
                             {
                                 player.ReceiveInitialHalfJobPayment();
                             }
+
+                            if (player.iconTrabajo != null)
+                                player.iconTrabajo.color = Color.white;
                         }
                     }
+
                     if (currentCase == "JobOffer2")
                     {
                         bool isFirstJob = !player.HasRegularJob();
@@ -602,8 +616,12 @@ public class EventManager : MonoBehaviour
                             {
                                 player.ReceiveInitialHalfJobPayment();
                             }
+
+                            if (player.iconTrabajo != null)
+                                player.iconTrabajo.color = Color.white;
                         }
                     }
+
 
                 }
             }
@@ -820,7 +838,7 @@ public class EventManager : MonoBehaviour
                             break;
                         case 2:
                             answer2 = "Recibes una multa de trafico por circular manipulando el teléfono movil";
-                            moneyResult2 = -600;
+                            moneyResult2 = -400;
                             happinessResult2 = -7;
                             cardsOffLuck.Add(naLuck);
                             break;
@@ -862,14 +880,14 @@ public class EventManager : MonoBehaviour
                             break;
                         case 9:
                             answer2 = "Cuidado con el Fishing! Caiste en una estafa, ¡nunca des tus datos bancarios a nadie!";
-                            moneyResult2 = -600;
-                            happinessResult2 = -9;
+                            moneyResult2 = -300;
+                            happinessResult2 = -5;
                             cardsOffLuck.Add(naLuck);
                             break;
                         case 10:
                             answer2 = "¡Qué suerte! Ganas un bonus por el trabajo bien hecho.";
-                            moneyResult2 = 500;
-                            happinessResult2 = 8;
+                            moneyResult2 = 400;
+                            happinessResult2 = 6;
                             cardsOffLuck.Add(naLuck);
                             break;
                     }
@@ -900,6 +918,8 @@ public class EventManager : MonoBehaviour
                 thirdAnswerBox.SetActive(false);
                 prompt = "No hay efecto en esta casilla.";
                 answer2 = "Aceptar";
+                moneyResult2 = 0;
+                happinessResult2 = 0;
                 foreach (var teamAnswers in teamAnswers)
                 {
                     foreach (var toggle in teamAnswers.teamToggles)
@@ -1093,7 +1113,7 @@ public class EventManager : MonoBehaviour
                 moneyResult2 = -55;
                 happinessResult2 = 3; 
                 moneyResult3 = 0; 
-                happinessResult3 = 2; 
+                happinessResult3 = 0; 
                 break;
             case "JobOffer2":
                 SetCardSprites(eventImages[8]);
@@ -1107,7 +1127,7 @@ public class EventManager : MonoBehaviour
                 moneyResult2 = -20;
                 happinessResult2 = 0; 
                 moneyResult3 = 0; 
-                happinessResult3 = 1;
+                happinessResult3 = 0;
                 break;
             case "JustHappened":
                 isAcceptOnlyCase = true;
@@ -1117,6 +1137,8 @@ public class EventManager : MonoBehaviour
                 thirdAnswerBox.SetActive(false);
                 prompt = "No hay efecto en esta casilla.";
                 answer2 = "Aceptar";
+                moneyResult2 = 0;
+                happinessResult2 = 0;
                 foreach (var teamAnswers in teamAnswers)
                 {
                     foreach (var toggle in teamAnswers.teamToggles)
@@ -1124,8 +1146,6 @@ public class EventManager : MonoBehaviour
                         toggle.gameObject.SetActive(false);
                     }
                 }
-                moneyResult2 =0; 
-                happinessResult2 = 0; 
                 submitButton.interactable = true;
                 break;
             case "BuyObject":
@@ -1260,7 +1280,7 @@ public class EventManager : MonoBehaviour
                 SetCardSprites(eventImages[18]);
                 thirdAnswer.SetActive(false);
                 thirdAnswerBox.SetActive(false);
-                prompt = @"Tienes la opción de contratar un seguro del hogar." + 
+                prompt = @"Tienes la opción de contratar un seguro del hogar. " + 
                 "¿Cuál es tu decisión?";
                 answer1 = "Contrato el seguro";
                 answer2 = "De momento prefiero no contratarlo";
@@ -1679,7 +1699,7 @@ public class EventManager : MonoBehaviour
                 moneyResult2 = -40;
                 happinessResult2 = 1;  // Felicidad menor porque a tu primo le ha costado más
                 moneyResult3 = 0;
-                happinessResult3 = -5; // He tardado mucho y me he hecho daño
+                happinessResult3 = -3; // He tardado mucho y me he hecho daño
                 break;
             case "MisteryTile3":
                 SetCardSprites(eventImages[35]);
@@ -1744,6 +1764,7 @@ public class EventManager : MonoBehaviour
                     toggle.gameObject.SetActive(false);
                 }
                 prompt = "Encuentras 100€ inesperadamente.";
+                answer2 = "¡Qué suerte!";
                 moneyResult2 = 100;
                 happinessResult2 = 2;
                 submitButton.interactable = true;   
