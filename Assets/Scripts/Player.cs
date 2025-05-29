@@ -22,12 +22,11 @@ public class Player : MonoBehaviour
     public Image iconSeguro;
     public Image iconFinan;
 
+    public Color CardColor { get; set; }
 
 
     public string TeamName { get; set; }
     public float InvestmentAmount { get; set; } = 0;
-
-
 
     public void Initialize(int initialMoney, int initialHappiness)
     {

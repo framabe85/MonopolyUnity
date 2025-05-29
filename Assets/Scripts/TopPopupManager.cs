@@ -10,7 +10,20 @@ public class TopPopupManager : MonoBehaviour
     public CanvasGroup canvasGroup;
     public RectTransform panelRect;
 
-    private Queue<string> messageQueue = new Queue<string>();
+    private class PopupData
+    {
+        public string message;
+        public Color backgroundColor;
+
+        public PopupData(string msg, Color bg)
+        {
+            message = msg;
+            backgroundColor = bg;
+        }
+    }
+
+    private Queue<PopupData> messageQueue = new Queue<PopupData>();
+
     private bool isShowing = false;
 
     private Vector2 startPosition;
@@ -23,9 +36,9 @@ public class TopPopupManager : MonoBehaviour
     }
 
     // funcion para mostrar popup en gamemanager
-    public void ShowPopup(string message)
+    public void ShowPopup(string message, Color backgroundColor)
     {
-        messageQueue.Enqueue(message);
+        messageQueue.Enqueue(new PopupData(message, backgroundColor));
         if (!isShowing)
         {
             StartCoroutine(ProcessQueue());
@@ -39,8 +52,11 @@ public class TopPopupManager : MonoBehaviour
 
         while (messageQueue.Count > 0)
         {
-            string msg = messageQueue.Dequeue();
-            popupText.text = msg;
+            PopupData data = messageQueue.Dequeue();
+            popupText.text = data.message;
+            panel.GetComponent<UnityEngine.UI.Image>().color = data.backgroundColor;
+            popupText.color = (data.backgroundColor.grayscale < 0.5f) ? Color.white : Color.black;
+
             panel.SetActive(true);
             canvasGroup.alpha = 0;
             panelRect.anchoredPosition = startPosition;

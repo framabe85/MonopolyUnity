@@ -43,7 +43,7 @@ public class InvestmentCard : MonoBehaviour
         investmentErrorText.text = "";
         investmentErrorText.gameObject.SetActive(false);
 
-        Invoke("ShowInvestmentPanel", 1f);
+        Invoke("ShowInvestmentPanel", 0.5f);
     }
 
     void ShowInvestmentPanel()

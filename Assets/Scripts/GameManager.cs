@@ -144,6 +144,18 @@ public class GameManager : MonoBehaviour
                 //AQUI ABAJO PARA QUE CADA JUGADOR TENGA SU NOMBRE EN LAS PUNTUACIONES  
 
                 player.TeamName = ContinuePlySelect.teamNames[i];
+
+                Color[] coloresEquipos = {
+                    new Color32(0xF4, 0x35, 0x45, 255), // P1: #F43545
+                    new Color32(0xFF, 0x99, 0x00, 255), // P2: #FF9900
+                    new Color32(0xFC, 0xDA, 0x19, 255), // P3: #FCDA19
+                    new Color32(0x00, 0xCC, 0x66, 255), // P4: #00CC66
+                    new Color32(0x4F, 0x64, 0xCF, 255), // P5: #4F64CF
+                    new Color32(0xB8, 0x5B, 0xE2, 255)  // P6: #B85BE2
+                };
+
+                player.CardColor = coloresEquipos[i];
+
                 playersList.Add(player);
 
              // Activar la carta
@@ -349,6 +361,12 @@ public class GameManager : MonoBehaviour
         while (steps > 0)
         {
             Vector3 currentPos = pawn.transform.position;
+
+            Debug.Log($"eventManagerPrefab: {eventManagerPrefab}");
+            Debug.Log($"currentRoute: {currentRoute}");
+            Debug.Log($"childNodeList Count: {currentRoute?.childNodeList?.Count}");
+            Debug.Log($"eventPosition: {routePosition}");
+
             Vector3 nextPos = currentRoute.childNodeList[routePosition].position + GetOffsetForCell(routePosition);
 
             if (shouldPlaySound)
@@ -392,7 +410,7 @@ public class GameManager : MonoBehaviour
 
                             // mensaje para el popup cuando los jugadores cobran
                             string mensaje = $"¡Día de cobro! {player.TeamName} cobra {player.GetRegularJobBonus()}€ y recupera {happinessToRecover} de felicidad";
-                            FindObjectOfType<TopPopupManager>().ShowPopup(mensaje);
+                            FindObjectOfType<TopPopupManager>().ShowPopup(mensaje, player.CardColor);
 
 
                             Debug.Log($"¡Día de cobro! {player.TeamName} cobra {player.GetRegularJobBonus()}€ y recupera {happinessToRecover} de felicidad.");
