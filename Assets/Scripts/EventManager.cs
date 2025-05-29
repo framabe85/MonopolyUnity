@@ -249,7 +249,7 @@ public class EventManager : MonoBehaviour
                         if (CheckPlayerDecision(teamId, "Courses1", 1))
                         {
                             // Si ya eligió la opción 1, dejar el toggle seleccionado y deshabilitarlo, pero permitir seleccionar otros
-                            teamAnswer.teamToggles[teamId].isOn = true;
+                            teamAnswer.teamToggles[teamId].isOn = false;
                             teamAnswer.teamToggles[teamId].interactable = false;
                         }
                         else
@@ -262,7 +262,7 @@ public class EventManager : MonoBehaviour
                     {
                         if (CheckPlayerDecision(teamId, "Courses2", 1))
                         {
-                            teamAnswer.teamToggles[teamId].isOn = true;
+                            teamAnswer.teamToggles[teamId].isOn = false;
                             teamAnswer.teamToggles[teamId].interactable = false;
                         }
                         else
@@ -276,17 +276,17 @@ public class EventManager : MonoBehaviour
                         // Si el jugador ya eligió la opción 1 o 2, desactiva todos sus toggles en BuyPet1
                         if (CheckPlayerDecision(teamId, "BuyPet1", 1))
                         {
-                            teamAnswer.teamToggles[teamId].isOn = true;
+                            teamAnswer.teamToggles[teamId].isOn = false;
                             teamAnswer.teamToggles[teamId].interactable = false;
-                            SavePlayerDecision(teamId, currentCase, 1);
+                            
                         }
                         else if (CheckPlayerDecision(teamId, "BuyPet1", 2))
                         {
-                            teamAnswer.teamToggles[teamId].isOn = true;
+                            teamAnswer.teamToggles[teamId].isOn = false;
                             teamAnswer.teamToggles[teamId].interactable = false;
-                            SavePlayerDecision(teamId, currentCase, 2);
+                            
                         }
-                       
+
                         else
                         {
                             teamAnswer.teamToggles[teamId].interactable = true;
@@ -363,6 +363,22 @@ public class EventManager : MonoBehaviour
 
         foreach (int activePlayerId in activePlayers)
         {
+            // Si estamos en BuyPet1 y el jugador ya eligió bici, lo consideramos como "ya ha elegido"
+            if (currentCase == "BuyPet1" && CheckPlayerDecision(activePlayerId, "BuyPet1", 1, 2))
+            {
+                continue;
+            }
+            // si estams en Courses1 y el jugador ya eligió curso de ciberseguridad, lo consideramos como "ya ha elegido"
+            else if (currentCase == "Courses1" && CheckPlayerDecision(activePlayerId, "Courses1", 1))
+            {
+                continue;
+            }
+            // y si estamos en Courses2 y el jugador ya eligió contratar es seguro, lo consideramos como "ya ha elegido"
+            else if (currentCase == "Courses2" && CheckPlayerDecision(activePlayerId, "Courses2", 1))
+            {
+                continue;
+            }
+
             if (!selectedToggles.ContainsKey(activePlayerId))
             {
                 allActivePlayersSelected = false;
