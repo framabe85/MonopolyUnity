@@ -232,7 +232,6 @@ public class EventManager : MonoBehaviour
                         }
                     }
 
-
                     teamAnswer.teamToggles[teamId].gameObject.SetActive(toggleShouldBeActive);
 
 
