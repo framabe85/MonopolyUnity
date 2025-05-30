@@ -728,31 +728,31 @@ public class EventManager : MonoBehaviour
                             case 0:
                                 answer2 = "Hay que pagar una derrama por pintar la fachada de la comunidad";
                                 moneyResult2 = -200;
-                                happinessResult2 = -5;
+                                happinessResult2 = -3;
                                 cardsOffComBox.Add(na);
                                 break;
                             case 1:
                                 answer2 = "Colaboras con un proyecto de CajaSol en defensa de los delfines";
-                                moneyResult2 = -400;
-                                happinessResult2 = 6;
+                                moneyResult2 = -300;
+                                happinessResult2 = 2;
                                 cardsOffComBox.Add(na);
                                 break;
                             case 2:
                                 answer2 = "Colaboras con tu vecino y le compras 2 papeletas para su viaje de fin de curso";
                                 moneyResult2 = -20;
-                                happinessResult2 = 2;
+                                happinessResult2 = 1;
                                 cardsOffComBox.Add(na);
                                 break;
                             case 3:
                                 answer2 = "Tras las lluvias torrenciales en tu ciudad decides ayudar a los afectados.";
                                 moneyResult2 = -100;
-                                happinessResult2 = 4;
+                                happinessResult2 = 2;
                                 cardsOffComBox.Add(na);
                                 break;
                             case 4:
                                 answer2 = "Reparaciones urgentes de la tubería general en tu comunidad.";
-                                moneyResult2 = -200;
-                                happinessResult2 = -5;
+                                moneyResult2 = -150;
+                                happinessResult2 = -2;
                                 cardsOffComBox.Add(na);
                                 break;
                             case 5:
@@ -764,19 +764,19 @@ public class EventManager : MonoBehaviour
                             case 6:
                                 answer2 = "Debes pagar la tarifa de limpieza de las calles de tu comunidad.";
                                 moneyResult2 = -80;
-                                happinessResult2 = -3;
+                                happinessResult2 = -2;
                                 cardsOffComBox.Add(na);
                                 break;
                             case 7:
                                 answer2 = "Descubres que tu seguro no cubre algunos daños causados por falta de mantenimiento de tus electrodomesticos.";
-                                moneyResult2 = -200;
-                                happinessResult2 = -7;
+                                moneyResult2 = -300;
+                                happinessResult2 = -3;
                                 cardsOffComBox.Add(na);
                                 break;
                             case 8:
                                 answer2 = "Has perdido tu pasaporte y necesitas uno nuevo";
                                 moneyResult2 = -100;
-                                happinessResult2 = -4;
+                                happinessResult2 = -2;
                                 cardsOffComBox.Add(na);
                                 break;
 
@@ -837,14 +837,14 @@ public class EventManager : MonoBehaviour
                             break;
                         case 2:
                             answer2 = "Recibes una multa de trafico por circular manipulando el teléfono movil";
-                            moneyResult2 = -400;
-                            happinessResult2 = -7;
+                            moneyResult2 = -300;
+                            happinessResult2 = -4;
                             cardsOffLuck.Add(naLuck);
                             break;
                         case 3:
                             answer2 = "Recibes una carta de tu abuela con un regalo sorpresa.";
                             moneyResult2 = 200;
-                            happinessResult2 = 5;
+                            happinessResult2 = 3;
                             cardsOffLuck.Add(naLuck);
                             break;
                         case 4:
@@ -862,7 +862,7 @@ public class EventManager : MonoBehaviour
                         case 6:
                             answer2 = "Te toca ir a un viaje que no deseas, pero lo haces por un buen amigo.";
                             moneyResult2 = -200;
-                            happinessResult2 = -3;
+                            happinessResult2 = -1;
                             cardsOffLuck.Add(naLuck);
                             break;
                         case 7:
@@ -879,14 +879,14 @@ public class EventManager : MonoBehaviour
                             break;
                         case 9:
                             answer2 = "Cuidado con el Fishing! Caiste en una estafa, ¡nunca des tus datos bancarios a nadie!";
-                            moneyResult2 = -300;
-                            happinessResult2 = -5;
+                            moneyResult2 = -400;
+                            happinessResult2 = -4;
                             cardsOffLuck.Add(naLuck);
                             break;
                         case 10:
                             answer2 = "¡Qué suerte! Ganas un bonus por el trabajo bien hecho.";
-                            moneyResult2 = 400;
-                            happinessResult2 = 6;
+                            moneyResult2 = 200;
+                            happinessResult2 = 3;
                             cardsOffLuck.Add(naLuck);
                             break;
                     }
@@ -940,7 +940,7 @@ public class EventManager : MonoBehaviour
                 moneyResult2 = -30; 
                 happinessResult2 = 1; 
                 moneyResult3 = 0; 
-                happinessResult3 = -3; 
+                happinessResult3 = 0; 
 
                 break;
             case "LuckyTile":
@@ -965,22 +965,22 @@ public class EventManager : MonoBehaviour
                     case 0:
                         answer2 = "Hay que pagar una derrama por pintar la fachada de la comunidad";
                         moneyResult2 = -200;
-                        happinessResult2 = -5;
+                        happinessResult2 = -3;
                         break;
                     case 1:
                         answer2 = "Colaboras con un proyecto de CajaSol en defensa de los delfines";
-                        moneyResult2 = -400;
-                        happinessResult2 = 6;
+                        moneyResult2 = -300;
+                        happinessResult2 = 2;
                         break;
                     case 2:
                         answer2 = "Colaboras con tu vecino y le compras 2 papeletas para su viaje de fin de curso";
                         moneyResult2 = -20;
-                        happinessResult2 = 2;
+                        happinessResult2 = 1;
                         break;
                     case 3:
                         answer2 = "Tras las lluvias torrenciales en tu ciudad decides ayudar a los afectados.";
                         moneyResult2 = -100;
-                        happinessResult2 = 4;
+                        happinessResult2 = 2;
                         break;
 
                 }
@@ -1036,9 +1036,9 @@ public class EventManager : MonoBehaviour
                 happinessResult1 = -3;
                                      
                 moneyResult2 = -100;
-                happinessResult2 = -5; 
+                happinessResult2 = -4; 
                 moneyResult3 = 0; 
-                happinessResult3 = -7;
+                happinessResult3 = -5;
                 break;
             case "JobOffer":
                 SetCardSprites(eventImages[5]); ;
@@ -1049,10 +1049,10 @@ public class EventManager : MonoBehaviour
                 answer3 = "Rechazo el trabajo y me quedo en casa relajándome.";
                 moneyResult1 = 200; // Ganancia puntual
                 happinessResult1 = -3; // Noche ocupada y algo de estrés
-                moneyResult2 = -35; // Coste de la cena
-                happinessResult2 = 2; // Diversión con amigos
+                moneyResult2 = -50; // Coste de la cena
+                happinessResult2 = 1; // Diversión con amigos
                 moneyResult3 = 0; // Sin coste inicial
-                happinessResult3 = 1; // Relajación en casa
+                happinessResult3 = 0; // Relajación en casa
                 break;
             case "MisteryTile":
                 SetCardSprites(eventImages[6]);
@@ -1074,23 +1074,23 @@ public class EventManager : MonoBehaviour
                 {
                     case 0:
                         answer2 = "Recibes un pequeño premio en un sorteo.";
-                        moneyResult2 = 300;
-                        happinessResult2 = 2; //en lugar de 3
+                        moneyResult2 = 150;
+                        happinessResult2 = 1;
                         break;
                     case 1:
                         answer2 = "Recibes un reembolso de impuestos.";
                         moneyResult2 = 200;
-                        happinessResult2 = 1;
+                        happinessResult2 = 2;
                         break;
                     case 2:
                         answer2 = "Recibes una multa de trafico por circular manipulando el teléfono movil";
-                        moneyResult2 = -400;
-                        happinessResult2 = -6;
+                        moneyResult2 = -300;
+                        happinessResult2 = -4;
                         break;
                     case 3:
                         answer2 = "Recibes una carta de tu abuela con un regalo sorpresa.";
-                        moneyResult2 = 100;
-                        happinessResult2 = 5;
+                        moneyResult2 = 200;
+                        happinessResult2 = 3;
                         break;
 
                 }
@@ -1123,7 +1123,7 @@ public class EventManager : MonoBehaviour
                 answer3 = "Rechazo el trabajo y paso el tiempo en casa con una actividad tranquila.";
                 moneyResult1 = 600; 
                 happinessResult1 = -4; 
-                moneyResult2 = -20;
+                moneyResult2 = -60;
                 happinessResult2 = 0; 
                 moneyResult3 = 0; 
                 happinessResult3 = 0;
@@ -1154,12 +1154,12 @@ public class EventManager : MonoBehaviour
                 answer1 = "Compro el GTA VI + PS5 Pro";
                 answer2 = "Solo compro el GTA VI";
                 answer3 = "Me da igual el GTA, sigo jugando al LOL";
-                moneyResult1 = -800; 
+                moneyResult1 = -500; 
                 happinessResult1 = 7; 
                 moneyResult2 = -120; 
                 happinessResult2 = 3; 
                 moneyResult3 = 0; 
-                happinessResult3 = -7;
+                happinessResult3 = 0;
                 break;
             case "ElectricityBill":
                 SetCardSprites(eventImages[11]);
@@ -1189,27 +1189,27 @@ public class EventManager : MonoBehaviour
                 answer1 = "Voy a cenar e invito yo";
                 answer2 = "Voy a cenar pero solo pago lo mío";
                 answer3 = "Me ha dado miedo y me quedo en casa";
-                moneyResult1 = -80;
+                moneyResult1 = -150;
                 happinessResult1 = 4; 
-                moneyResult2 = -45; 
+                moneyResult2 = -50; 
                 happinessResult2 = 1; 
                 moneyResult3 = 0; 
-                happinessResult3 = -5; 
+                happinessResult3 = -1; 
                 break;
             case "BuyObject2":
                 SetCardSprites(eventImages[13]); ;
                 prompt = @"Sale en el cine la nueva de Avatar y tu familia te dice de ir a verla. " +
                 @"Tienes varias opciones... " +
                 @"¿Qué decides hacer?";
-                answer1 = "Voy a les invito a las entradas";
-                answer2 = "Voy pero dejo que me lo paguen";
-                answer3 = "Me voy a las recreativas";
-                moneyResult1 = -30;
-                happinessResult1 = 3;
-                moneyResult2 = 0; 
-                happinessResult2 = -3;
-                moneyResult3 = -25;
-                happinessResult3 = 1;
+                answer1 = "Invito yo a las entradas y a palomitas";
+                answer2 = "Me pago sólo mi parte";
+                answer3 = "Me quedo en casa viendo una serie";
+                moneyResult1 = -50;
+                happinessResult1 = 2;
+                moneyResult2 = -12; 
+                happinessResult2 = 1;
+                moneyResult3 = 0;
+                happinessResult3 = 0;
                 break;
             case "SpecialSaleTile1":
                 SetCardSprites(eventImages[14]);
@@ -1220,24 +1220,24 @@ public class EventManager : MonoBehaviour
                 @"¿Qué decides hacer?";
                 answer1 = "Compro otra lavadora";
                 answer2 = "Lavo la ropa en una lavandería";
-                moneyResult1 = -300; 
+                moneyResult1 = -350; 
                 happinessResult1 = -3;
                 moneyResult2 = -90;
-                happinessResult2 = -6; 
+                happinessResult2 = -5; 
                 break;
             case "Courses":
                 SetCardSprites(eventImages[15]);
                 prompt = @"Sale la nueva temporada de tu serie favorita, pero no tienes la suscripción de Netflix. " + 
-                "Puedes pedirsela a un amigo a cambio de un alquiler o suscribirte. ¿Qué vas a hacer?";
-                answer1 = "Me suscribo a Netflix";
-                answer2 = "Le pido la cuenta a un amigo";
+                "¿Qué vas a hacer?";
+                answer1 = "Me suscribo a Netflix sin pensarlo";
+                answer2 = "Invito a mi amigo y le dejo caer que comparta su cuenta";
                 answer3 = "Me quedo sin ver la serie";
                 moneyResult1 = -20; 
                 happinessResult1 = 2; 
                 moneyResult2 = -10; 
                 happinessResult2 = 1; 
                 moneyResult3 = 0;
-                happinessResult3 = -5;
+                happinessResult3 = -1;
                 break;
             case "LuckyTile1":
                 SetCardSprites(eventImages[16]);
@@ -1268,11 +1268,11 @@ public class EventManager : MonoBehaviour
                 answer1 = "Hago el curso.";
                 answer2 = "No hago el curso y confío en mi conocimiento actual.";
                 answer3 = "No hago el curso y gasto el dinero en gadgets.";
-                moneyResult1 = -80; 
-                happinessResult1 = 2; 
+                moneyResult1 = -100; 
+                happinessResult1 = -2; 
                 moneyResult2 = 0;
-                happinessResult2 = 1; 
-                moneyResult3 = -50; 
+                happinessResult2 = -1; 
+                moneyResult3 = -0; 
                 happinessResult3 = 1;
                 break;
             case "Courses2":
@@ -1283,12 +1283,10 @@ public class EventManager : MonoBehaviour
                 "¿Cuál es tu decisión?";
                 answer1 = "Contrato el seguro";
                 answer2 = "De momento prefiero no contratarlo";
-                moneyResult1 = -60;
-                happinessResult1 = 2;
-                                    
+                moneyResult1 = -120;
+                happinessResult1 = 1;
                 moneyResult2 = 0;
-                happinessResult2 = -3;
-               
+                happinessResult2 = 0;
                 break;
             case "FaultTile":
                 SetCardSprites(eventImages[19]);
@@ -1297,7 +1295,7 @@ public class EventManager : MonoBehaviour
                 thirdAnswerBox.SetActive(false);
                 prompt = "Vaya racha que lleva tu coche, ahora sufre una avería. Necesitas repararlo.";
                 answer1 = "Tengo bici, ya lo reparo más tarde";
-                answer2 = "Aceptar";
+                answer2 = "Aceptar (pagar reparación)";
                 // Por cada jugador, verificar si tiene bici y ajustar sus consecuencias
                 foreach (var teamAnswers in teamAnswers)
                 {
@@ -1343,11 +1341,11 @@ public class EventManager : MonoBehaviour
                 @"Es necesario poner algo de dinero." +
                 "¿Qué decides hacer?";
                 answer1 = "Pongo dinero para el cumpleaños";
-                answer2 = "A mi no me regalaron nada, así que yo tampoco";
+                answer2 = "A mi no me regalaron nada, así que yo tampoco pongo";
                 moneyResult1 = -50;
-                happinessResult1 = 2; 
+                happinessResult1 = 1; 
                 moneyResult2 = 0; 
-                happinessResult2 = -5; 
+                happinessResult2 = 0; 
                 break;
             case "MisteryTile2":
                 SetCardSprites(eventImages[21]);
@@ -1371,22 +1369,22 @@ public class EventManager : MonoBehaviour
                     case 0:
                         answer2 = "Recibes un reembolso de impuestos.";
                         moneyResult2 = 200;
-                        happinessResult2 = 1;
+                        happinessResult2 = 2;
                         break;
                     case 1:
                         answer2 = "Recibes una multa de tráfico por circular manipulando el teléfono móvil.";
-                        moneyResult2 = -400;
-                        happinessResult2 = -6;
+                        moneyResult2 = -300;
+                        happinessResult2 = -4;
                         break;
                     case 2:
                         answer2 = "Recibes una carta de tu abuela con un regalo sorpresa.";
-                        moneyResult2 = 100;
-                        happinessResult2 = 5;
+                        moneyResult2 = 200;
+                        happinessResult2 = 3;
                         break;
                     case 3:
                         answer2 = "Recibes un pequeño premio en un sorteo.";
-                        moneyResult2 = 300;
-                        happinessResult2 = 3; //en lugar de 2
+                        moneyResult2 = 150;
+                        happinessResult2 = 1;
                         break;
                 }
                 submitButton.interactable = true;
@@ -1404,11 +1402,11 @@ public class EventManager : MonoBehaviour
                 answer2 = "Voy, pero a lo barato";
                 answer3 = "Quiero ahorrar y me quedo en casa";
                 moneyResult1 = -60;
-                happinessResult1 = 5;
+                happinessResult1 = 2;
                 moneyResult2 = -25;
-                happinessResult2 = 2;
+                happinessResult2 = 1;
                 moneyResult3 = 0;
-                happinessResult3 = -5;
+                happinessResult3 = -1;
                 break;
             case "JobOffer5":
                 SetCardSprites(eventImages[23]);
@@ -1419,19 +1417,19 @@ public class EventManager : MonoBehaviour
                 "¿Qué haces?";
                 answer1 = "Voy a la feria";
                 answer2 = "No voy y me compro ropa por internet";
-                moneyResult1 = -55;
+                moneyResult1 = -140;
                 happinessResult1 = 3; 
-                moneyResult2 = -25; 
+                moneyResult2 = -45; 
                 happinessResult2 = 1; 
                 break;
             case "SpecialSaleTile2":
                 SetCardSprites(eventImages[24]);
                 prompt = "Un familiar muy cercano necesita que le dejes dinero... Evidentemente no puedes decirle que no. ";
-                answer1 = "Le dejo 750€";
+                answer1 = "Le dejo 500€";
                 answer2 = "Le dejo 300€";
                 answer3 = "Le dejo 150€";
-                moneyResult1 = -750;
-                happinessResult1 = 6;
+                moneyResult1 = -500;
+                happinessResult1 = 5;
                 moneyResult2 = -300;
                 happinessResult2 = 4;
                 moneyResult3 = -150;
@@ -1444,11 +1442,11 @@ public class EventManager : MonoBehaviour
                 answer1 = "Hago el curso.";
                 answer2 = "No hago el curso y ahorro el dinero.";
                 answer3 = "No hago el curso y gasto el dinero en ocio.";
-                moneyResult1 = -40;
-                happinessResult1 = -3;
+                moneyResult1 = -95;
+                happinessResult1 = -2;
                 moneyResult2 = 0;
-                happinessResult2 = 1;
-                moneyResult3 = -60;
+                happinessResult2 = 0;
+                moneyResult3 = -95;
                 happinessResult3 = 2;
                 break;
             case "Travels1":
@@ -1459,11 +1457,11 @@ public class EventManager : MonoBehaviour
                 answer2 = "Voy, pero hago lo justo para ahorrar.";
                 answer3 = "No voy y prefiero quedarme en casa.";
                 moneyResult1 = -150;
-                happinessResult1 = 5;
+                happinessResult1 = 3;
                 moneyResult2 = -70; 
-                happinessResult2 = 2;
+                happinessResult2 = 1;
                 moneyResult3 = 0; 
-                happinessResult3 = -5; 
+                happinessResult3 = -1; 
                 break;
             case "WaterBill":
                 SetCardSprites(eventImages[27]);
@@ -1485,7 +1483,7 @@ public class EventManager : MonoBehaviour
                 prompt = "Recibes la factura del agua. Es hora de pagar.";
                 answer2 = "Pagar factura";
                 moneyResult2 = -50;
-                happinessResult2 = -2;
+                happinessResult2 = -1;
                 break;
             case "Travels2":
                 SetCardSprites(eventImages[28]); ;
@@ -1496,11 +1494,11 @@ public class EventManager : MonoBehaviour
                 answer2 = "Adopto el perro y tendrá una vida normal";
                 answer3 = "No lo adopto y ahorro los gastos que supone";
                 moneyResult1 = -300;
-                happinessResult1 = 8; 
+                happinessResult1 = 4; 
                 moneyResult2 = -150; 
-                happinessResult2 = 4;
+                happinessResult2 = 2;
                 moneyResult3 = 0;
-                happinessResult3 = -9;
+                happinessResult3 = -1;
                 break;
             case "CyberAttack":
                 isAcceptOnlyCase = true;
@@ -1522,8 +1520,8 @@ public class EventManager : MonoBehaviour
 
                     moneyResult1 = 0;
                     happinessResult1 = 0;
-                    moneyResult2 = -200;
-                    happinessResult2 = -4;
+                    moneyResult2 = -300;
+                    happinessResult2 = -5;
 
                 
                 submitButton.interactable = true;
@@ -1535,10 +1533,10 @@ public class EventManager : MonoBehaviour
                 thirdAnswerBox.SetActive(false);
                 
                
-                prompt = @"Has sido víctima de un robo. Aunque nadie resultó herido, te han sustraído algunas de tus pertenencias, y eso afecta a tu felicidad...¿O tenias un seguro contratado?";
+                prompt = @"Has sido víctima de un robo. Aunque nadie resultó herido, te han sustraído algunas de tus pertenencias, y eso afecta a tu felicidad...¿Tenías un seguro contratado?";
                 
-                answer1 = "Menos mal que contrate el seguro";
-                answer2 = "Me temo que no tengo seguro";
+                answer1 = "¡Menos mal que contrate el seguro!";
+                answer2 = "Me temo que no tengo seguro...";
 
                 foreach (var teamAnswers in teamAnswers)
                 {
@@ -1550,7 +1548,7 @@ public class EventManager : MonoBehaviour
                 
                 
                 moneyResult1 = 0;
-                happinessResult1 = 6;
+                happinessResult1 = 2;
                 moneyResult2 = -300;
                 happinessResult2 = -3;
               
@@ -1566,11 +1564,11 @@ public class EventManager : MonoBehaviour
                 answer2 = "Me sirve con un Xiaomi";
                 answer3 = "Pensándolo mejor, necesito ahorrar";
                 moneyResult1 = -800;
-                happinessResult1 = 8;
+                happinessResult1 = 7;
                 moneyResult2 = -200;
-                happinessResult2 = 5;
+                happinessResult2 = 3;
                 moneyResult3 = 0;
-                happinessResult3 = -6;
+                happinessResult3 = 0;
                 break;
             case "LuckyTile2":
                 SetCardSprites(eventImages[32]);
@@ -1596,9 +1594,9 @@ public class EventManager : MonoBehaviour
                 break;
             case "Ruins2":
                 SetCardSprites(eventImages[33]);
-                //prompt = "Te enfrentas a una pérdida de dinero importante. " +
-                //"Malas decisiones financieras, inversiones fallidas o grandes deudas han llevado tus cuentas al límite. ";
-                prompt = "Has sufrido una perdidad de dinero importante. Pero tranquilo, en caso de tener el seguro contratado, esto no supondrá un problema.";
+                prompt = "Te enfrentas a una pérdida de dinero importante. " +
+                "Malas decisiones financieras, inversiones fallidas o grandes deudas han llevado tus cuentas al límite. ";
+                // prompt = "Has sufrido una perdidad de dinero importante. Pero tranquilo, en caso de tener el seguro contratado, esto no supondrá un problema.";
                 // Mantener los tres paneles visibles
                 
                 isAcceptOnlyCase = true;
@@ -1606,8 +1604,8 @@ public class EventManager : MonoBehaviour
                 thirdAnswer.SetActive(false);
                 thirdAnswerBox.SetActive(false);
                 
-                answer1 = "Tengo seguro, no pasa nada";
-                answer2 = "¡Ouch! No tengo seguro";
+                answer1 = "Tengo el curso de finanzas, no pasa nada";
+                answer2 = "¡Ouch! No tengo el curso";
             // Desactivar todos los toggles
                 foreach (var teamAnswer in teamAnswers)
                 {
@@ -1617,8 +1615,8 @@ public class EventManager : MonoBehaviour
                     }
                 }
 
-                moneyResult1 = -0;
-                happinessResult1 = 6;
+                moneyResult1 = 0;
+                happinessResult1 = 2;
                 moneyResult2 = -400;
                 happinessResult2 = -4;
 
@@ -1693,12 +1691,12 @@ public class EventManager : MonoBehaviour
                 answer1 = "Llamaré al mejor cerrajero";
                 answer2 = "Mi primo José Luis es cerrajero, le llamaré";
                 answer3 = "Lo intento hacer yo con una radiografía";
-                moneyResult1 = -90;
+                moneyResult1 = -180;
                 happinessResult1 = 2;  // Felicidad por el ahorro de tiempo
-                moneyResult2 = -40;
-                happinessResult2 = 1;  // Felicidad menor porque a tu primo le ha costado más
+                moneyResult2 = -70;
+                happinessResult2 = 0;  // Felicidad menor porque a tu primo le ha costado más
                 moneyResult3 = 0;
-                happinessResult3 = -3; // He tardado mucho y me he hecho daño
+                happinessResult3 = -1; // He tardado mucho y me he hecho daño
                 break;
             case "MisteryTile3":
                 SetCardSprites(eventImages[35]);
@@ -1727,7 +1725,7 @@ public class EventManager : MonoBehaviour
                     case 1:
                         answer2 = "Pierdes un billete de 50 que tenias el bolsillo del pantalon";
                         moneyResult2 = -50;
-                        happinessResult2 = -5;
+                        happinessResult2 = -2;
                         break;
                     case 2:
                         answer2 = "Recibes un premio en la feria de navidad";
@@ -1737,11 +1735,11 @@ public class EventManager : MonoBehaviour
                     case 3:
                         answer2 = "recibes una beca que solicitaste por tus estudios";
                         moneyResult2 = 300;
-                        happinessResult2 = 3; //en lugar de 2
+                        happinessResult2 = 3;
                         break;
                 }
                 submitButton.interactable = true;
-                prompt = "¡Suerte! Tus familiares te han enviado dinero por tu cumpleaños.";
+                prompt = "¡Suerte!";
                 //answer2 = "Aceptar regalo";
                 //moneyResult2 = 250;
                 //happinessResult2 = 3;
@@ -1808,8 +1806,8 @@ public class EventManager : MonoBehaviour
                 }
                 prompt = "Ganas un premio gordo de lotería de 500€."; 
                 answer2 = "Aceptar";
-                happinessResult2 = 5;
                 moneyResult2 = 500;
+                happinessResult2 = 4;
                 submitButton.interactable = true;   
                 break;
             case "StartTile":
