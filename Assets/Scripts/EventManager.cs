@@ -229,7 +229,6 @@ public class EventManager : MonoBehaviour
                         if (player.jobSource == currentCase)
                         {
                             //toggleShouldBeActive = false;
-                            //teamAnswer.teamToggles[teamId].isOn = true;
                             teamAnswer.teamToggles[teamId].interactable = false;
                         }
                     }
@@ -243,7 +242,6 @@ public class EventManager : MonoBehaviour
                         if (player.jobSource == currentCase)
                         {
                             //toggleShouldBeActive = false; // misma casilla, no puede cambiar
-                            //teamAnswer.teamToggles[teamId].isOn = true;
                             teamAnswer.teamToggles[teamId].interactable = false;
                         }
                     }
