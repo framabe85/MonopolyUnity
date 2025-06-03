@@ -101,6 +101,7 @@ public class CardRotate : MonoBehaviour
             cardFront.SetActive(true);
 
 
+
             while (elapsedTime < duration)
             {
                 float angle = Mathf.Lerp(90, 0, elapsedTime / duration);

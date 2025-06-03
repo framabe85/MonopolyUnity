@@ -35836,6 +35836,7 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 6575678d3f1a040f484a67b46757c7db, type: 3}
   - {fileID: 21300000, guid: 0a3f7d744bc7a2741bac615ec912bef5, type: 3}
   - {fileID: 21300000, guid: 7b918ac134ef740eba1dc835f129afde, type: 3}
+  - {fileID: 21300000, guid: bc92962bdc228423da53bec75c1bf9eb, type: 3}
   eventCard: {fileID: 1503625264}
   frontCard: {fileID: 568974627}
   backCard: {fileID: 410449084}
@@ -35892,6 +35893,13 @@ MonoBehaviour:
   isAcceptOnlyCase: 0
   cardsOffComBox: 
   cardsOffLuck: 
+  cardsOffBuyPet: 
+  cardsOffBuyObject: 
+  cardsOffJobOffer4: 
+  cardsOffJobOffer5: 
+  cardsOffTravels2: 
+  cardsOffRuins1: 
+  cardsOffTravels1: 
   audioSource: {fileID: 351302585}
   cardActivatedSound: {fileID: 8300000, guid: 21e6803200ff0484ca444320d0757856, type: 3}
   answerClickedSound: {fileID: 8300000, guid: e71b031cae507954285e5691a7f8a73d, type: 3}
