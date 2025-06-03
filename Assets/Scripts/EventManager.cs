@@ -262,7 +262,7 @@ public class EventManager : MonoBehaviour
                         if (CheckPlayerDecision(teamId, "Courses1", 1))
                         {
                             // Si ya eligió la opción 1, dejar el toggle seleccionado y deshabilitarlo, pero permitir seleccionar otros
-                            teamAnswer.teamToggles[teamId].isOn = true;
+                            teamAnswer.teamToggles[teamId].isOn = false;
                             teamAnswer.teamToggles[teamId].interactable = false;
                         }
                         else
@@ -275,7 +275,7 @@ public class EventManager : MonoBehaviour
                     {
                         if (CheckPlayerDecision(teamId, "Courses2", 1))
                         {
-                            teamAnswer.teamToggles[teamId].isOn = true;
+                            teamAnswer.teamToggles[teamId].isOn = false;
                             teamAnswer.teamToggles[teamId].interactable = false;
                         }
                         else
@@ -289,17 +289,30 @@ public class EventManager : MonoBehaviour
                         // Si el jugador ya eligió la opción 1 o 2, desactiva todos sus toggles en BuyPet1
                         if (CheckPlayerDecision(teamId, "BuyPet1", 1))
                         {
-                            teamAnswer.teamToggles[teamId].isOn = true;
+                            teamAnswer.teamToggles[teamId].isOn = false;
                             teamAnswer.teamToggles[teamId].interactable = false;
-                            SavePlayerDecision(teamId, currentCase, 1);
+                            
                         }
                         else if (CheckPlayerDecision(teamId, "BuyPet1", 2))
                         {
-                            teamAnswer.teamToggles[teamId].isOn = true;
+                            teamAnswer.teamToggles[teamId].isOn = false;
                             teamAnswer.teamToggles[teamId].interactable = false;
-                            SavePlayerDecision(teamId, currentCase, 2);
+                            
                         }
-                       
+
+                        else
+                        {
+                            teamAnswer.teamToggles[teamId].interactable = true;
+                        }
+                    }
+                    else if (currentCase == "Travels")
+                    {
+                        // Si el jugador ya eligió la opción 1, desactiva todos sus toggles en Travels
+                        if (CheckPlayerDecision(teamId, "Travels", 1))
+                        {
+                            teamAnswer.teamToggles[teamId].isOn = false;
+                            teamAnswer.teamToggles[teamId].interactable = false;
+                        }
                         else
                         {
                             teamAnswer.teamToggles[teamId].interactable = true;
@@ -376,6 +389,27 @@ public class EventManager : MonoBehaviour
 
         foreach (int activePlayerId in activePlayers)
         {
+            // Si estamos en BuyPet1 y el jugador ya eligió bici, lo consideramos como "ya ha elegido"
+            if (currentCase == "BuyPet1" && CheckPlayerDecision(activePlayerId, "BuyPet1", 1, 2))
+            {
+                continue;
+            }
+            // si estams en Courses1 y el jugador ya eligió curso de ciberseguridad, lo consideramos como "ya ha elegido"
+            else if (currentCase == "Courses1" && CheckPlayerDecision(activePlayerId, "Courses1", 1))
+            {
+                continue;
+            }
+            // y si estamos en Courses2 y el jugador ya eligió contratar es seguro, lo consideramos como "ya ha elegido"
+            else if (currentCase == "Courses2" && CheckPlayerDecision(activePlayerId, "Courses2", 1))
+            {
+                continue;
+            }
+            //si estamos en Travels y el jugador ya eligió curso de finanzas, lo consideramos como "ya ha elegido"
+            else if (currentCase == "Travels" && CheckPlayerDecision(activePlayerId, "Travels", 1))
+            {
+                continue;
+            }
+
             if (!selectedToggles.ContainsKey(activePlayerId))
             {
                 allActivePlayersSelected = false;
@@ -460,7 +494,7 @@ public class EventManager : MonoBehaviour
                     }
                     else if (currentCase == "Ruins2")
                     {
-                        if (CheckPlayerDecision(teamId, "Courses2", 1))
+                        if (CheckPlayerDecision(teamId, "Travels", 1))
                         {
                             player.Money += moneyResult1;
                             player.Happiness += happinessResult1;
@@ -1444,23 +1478,8 @@ public class EventManager : MonoBehaviour
                     moneyResult2 = -300; // Coste de reparación
                     happinessResult2 = -4; // Decepción por la avería y no tener bici
 
-
-
-                    //if (CheckPlayerDecision(teamId, "BuyObject", 1))  // Comprobamos si compró bici (respuesta 1)
-                    //{
-                    //    // El jugador tiene bici, no paga la reparación
-                    //    moneyResult1 = 0;
-                    //    happinessResult1 = 0;
-                    //}
-                    //else
-                    //{
-                    //    // El jugador no tiene bici, paga la reparación
-                    //    moneyResult2 = -300;
-                    //    happinessResult2 = -3;
-                    //}
+                    
                 }
-
-                
 
                 submitButton.interactable = true;
                 break;
@@ -2015,8 +2034,9 @@ public class EventManager : MonoBehaviour
             case "Ruins2":
                 SetCardSprites(eventImages[33]);
                 prompt = "Te enfrentas a una pérdida de dinero importante. " +
-                "Malas decisiones financieras, inversiones fallidas o grandes deudas han llevado tus cuentas al límite. ";
-                // prompt = "Has sufrido una perdidad de dinero importante. Pero tranquilo, en caso de tener el seguro contratado, esto no supondrá un problema.";
+                "Malas decisiones financieras, inversiones fallidas o grandes deudas han llevado tus cuentas al límite. " +
+                "Pero tranquilo, deberías recordar lo aprendido en el curso de finanzas, asique esto no supondrá un problema.";
+                //prompt = "Has sufrido un imprevisto con el dinero importante. Pero tranquilo, deberías recordar lo aprendido en el curso de finanzas, asique esto no supondrá un problema.";
                 // Mantener los tres paneles visibles
                 
                 isAcceptOnlyCase = true;
