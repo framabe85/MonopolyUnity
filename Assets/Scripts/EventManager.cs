@@ -1699,7 +1699,7 @@ public class EventManager : MonoBehaviour
                 break;
             case "Travels":
                 SetCardSprites(eventImages[15]);
-                prompt = @"Se ofrece un curso práctico de finanzas personales. Aprenderías a gestionar tu dinero, ahorrar mejor y evitar deudas" + 
+                prompt = @"Se ofrece un curso práctico de finanzas personales. Aprenderías a gestionar tu dinero, ahorrar mejor y evitar deudas. " + 
                 "Es una inversión de tiempo y dinero, pero podría ser muy útil. ¿Qué decides hacer?";
                 answer1 = "Hago el curso.";
                 answer2 = "No hago el curso y ahorro el dinero.";
