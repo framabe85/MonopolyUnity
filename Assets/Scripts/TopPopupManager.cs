@@ -9,6 +9,9 @@ public class TopPopupManager : MonoBehaviour
     public TextMeshProUGUI popupText;
     public CanvasGroup canvasGroup;
     public RectTransform panelRect;
+    public AudioSource audioSource;
+    public AudioClip cashSound;
+    private bool hasPlayedCashSound = false;
 
     private class PopupData
     {
@@ -54,6 +57,13 @@ public class TopPopupManager : MonoBehaviour
         {
             PopupData data = messageQueue.Dequeue();
             popupText.text = data.message;
+
+            if (!hasPlayedCashSound && cashSound != null && audioSource != null)
+            {
+                audioSource.PlayOneShot(cashSound);
+                hasPlayedCashSound = true;
+            }
+
             panel.GetComponent<UnityEngine.UI.Image>().color = data.backgroundColor;
             popupText.color = (data.backgroundColor.grayscale < 0.5f) ? Color.white : Color.black;
 
@@ -89,4 +99,25 @@ public class TopPopupManager : MonoBehaviour
 
         isShowing = false;
     }
+
+    private bool cashSoundLock = false;
+
+    public void PlayCashSoundOnce()
+    {
+        if (!cashSoundLock && audioSource != null && cashSound != null)
+        {
+            audioSource.PlayOneShot(cashSound);
+            cashSoundLock = true;
+
+            // desbloquear para futuros cobros tras pequeña pausa opcional
+            StartCoroutine(ResetCashSoundLock());
+        }
+    }
+
+    private IEnumerator ResetCashSoundLock()
+    {
+        yield return new WaitForSeconds(1f); // espera por si hay varios mensajes
+        cashSoundLock = false;
+    }
+
 }

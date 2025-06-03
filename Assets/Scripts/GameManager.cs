@@ -400,6 +400,8 @@ public class GameManager : MonoBehaviour
 
                 if (routePosition == 1)
                 {
+                    bool algunoCobro = false;
+
                     foreach (Player player in playersList)
                     {
                         if (player.GetRegularJobBonus() > 0)
@@ -412,13 +414,20 @@ public class GameManager : MonoBehaviour
                             string mensaje = $"¡Día de cobro! {player.TeamName} cobra {player.GetRegularJobBonus()}€ y recupera {happinessToRecover} de felicidad";
                             FindObjectOfType<TopPopupManager>().ShowPopup(mensaje, player.CardColor);
 
-
                             Debug.Log($"¡Día de cobro! {player.TeamName} cobra {player.GetRegularJobBonus()}€ y recupera {happinessToRecover} de felicidad.");
+
+                            algunoCobro = true;
 
                             player.ResetJobStepCounter();
                         }
 
                     }
+
+                    if (algunoCobro)
+                    {
+                        FindObjectOfType<TopPopupManager>().PlayCashSoundOnce();
+                    }
+
 
                     MostrarTarjetasInversionTodosJugadores(); // ⬅️ Función que recorre todos los jugadores
                     
